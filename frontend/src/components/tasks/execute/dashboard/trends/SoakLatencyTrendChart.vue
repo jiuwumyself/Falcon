@@ -144,7 +144,7 @@ const option = computed(() => {
     <div
       v-if="verdict"
       class="text-tiny px-2 py-0.5 mb-1 rounded inline-flex items-center gap-1 self-start"
-      :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)', color: verdict.color }"
+      :style="{ background: 'var(--fill-1)', color: verdict.color }"
     >
       {{ verdict.text }}
     </div>
@@ -153,7 +153,7 @@ const option = computed(() => {
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         暂无延迟数据
       </div>

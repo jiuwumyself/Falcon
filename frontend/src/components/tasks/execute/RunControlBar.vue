@@ -322,8 +322,8 @@ const eventMarkers = computed(() => {
   <div
     class="flex flex-col gap-2 px-3 py-2.5 rounded-xl"
     :style="{
-      background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+      background: 'var(--fill-1)',
+      border: '1px solid var(--line)',
     }"
   >
   <!-- 第一行：状态徽章 + 进度条 + 时间 + 按钮 + 历史 -->
@@ -357,7 +357,7 @@ const eventMarkers = computed(() => {
         class="absolute left-0 right-0 top-1/2 -translate-y-1/2 rounded-full overflow-hidden"
         :style="{
           height: '12px',
-          background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)',
+          background: 'var(--fill-2)',
         }"
       >
         <!-- 5 段染色填充（空盘时 phaseSegments=[] → 不渲染） -->
@@ -393,10 +393,10 @@ const eventMarkers = computed(() => {
     <!-- 时间：进度条右侧、按钮之前；空盘时显示 00:00 / 00:00 -->
     <span
       class="text-caption tabular-nums flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)' }"
+      :style="{ color: 'var(--fg-1)' }"
     >
       {{ elapsedStr }}
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
+      <span :style="{ color: 'var(--fg-3)' }">
         / {{ totalStr }}
       </span>
     </span>
@@ -444,13 +444,13 @@ const eventMarkers = computed(() => {
         top: `${hoverInfo.topY - 28}px`,
         transform: hoverTransform,
         background: isDark ? 'rgba(20,20,24,0.96)' : 'rgba(255,255,255,0.96)',
-        color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        color: 'var(--fg-1)',
+        border: '1px solid var(--line)',
         zIndex: 1000,
       }"
     >
       <span class="font-medium">{{ hoverInfo.title }}</span>
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }">
+      <span :style="{ color: 'var(--fg-2)' }">
         · {{ hoverInfo.desc }}
       </span>
     </div>

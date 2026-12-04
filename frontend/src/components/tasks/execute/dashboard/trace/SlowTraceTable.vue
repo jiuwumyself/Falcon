@@ -48,13 +48,13 @@ function fmtTraceId(id: string): string {
       :key="svc"
       class="rounded-lg p-3"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+        background: 'var(--fill-0)',
+        border: '1px solid var(--line)',
       }"
     >
       <div
         class="flex items-center justify-between mb-2 px-1"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }"
+        :style="{ color: 'var(--fg-1)' }"
       >
         <span class="text-body font-medium">{{ svc }}</span>
         <span class="text-tiny" :style="{ opacity: 0.7 }">
@@ -63,7 +63,7 @@ function fmtTraceId(id: string): string {
       </div>
       <table class="w-full text-caption tabular-nums">
         <thead>
-          <tr :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }">
+          <tr :style="{ color: 'var(--fg-3)' }">
             <th class="text-left font-normal pb-1.5 px-1">trace ID</th>
             <th class="text-right font-normal pb-1.5 px-1">耗时</th>
             <th class="text-right font-normal pb-1.5 px-1">起始时刻</th>
@@ -77,15 +77,15 @@ function fmtTraceId(id: string): string {
             :key="t.id"
             class="border-t"
             :style="{
-              borderColor: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
-              color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)',
+              borderColor: 'var(--line-soft)',
+              color: 'var(--fg-1)',
             }"
           >
             <td class="py-1 px-1 font-mono text-tiny" :title="t.trace_id">{{ fmtTraceId(t.trace_id) }}</td>
             <td class="py-1 px-1 text-right" :style="{ color: t.elapsed_ms > 5000 ? '#ef4444' : t.elapsed_ms > 1000 ? '#f59e0b' : 'inherit' }">
               {{ fmtElapsed(t.elapsed_ms) }}
             </td>
-            <td class="py-1 px-1 text-right" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+            <td class="py-1 px-1 text-right" :style="{ color: 'var(--fg-2)' }">
               {{ fmtTime(t.start_ts_ms) }}
             </td>
             <td class="py-1 px-1">
@@ -93,7 +93,7 @@ function fmtTraceId(id: string): string {
                 <AlertTriangle :size="10" />
                 {{ t.exception_type.split('.').pop() || t.exception_type }}
               </span>
-              <span v-else :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)' }">—</span>
+              <span v-else :style="{ color: 'var(--fg-4)' }">—</span>
             </td>
             <td class="py-1 px-1 text-right">
               <a

@@ -20,12 +20,12 @@ defineEmits<{ (e: 'update:currentPath', path: string): void }>()
   >
     <Layers
       :size="13"
-      :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'"
+      :color="'var(--fg-3)'"
       class="flex-shrink-0"
     />
     <span
       class="text-tiny uppercase tracking-[0.18em] mr-1 flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >编辑中</span>
     <button
       v-for="tg in threadGroups"

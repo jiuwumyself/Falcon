@@ -136,26 +136,26 @@ const diskOpt = computed(() => makeOption('磁盘 IOPS', '#ec4899',
       class="rounded-2xl p-4 w-[760px] max-w-[90vw] max-h-[85vh] overflow-y-auto"
       :style="{
         background: isDark ? '#0d0d12' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        border: '1px solid var(--line)',
         boxShadow: '0 20px 60px rgba(0,0,0,0.58)',
       }"
     >
       <div class="flex items-center gap-2 mb-3">
         <Cpu :size="14" color="#3b82f6" />
-        <span class="text-[14px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+        <span class="text-[14px]" :style="{ color: 'var(--fg-1)' }">
           压力源系统指标
         </span>
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.62)' }">
+              :style="{ color: 'var(--fg-3)' }">
           {{ lg.pod_name }} · {{ lg.cpu_cores }} 核 / {{ lg.memory_gb }} GB · {{ lg.ip }}:{{ lg.port }}
         </span>
         <Loader v-if="loading" :size="11" class="ml-1 animate-spin"
-                :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'" />
+                :color="'var(--fg-3)'" />
         <button
           class="ml-auto flex items-center justify-center w-6 h-6 rounded cursor-pointer hover:bg-black/10"
           @click="emit('close')"
         >
-          <X :size="14" :color="isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)'" />
+          <X :size="14" :color="'var(--fg-2)'" />
         </button>
       </div>
 
@@ -165,25 +165,25 @@ const diskOpt = computed(() => makeOption('磁盘 IOPS', '#ec4899',
 
       <div class="grid grid-cols-2 gap-2.5">
         <div class="rounded-lg p-1"
-             :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)' }">
+             :style="{ background: 'var(--fill-1)' }">
           <v-chart :option="cpuOpt" :init-options="{ renderer: 'canvas' }" style="height: 160px" autoresize />
         </div>
         <div class="rounded-lg p-1"
-             :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)' }">
+             :style="{ background: 'var(--fill-1)' }">
           <v-chart :option="memOpt" :init-options="{ renderer: 'canvas' }" style="height: 160px" autoresize />
         </div>
         <div class="rounded-lg p-1"
-             :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)' }">
+             :style="{ background: 'var(--fill-1)' }">
           <v-chart :option="netOpt" :init-options="{ renderer: 'canvas' }" style="height: 160px" autoresize />
         </div>
         <div class="rounded-lg p-1"
-             :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)' }">
+             :style="{ background: 'var(--fill-1)' }">
           <v-chart :option="diskOpt" :init-options="{ renderer: 'canvas' }" style="height: 160px" autoresize />
         </div>
       </div>
 
       <p class="text-tiny mt-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }">
+         :style="{ color: 'var(--fg-3)' }">
         每 3s 主控代理拉取 agent psutil；保留最近 3 分钟数据
       </p>
     </div>

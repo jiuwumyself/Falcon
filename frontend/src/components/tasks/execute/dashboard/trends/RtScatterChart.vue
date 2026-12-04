@@ -68,7 +68,7 @@ const option = computed(() => ({
         :tip="'核心问题（负载）：并发上来后，单请求延迟分布怎么变？\n\n判读：\n· 主簇随 VU 缓慢上移 → 正常\n· 离群点（上方散点）随 VU 增多 → 长尾恶化，少量请求被拖慢\n· 主簇突然整体抬高 → 进入拐点后区'"
         :is-dark="isDark"
       >
-        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+        <span class="text-caption" :style="{ color: 'var(--fg-2)' }">
           请求响应时间散点（按并发）
         </span>
       </HoverTip>
@@ -78,7 +78,7 @@ const option = computed(() => ({
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >暂无数据</div>
     </div>
   </div>

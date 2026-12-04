@@ -115,8 +115,8 @@ watch(
 )
 
 const inputStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+  background: 'var(--fill-1)',
+  border: `1px solid var(--line)`,
   color: props.isDark ? '#fff' : '#1a1a2e',
 }))
 
@@ -179,7 +179,7 @@ const fields = computed<Field[]>(() => {
   <div class="flex flex-col gap-3">
     <p
       class="text-tiny uppercase tracking-[0.2em]"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >参数</p>
 
     <!-- Ultimate ThreadGroup：多峰行编辑器 -->
@@ -189,7 +189,7 @@ const fields = computed<Field[]>(() => {
         <span
           v-for="col in ultimateColDefs" :key="col.key"
           class="text-micro uppercase tracking-wider text-center truncate pb-0.5"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >{{ col.label }}</span>
         <span />
       </div>
@@ -242,7 +242,7 @@ const fields = computed<Field[]>(() => {
         <div v-for="f in fields" :key="f.name">
           <label
             class="block text-tiny uppercase tracking-wider mb-1 truncate"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
+            :style="{ color: 'var(--fg-3)' }"
             :title="f.hint || ''"
           >{{ f.label }}</label>
           <input

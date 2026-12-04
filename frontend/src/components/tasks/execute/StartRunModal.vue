@@ -155,19 +155,19 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
       class="rounded-2xl p-4 w-[520px] max-w-[90vw] max-h-[85vh] flex flex-col"
       :style="{
         background: isDark ? '#0d0d12' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        border: '1px solid var(--line)',
         boxShadow: '0 20px 60px rgba(0,0,0,0.58)',
       }"
     >
       <!-- 头部 -->
       <div class="flex items-center gap-2 mb-3">
         <Server :size="14" color="#3b82f6" />
-        <span class="text-[14px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+        <span class="text-[14px]" :style="{ color: 'var(--fg-1)' }">
           选择压力源
         </span>
         <button
           class="ml-auto flex items-center gap-1 text-tiny cursor-pointer disabled:opacity-50"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
+          :style="{ color: 'var(--fg-2)' }"
           :disabled="loading"
           title="刷新列表；含 SSH 机时会连机器自检 + 清残留 jmeter"
           @click="refresh(true)"
@@ -180,14 +180,14 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           class="flex items-center justify-center w-6 h-6 rounded cursor-pointer hover:bg-black/10"
           @click="emit('close')"
         >
-          <X :size="14" :color="isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)'" />
+          <X :size="14" :color="'var(--fg-2)'" />
         </button>
       </div>
 
       <!-- 容量摘要 -->
       <p class="text-caption mb-2"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
-        并发 <span :style="{ color: isDark ? '#fff' : '#1a1a2e' }">{{ vusers }}</span>
+         :style="{ color: 'var(--fg-2)' }">
+        并发 <span :style="{ color: 'var(--fg-1)' }">{{ vusers }}</span>
         <template v-if="!localOnly">
           · 建议 ≥{{ recommended }} 台 · 已选容量
           <span :style="{ color: capacityOk ? '#10b981' : '#f59e0b' }">{{ totalCapacity }}</span>
@@ -209,10 +209,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 
       <!-- agent 列表（只显示 status=idle 且心跳新鲜的，过滤 lost / 死壳）-->
       <div class="flex-1 min-h-0 overflow-y-auto rounded-lg border"
-           :style="{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }">
+           :style="{ borderColor: 'var(--line)' }">
         <p v-if="!visibleLgs.length && !loading"
            class="text-caption py-4 text-center"
-           :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
+           :style="{ color: 'var(--fg-3)' }">
           暂无可用压力源。压力机为固定编制，请联系运维确认 agent pod 状态。
         </p>
         <button
@@ -223,7 +223,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
             background: selected.has(g.id)
               ? (isDark ? 'rgba(59,130,246,0.12)' : 'rgba(59,130,246,0.08)')
               : 'transparent',
-            color: isDark ? '#fff' : '#1a1a2e',
+            color: 'var(--fg-1)',
           }"
           @click="toggle(g.id)"
         >
@@ -247,16 +247,16 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
               :style="{ background: 'rgba(168,85,247,0.16)', color: '#a855f7' }"
             >SSH</span>
             <span class="text-tiny flex-shrink-0"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }">
+                  :style="{ color: 'var(--fg-3)' }">
               {{ g.transport === 'ssh' ? `${g.ssh_user || 'root'}@${g.ip}` : `${g.ip}:${g.port}` }}
             </span>
           </span>
           <span class="text-tiny"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
+                :style="{ color: 'var(--fg-3)' }">
             {{ g.cpu_cores }}C/{{ g.memory_gb }}G
           </span>
           <span class="text-tiny"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
+                :style="{ color: 'var(--fg-3)' }">
             cap {{ g.max_vusers }}
           </span>
           <!-- 在线圆点（visibleLgs 全是 idle + 心跳新鲜，不需要 status 文本徽章）-->
@@ -289,8 +289,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         <button
           class="px-3 py-1.5 rounded-lg text-body cursor-pointer"
           :style="{
-            background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
-            color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)',
+            background: 'var(--fill-2)',
+            color: 'var(--fg-1)',
           }"
           @click="emit('close')"
         >取消</button>

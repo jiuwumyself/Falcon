@@ -134,7 +134,7 @@ function toggleExpand(label: string) {
 }
 
 const cardStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
+  background: 'var(--raised)',
   border: props.isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
   backdropFilter: 'blur(40px)',
 }))
@@ -161,7 +161,7 @@ const rowHoverBg = computed(() =>
         <Table2 :size="14" :color="headerColor" />
         <span
           class="text-body font-medium"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.83)' }"
+          :style="{ color: 'var(--fg-1)' }"
         >接口级统计</span>
         <span
           v-if="!isTerminal && stats.length"
@@ -176,7 +176,7 @@ const rowHoverBg = computed(() =>
       <span
         v-if="stats.length"
         class="text-tiny"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >点击表头排序</span>
     </div>
 
@@ -184,7 +184,7 @@ const rowHoverBg = computed(() =>
     <div
       v-if="!stats.length"
       class="text-center py-6 text-body"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >运行结束后展示接口级统计</div>
 
     <!-- 表格 -->
@@ -201,7 +201,7 @@ const rowHoverBg = computed(() =>
                 ci === 0 ? 'pl-2' : '',
                 ci === COLUMNS.length - 1 ? 'pr-2' : '',
               ]"
-              :style="{ color: sortCol === col.key ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)') : headerColor }"
+              :style="{ color: sortCol === col.key ? ('var(--fg-1)') : headerColor }"
               @click="setSort(col.key)"
             >
               <span class="inline-flex items-center gap-0.5" :class="col.align === 'right' ? 'flex-row-reverse' : ''">
@@ -234,7 +234,7 @@ const rowHoverBg = computed(() =>
                   <component
                     :is="expandedLabel === s.label ? ChevronDown : ChevronRight"
                     :size="11"
-                    :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'"
+                    :color="'var(--fg-3)'"
                   />
                   <span class="truncate" :title="isAll(s) ? '全部接口汇总' : s.label">{{ isAll(s) ? '全部' : s.label }}</span>
                 </div>
@@ -264,7 +264,7 @@ const rowHoverBg = computed(() =>
               <td colspan="9" class="py-3 px-4">
                 <div
                   class="flex flex-wrap gap-x-6 gap-y-2 text-caption"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
+                  :style="{ color: 'var(--fg-2)' }"
                 >
                   <div>Min <span :style="{ color: cellColor }">{{ fmtInt(s.min_ms) }} ms</span></div>
                   <div>平均响应大小 <span :style="{ color: cellColor }">{{ fmtKB(s.avg_bytes) }}</span></div>
@@ -276,7 +276,7 @@ const rowHoverBg = computed(() =>
                 >
                   <div
                     class="font-medium mb-1"
-                    :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
+                    :style="{ color: 'var(--fg-2)' }"
                   >错误明细</div>
                   <div class="flex flex-col gap-1.5">
                     <div
@@ -291,9 +291,9 @@ const rowHoverBg = computed(() =>
                       <!-- 完整响应 body 接在 code 后面（无 body 退回 HTTP 派生短句）-->
                       <span
                         class="font-mono text-tiny break-all flex-1 min-w-0"
-                        :style="{ color: isDark ? 'rgba(255,255,255,0.87)' : 'rgba(0,0,0,0.81)' }"
+                        :style="{ color: 'var(--fg-1)' }"
                       >{{ err.body || err.message }}</span>
-                      <span class="flex-shrink-0 tabular-nums" :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">×{{ fmtInt(err.count) }}</span>
+                      <span class="flex-shrink-0 tabular-nums" :style="{ color: 'var(--fg-3)' }">×{{ fmtInt(err.count) }}</span>
                     </div>
                   </div>
                 </div>

@@ -339,7 +339,7 @@ const titleTooltip = computed(() => {
     <div class="flex items-center justify-between px-1 mb-1">
       <HoverTip :tip="titleTooltip" :is-dark="isDark">
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+              :style="{ color: 'var(--fg-2)' }">
           {{ summary?.isFlatVu ? 'RPS 抖动（并发恒定）' : '并发-吞吐关系' }}
         </span>
       </HoverTip>
@@ -384,7 +384,7 @@ const titleTooltip = computed(() => {
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         暂无数据
       </div>

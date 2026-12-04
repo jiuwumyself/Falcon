@@ -59,7 +59,7 @@ const hasErrors = computed(() =>
 )
 
 const cardStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
+  background: 'var(--raised)',
   border: props.isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
   backdropFilter: 'blur(40px)',
 }))
@@ -71,7 +71,7 @@ const cardStyle = computed(() => ({
     <div
       v-if="loading && !stats.length"
       class="text-center py-6 text-body"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >加载中…</div>
     <div
       v-else-if="errorMessage && !stats.length"

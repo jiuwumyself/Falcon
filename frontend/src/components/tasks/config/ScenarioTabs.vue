@@ -35,7 +35,7 @@ const current = computed(() => scenarioById(props.modelValue))
               : (isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)'),
             border: modelValue === s.id
               ? `1px solid ${s.color}`
-              : `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+              : '1px solid var(--line)',
             transform: modelValue === s.id ? 'scale(1.04)' : 'scale(1)',
             boxShadow: modelValue === s.id
               ? `0 4px 14px ${s.color}55, 0 0 0 4px ${s.color}22`
@@ -57,7 +57,7 @@ const current = computed(() => scenarioById(props.modelValue))
             background: isDark ? 'rgba(20,20,20,0.96)' : 'rgba(255,255,255,0.98)',
             border: `1px solid ${s.color}55`,
             boxShadow: `0 8px 24px rgba(0,0,0,0.18)`,
-            color: isDark ? '#e8e8ed' : '#1a1a2e',
+            color: 'var(--fg-1)',
           }"
         >
           <div class="flex items-center gap-1.5 mb-1.5" :style="{ color: s.color }">
@@ -87,7 +87,7 @@ const current = computed(() => scenarioById(props.modelValue))
       :style="{
         background: `${current.color}14`,
         border: `1px solid ${current.color}33`,
-        color: isDark ? '#e8e8ed' : '#1a1a2e',
+        color: 'var(--fg-1)',
       }"
     >
       <div

@@ -51,7 +51,7 @@ watch(activeTabName, () => nextTick(updateSlider))
 <template>
   <div
     class="h-screen overflow-hidden transition-colors duration-500 relative"
-    :style="{ background: isDark ? '#0D0F14' : '#F4F5F8' }"
+    :style="{ background: 'var(--background)' }"
   >
     <template v-if="isDark">
       <div
@@ -70,26 +70,26 @@ watch(activeTabName, () => nextTick(updateSlider))
         <div class="flex items-center justify-between px-3 py-1.5">
           <div class="flex items-center gap-3">
             <div
-              class="flex items-center gap-1.5 pr-3 border-r border-white/[0.06] cursor-pointer"
+              class="flex items-center gap-1.5 pr-3 border-r border-line cursor-pointer"
               title="返回概览"
               @click="router.push('/home')"
             >
               <FalconLogo :size="18" />
               <span
                 class="text-caption tracking-tight hidden sm:block"
-                :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
+                :style="{ color: 'var(--fg-1)' }"
               >Falcon Eyes</span>
             </div>
             <div
               class="relative flex rounded-full p-0.5"
-              :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }"
+              :style="{ background: 'var(--fill-1)' }"
             >
               <Motion
                 class="absolute top-0.5 h-[calc(100%-4px)] rounded-full"
                 :animate="{ left: sliderStyle.left, width: sliderStyle.width }"
                 :transition="{ type: 'spring', stiffness: 400, damping: 30 }"
                 :style="{
-                  background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.9)',
+                  background: 'var(--raised)',
                   boxShadow: isDark ? '0 2px 8px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.08)',
                 }"
               />
@@ -100,7 +100,7 @@ watch(activeTabName, () => nextTick(updateSlider))
                 class="relative z-10 px-3 py-0.5 rounded-full text-caption transition-colors duration-200 cursor-pointer whitespace-nowrap"
                 :style="{
                   color: activeTabName === item.name
-                    ? isDark ? '#fff' : '#1a1a2e'
+                    ? 'var(--fg-1)'
                     : isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)',
                 }"
                 @click="handleNav(item.path)"
@@ -114,7 +114,7 @@ watch(activeTabName, () => nextTick(updateSlider))
               as="button"
               :while-tap="{ scale: 0.9 }"
               class="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer"
-              :style="{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }"
+              :style="{ background: 'var(--fill-2)' }"
               @click="(e: MouseEvent) => toggleTheme(e)"
             >
               <AnimatePresence mode="wait">
@@ -141,7 +141,7 @@ watch(activeTabName, () => nextTick(updateSlider))
               title="系统设置"
               @click="router.push('/settings')"
             >
-              <Settings :size="14" :color="activeTabName === 'settings' ? '#60a5fa' : (isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)')" />
+              <Settings :size="14" :color="activeTabName === 'settings' ? '#60a5fa' : ('var(--fg-2)')" />
             </Motion>
             <div class="relative">
               <Motion
@@ -154,7 +154,7 @@ watch(activeTabName, () => nextTick(updateSlider))
                 class="relative w-7 h-7 rounded-full flex items-center justify-center text-tiny text-white"
                 :style="{
                   background: 'linear-gradient(135deg, #3b82f6, #7c3aed)',
-                  border: `1.5px solid ${isDark ? '#0D0F14' : '#F4F5F8'}`,
+                  border: '1.5px solid var(--background)',
                 }"
               >FE</div>
             </div>

@@ -226,7 +226,7 @@ watch(chartRef, (v) => {
           :is-dark="isDark"
         >
           <span class="text-caption"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }">
+                :style="{ color: 'var(--fg-1)' }">
             延迟 · ms{{ effectiveExcludeKo ? ' · 剔除失败' : '' }}
           </span>
         </HoverTip>
@@ -235,7 +235,7 @@ watch(chartRef, (v) => {
       <div
         class="flex items-center text-caption rounded-md p-0.5 gap-0.5"
         :style="{
-          background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
+          background: 'var(--fill-1)',
           border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
         }"
       >
@@ -244,10 +244,10 @@ watch(chartRef, (v) => {
           class="px-2.5 py-0.5 rounded transition-colors cursor-pointer"
           :style="{
             background: mode === 'tx-p95'
-              ? (isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.95)')
+              ? ('var(--raised)')
               : 'transparent',
             color: mode === 'tx-p95'
-              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)')
+              ? ('var(--fg-1)')
               : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
           }"
           @click="mode = 'tx-p95'"
@@ -257,10 +257,10 @@ watch(chartRef, (v) => {
           class="px-2.5 py-0.5 rounded transition-colors cursor-pointer"
           :style="{
             background: mode === 'all-percentiles'
-              ? (isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.95)')
+              ? ('var(--raised)')
               : 'transparent',
             color: mode === 'all-percentiles'
-              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)')
+              ? ('var(--fg-1)')
               : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
           }"
           @click="mode = 'all-percentiles'"
@@ -271,10 +271,10 @@ watch(chartRef, (v) => {
           title="按秒拆 Connect / 服务端处理 / 数据接收 三段堆叠，看 RT 高在哪一段"
           :style="{
             background: mode === 'breakdown'
-              ? (isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.95)')
+              ? ('var(--raised)')
               : 'transparent',
             color: mode === 'breakdown'
-              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)')
+              ? ('var(--fg-1)')
               : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
           }"
           @click="mode = 'breakdown'"
@@ -305,7 +305,7 @@ watch(chartRef, (v) => {
               class="transition-opacity"
               :class="row.clickable ? 'cursor-pointer' : ''"
               :style="{
-                color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)',
+                color: 'var(--fg-1)',
                 opacity: row.visible ? 1 : 0.35,
               }"
               @click="onRowClick(row)"

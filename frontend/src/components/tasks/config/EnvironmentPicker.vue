@@ -57,15 +57,15 @@ function currentLabel(): string {
     <button
       class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-body cursor-pointer"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
-        color: isDark ? '#fff' : '#1a1a2e',
+        background: 'var(--fill-1)',
+        border: '1px solid var(--line)',
+        color: 'var(--fg-1)',
       }"
       @click="open = !open"
     >
-      <Globe :size="12" :color="isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)'" />
+      <Globe :size="12" :color="'var(--fg-2)'" />
       环境：{{ currentLabel() }}
-      <ChevronDown :size="12" :color="isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.58)'" />
+      <ChevronDown :size="12" :color="'var(--fg-3)'" />
     </button>
 
     <!-- dropdown -->
@@ -74,7 +74,7 @@ function currentLabel(): string {
       class="absolute top-full left-0 mt-1 w-[260px] rounded-lg z-20 py-1"
       :style="{
         background: isDark ? '#111116' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        border: '1px solid var(--line)',
         boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
       }"
     >
@@ -87,7 +87,7 @@ function currentLabel(): string {
         class="w-full flex items-center px-3 py-1.5 text-body cursor-pointer hover:bg-black/5"
         :style="{
           color: modelValue == null
-            ? (isDark ? '#fff' : '#1a1a2e')
+            ? ('var(--fg-1)')
             : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
         }"
         @click="pick(null)"
@@ -99,7 +99,7 @@ function currentLabel(): string {
         class="w-full flex items-center gap-1 px-3 py-1.5 text-body cursor-pointer hover:bg-black/5"
         :style="{
           color: e.id === modelValue
-            ? (isDark ? '#fff' : '#1a1a2e')
+            ? ('var(--fg-1)')
             : (isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)'),
           background: e.id === modelValue
             ? (isDark ? 'rgba(139,92,246,0.12)' : 'rgba(139,92,246,0.08)')
@@ -118,15 +118,15 @@ function currentLabel(): string {
         >默认</span>
         <span
           class="text-tiny ml-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >{{ e.host_entries.length }} hosts</span>
       </button>
 
       <div
         class="border-t mt-1 pt-1.5 px-3 py-1.5 text-tiny flex items-center gap-1"
         :style="{
-          borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-          color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)',
+          borderColor: 'var(--line)',
+          color: 'var(--fg-3)',
         }"
       >
         <Settings2 :size="10" />

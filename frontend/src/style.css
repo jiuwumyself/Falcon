@@ -6,16 +6,27 @@
 
 :root {
   --font-size: 16px;
-  --background: #F4F5F8;
+  --background: #EEF1F5;
   --foreground: #0F172A;
   /* 文字四级层次：主文 / 次要 / 辅助 / 禁用。组件里优先用 text-fg-* 而不是手写 rgba */
-  --fg-1: #0F172A;
-  --fg-2: rgba(15, 23, 42, 0.78);
-  --fg-3: rgba(15, 23, 42, 0.6);
-  --fg-4: rgba(15, 23, 42, 0.42);
-  --line: rgba(15, 23, 42, 0.1);
-  --line-strong: rgba(15, 23, 42, 0.16);
-  --surface-1: rgba(255, 255, 255, 0.72);
+  --fg-1: #0B1220;
+  --fg-2: #2A3445;
+  --fg-3: #4A5465;
+  --fg-4: #687283;
+  --fg-5: #B4BBC6;
+  --line-soft: rgba(15, 23, 42, 0.06);
+  --line: rgba(15, 23, 42, 0.09);
+  --line-strong: rgba(15, 23, 42, 0.15);
+  /* 填充阶梯：hover / 选中 / 输入框底 等叠加层 */
+  --fill-0: rgba(15, 23, 42, 0.018);
+  --fill-1: rgba(15, 23, 42, 0.035);
+  --fill-2: rgba(15, 23, 42, 0.055);
+  --fill-3: rgba(15, 23, 42, 0.085);
+  /* 面层级：页面底 → 外壳 → 卡片（实色，不再半透明叠灰） */
+  --shell: #FBFCFD;
+  --raised: #FFFFFF;
+  --shell-shadow: 0 1px 2px rgba(16, 24, 40, 0.04), 0 12px 32px -12px rgba(16, 24, 40, 0.12);
+  --surface-1: #FFFFFF;
   --surface-2: #FFFFFF;
   --card: rgba(255, 255, 255, 0.6);
   --card-foreground: #1a1a2e;
@@ -39,7 +50,9 @@
   --font-weight-normal: 400;
   --ring: oklch(0.708 0 0);
   --radius: 0.625rem;
-  color-scheme: light dark;
+  /* 跟随站内主题而非系统：否则系统深色 + 站内浅色时原生复选框/滚动条是黑的 */
+  color-scheme: light;
+  accent-color: var(--primary);
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
@@ -47,16 +60,26 @@
 }
 
 .dark {
-  --background: #0D0F14;
+  color-scheme: dark;
+  --background: #0A0C10;
   --foreground: #F3F4F6;
-  --fg-1: #F3F4F6;
-  --fg-2: rgba(255, 255, 255, 0.8);
-  --fg-3: rgba(255, 255, 255, 0.62);
-  --fg-4: rgba(255, 255, 255, 0.42);
-  --line: rgba(255, 255, 255, 0.1);
-  --line-strong: rgba(255, 255, 255, 0.16);
-  --surface-1: rgba(255, 255, 255, 0.045);
-  --surface-2: rgba(255, 255, 255, 0.075);
+  --fg-1: #F4F6FA;
+  --fg-2: #D2D7E0;
+  --fg-3: #A8B0BD;
+  --fg-4: #808999;
+  --fg-5: #3D4450;
+  --line-soft: rgba(255, 255, 255, 0.06);
+  --line: rgba(255, 255, 255, 0.09);
+  --line-strong: rgba(255, 255, 255, 0.15);
+  --fill-0: rgba(255, 255, 255, 0.025);
+  --fill-1: rgba(255, 255, 255, 0.045);
+  --fill-2: rgba(255, 255, 255, 0.07);
+  --fill-3: rgba(255, 255, 255, 0.1);
+  --shell: #111318;
+  --raised: #171A20;
+  --shell-shadow: 0 0 0 1px rgba(0, 0, 0, 0.4), 0 16px 48px -16px rgba(0, 0, 0, 0.7);
+  --surface-1: #171A20;
+  --surface-2: #1C2027;
   --card: rgba(255, 255, 255, 0.05);
   --card-foreground: #F3F4F6;
   --popover: rgba(20, 20, 30, 0.9);
@@ -84,6 +107,14 @@
   --color-fg-4: var(--fg-4);
   --color-line: var(--line);
   --color-line-strong: var(--line-strong);
+  --color-line-soft: var(--line-soft);
+  --color-fg-5: var(--fg-5);
+  --color-fill-0: var(--fill-0);
+  --color-fill-1: var(--fill-1);
+  --color-fill-2: var(--fill-2);
+  --color-fill-3: var(--fill-3);
+  --color-shell: var(--shell);
+  --color-raised: var(--raised);
   --color-surface-1: var(--surface-1);
   --color-surface-2: var(--surface-2);
   --color-background: var(--background);

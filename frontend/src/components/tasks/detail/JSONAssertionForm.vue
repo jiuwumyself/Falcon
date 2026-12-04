@@ -26,8 +26,8 @@ watch(() => props.detail, (d) => {
 watch(local, () => emit('update:detail', { ...local }), { deep: true })
 
 const inputStyle = (isDark: boolean) => ({
-  background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+  background: 'var(--fill-1)',
+  border: `1px solid var(--line)`,
   color: isDark ? '#fff' : '#1a1a2e',
 })
 </script>
@@ -35,7 +35,7 @@ const inputStyle = (isDark: boolean) => ({
 <template>
   <div class="flex flex-col gap-4">
     <div class="flex flex-col gap-1">
-      <label class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">JSONPath 表达式</label>
+      <label class="text-caption" :style="{ color: 'var(--fg-3)' }">JSONPath 表达式</label>
       <input
         v-model="local.jsonPath"
         type="text"
@@ -46,7 +46,7 @@ const inputStyle = (isDark: boolean) => ({
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">期望值</label>
+      <label class="text-caption" :style="{ color: 'var(--fg-3)' }">期望值</label>
       <input
         v-model="local.expectedValue"
         type="text"
@@ -57,7 +57,7 @@ const inputStyle = (isDark: boolean) => ({
     </div>
 
     <div class="flex flex-col gap-2">
-      <label class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">选项</label>
+      <label class="text-caption" :style="{ color: 'var(--fg-3)' }">选项</label>
       <div
         v-for="f in [
           { key: 'jsonValidation', label: 'JSON 验证（期望值非空时断言值）' },
@@ -73,7 +73,7 @@ const inputStyle = (isDark: boolean) => ({
           :checked="(local as Record<string, string | boolean>)[f.key] as boolean"
           @change="(local as Record<string, string | boolean>)[f.key] = ($event.target as HTMLInputElement).checked"
         />
-        <label class="text-body" :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }">{{ f.label }}</label>
+        <label class="text-body" :style="{ color: 'var(--fg-1)' }">{{ f.label }}</label>
       </div>
     </div>
   </div>

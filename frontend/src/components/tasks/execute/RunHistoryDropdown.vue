@@ -156,7 +156,7 @@ async function onDeleteRun(r: TaskRun) {
     <button
       class="flex items-center gap-1.5 px-3 py-2 text-body cursor-pointer flex-shrink-0 transition-colors"
       :style="{ color: historyOpen
-        ? (isDark ? '#fff' : '#1a1a2e')
+        ? ('var(--fg-1)')
         : (isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)') }"
       :title="`历史 ${runs.length} 次运行`"
       @click.stop="toggleHistory"
@@ -178,7 +178,7 @@ async function onDeleteRun(r: TaskRun) {
           transform: panelStyle.transform,
           zIndex: 1000,
           background: isDark ? 'rgba(20,20,26,0.92)' : 'rgba(255,255,255,0.96)',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.07)'}`,
+          border: '1px solid var(--line)',
           boxShadow: '0 12px 32px rgba(0,0,0,0.22)',
         }"
       >
@@ -187,19 +187,19 @@ async function onDeleteRun(r: TaskRun) {
           class="sticky top-0 z-10"
           :style="{
             background: isDark ? 'rgba(20,20,26,0.96)' : 'rgba(255,255,255,0.98)',
-            borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)'}`,
+            borderBottom: '1px solid var(--line)',
           }"
         >
           <div
             class="px-3 pt-2 pb-1 text-caption font-medium flex items-center gap-1.5"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }"
+            :style="{ color: 'var(--fg-1)' }"
           >
             <History :size="12" /> 运行历史
             <span class="opacity-50">· {{ runs.length }} 次</span>
           </div>
           <div
             class="grid items-center gap-2 px-3 pb-1.5 text-micro uppercase tracking-wider"
-            :style="{ gridTemplateColumns: HISTORY_GRID, color: isDark ? 'rgba(255,255,255,0.62)' : 'rgba(0,0,0,0.57)' }"
+            :style="{ gridTemplateColumns: HISTORY_GRID, color: 'var(--fg-3)' }"
           >
             <span>状态</span>
             <span>时间</span>
@@ -250,12 +250,12 @@ async function onDeleteRun(r: TaskRun) {
 
             <!-- 时长 -->
             <span class="text-tiny tabular-nums truncate"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+                  :style="{ color: 'var(--fg-3)' }"
                   title="执行时长（结束 - 开始）">{{ durationLabel(r) }}</span>
 
             <!-- VU -->
             <span class="text-tiny tabular-nums"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+                  :style="{ color: 'var(--fg-3)' }"
                   title="启动时快照的总计划线程数（按各 TG 配置求和）">{{ plannedVuOf(r) }}</span>
 
             <!-- 成功率 -->
@@ -278,16 +278,16 @@ async function onDeleteRun(r: TaskRun) {
                 class="absolute left-0 top-full mt-1 px-2 py-1.5 rounded-lg shadow-lg z-30 min-w-[200px] text-caption"
                 :style="{
                   background: isDark ? 'rgba(20,20,30,0.97)' : 'rgba(255,255,255,0.98)',
-                  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+                  border: '1px solid var(--line)',
                   backdropFilter: 'blur(20px)',
                 }"
               >
                 <div class="text-tiny uppercase tracking-wider mb-1.5"
-                     :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">该 run 跑时 TG 快照</div>
+                     :style="{ color: 'var(--fg-3)' }">该 run 跑时 TG 快照</div>
                 <div v-for="(cfg, i) in r.thread_groups_config_snapshot" :key="i"
                      class="flex items-center gap-1.5 py-0.5">
                   <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" :style="{ background: scenarioOf(cfg).color }" />
-                  <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">{{ scenarioOf(cfg).label }}</span>
+                  <span :style="{ color: 'var(--fg-1)' }">{{ scenarioOf(cfg).label }}</span>
                   <span class="ml-auto font-mono text-tiny opacity-50">{{ cfg.path }}</span>
                 </div>
               </div>
@@ -304,7 +304,7 @@ async function onDeleteRun(r: TaskRun) {
               @click.stop="onToggleBaseline(r)"
             >
               <Star :size="13"
-                    :color="r.is_baseline ? '#f59e0b' : (isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.28)')"
+                    :color="r.is_baseline ? '#f59e0b' : ('var(--fg-4)')"
                     :fill="r.is_baseline ? '#f59e0b' : 'none'" />
             </button>
 

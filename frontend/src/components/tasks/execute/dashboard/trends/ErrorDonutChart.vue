@@ -98,10 +98,10 @@ function onLeave() {
   <div class="flex flex-col h-full min-h-0">
     <div
       class="text-body font-medium mb-2 flex-shrink-0 flex items-baseline gap-1.5"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.85)' }"
+      :style="{ color: 'var(--fg-1)' }"
     >
       错误构成
-      <span class="text-caption font-normal" :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
+      <span class="text-caption font-normal" :style="{ color: 'var(--fg-3)' }">
         · 失败原因分类
       </span>
     </div>
@@ -119,13 +119,13 @@ function onLeave() {
           <span
             class="text-[20px] font-medium tabular-nums leading-none transition-colors duration-150"
             :style="{
-              color: centerColor || (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.82)'),
+              color: centerColor || ('var(--fg-1)'),
               letterSpacing: '-0.5px',
             }"
           >{{ centerCount }}</span>
           <span
             class="text-tiny mt-1 transition-colors duration-150"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+            :style="{ color: 'var(--fg-3)' }"
           >{{ centerLabel }}</span>
         </div>
       </div>
@@ -138,10 +138,10 @@ function onLeave() {
           class="flex items-center justify-between py-1.5 text-body cursor-default transition-colors"
           :style="{
             borderBottom: i < slices.length - 1
-              ? `0.5px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)'}`
+              ? '0.5px solid var(--line)'
               : 'none',
             background: hovered?.key === s.key
-              ? (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)')
+              ? ('var(--fill-1)')
               : 'transparent',
           }"
           :title="s.label"
@@ -150,13 +150,13 @@ function onLeave() {
         >
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: s.color }" />
-            <span class="truncate" :style="{ color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)' }">{{ s.label }}</span>
+            <span class="truncate" :style="{ color: 'var(--fg-1)' }">{{ s.label }}</span>
           </div>
           <div class="flex items-center gap-3 flex-shrink-0">
             <span
               class="tabular-nums font-medium text-right"
               style="min-width: 38px"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.82)' }"
+              :style="{ color: 'var(--fg-1)' }"
             >{{ s.count.toLocaleString() }}</span>
             <span
               class="tabular-nums text-caption text-right"

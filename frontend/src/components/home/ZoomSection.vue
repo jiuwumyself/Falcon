@@ -1,10 +1,9 @@
 <script setup lang="ts">
-import { computed, ref, type Ref } from 'vue'
+import { ref, type Ref } from 'vue'
 import { Motion, useInView, useScroll, useTransform } from 'motion-v'
 import { TrendingUp, Activity } from 'lucide-vue-next'
 import AnimNum from './AnimNum.vue'
 import Spark from './Spark.vue'
-import { useTheme } from '@/composables/useTheme'
 
 interface ModData {
   taskVolume: number
@@ -31,8 +30,6 @@ const props = defineProps<{
   scrollContainer: Ref<HTMLElement | null>
 }>()
 
-const { theme } = useTheme()
-const isDark = computed(() => theme.value === 'dark')
 const sectionRef = ref<HTMLDivElement | null>(null)
 const inView = useInView(sectionRef, { amount: 0.35 })
 
@@ -118,11 +115,11 @@ const METRICS = [
           </div>
           <h2
             class="text-[40px] lg:text-[56px] tracking-tight"
-            :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
+            :style="{ color: 'var(--fg-1)' }"
           >{{ mod.title }}</h2>
           <p
             class="text-body mt-2"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+            :style="{ color: 'var(--fg-4)' }"
           >{{ mod.subtitle }}</p>
         </Motion>
 
@@ -135,13 +132,13 @@ const METRICS = [
             :transition="{ delay: 0.15 + mi * 0.08, type: 'spring', stiffness: 200 }"
             class="min-w-[120px] rounded-2xl p-4 lg:p-5"
             :style="{
-              background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(0,0,0,0.02)',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'}`,
+              background: 'var(--fill-0)',
+              border: '1px solid var(--line-soft)',
             }"
           >
             <p
               class="text-[30px] lg:text-[36px] tracking-tighter leading-none"
-              :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
+              :style="{ color: 'var(--fg-1)' }"
             >
               <AnimNum
                 :value="(mod.data as any)[m.key]"
@@ -152,7 +149,7 @@ const METRICS = [
             </p>
             <p
               class="text-micro mt-2 uppercase tracking-wider"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+              :style="{ color: 'var(--fg-4)' }"
             >{{ m.label }}</p>
           </Motion>
         </div>
@@ -165,7 +162,7 @@ const METRICS = [
           >
             <p
               class="text-tiny mb-3 flex items-center justify-center gap-1.5 uppercase tracking-wider"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+              :style="{ color: 'var(--fg-4)' }"
             >
               <TrendingUp :size="10" /> 成功率
             </p>
@@ -178,7 +175,7 @@ const METRICS = [
           >
             <p
               class="text-tiny mb-3 flex items-center justify-center gap-1.5 uppercase tracking-wider"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+              :style="{ color: 'var(--fg-4)' }"
             >
               <Activity :size="10" /> 并发
             </p>

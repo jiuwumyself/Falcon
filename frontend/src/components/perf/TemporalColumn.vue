@@ -48,29 +48,29 @@ function focusedDate(t: string | null) {
           as="button"
           :while-tap="{ scale: 0.8 }"
           class="cursor-pointer p-1.5 rounded-lg"
-          :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }"
+          :style="{ background: 'var(--fill-1)' }"
           @click="prev"
         >
-          <ChevronLeft :size="16" :color="isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'" />
+          <ChevronLeft :size="16" :color="'var(--fg-3)'" />
         </Motion>
         <div class="text-center">
           <p
             class="text-[18px] tracking-wide"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }"
+            :style="{ color: 'var(--fg-1)' }"
           >{{ MONTH_NAMES[vm] }}</p>
           <p
             class="text-body"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }"
+            :style="{ color: 'var(--fg-5)' }"
           >{{ vy }}</p>
         </div>
         <Motion
           as="button"
           :while-tap="{ scale: 0.8 }"
           class="cursor-pointer p-1.5 rounded-lg"
-          :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }"
+          :style="{ background: 'var(--fill-1)' }"
           @click="next"
         >
-          <ChevronRight :size="16" :color="isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'" />
+          <ChevronRight :size="16" :color="'var(--fg-3)'" />
         </Motion>
       </div>
 
@@ -78,7 +78,7 @@ function focusedDate(t: string | null) {
         <div v-for="w in WEEK_DAYS" :key="w" class="text-center py-1">
           <span
             class="text-caption tracking-wider"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
+            :style="{ color: 'var(--fg-5)' }"
           >{{ w }}</span>
         </div>
       </div>
@@ -158,7 +158,7 @@ function focusedDate(t: string | null) {
 
     <p
       class="text-caption uppercase tracking-[0.2em] px-2 mb-3"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
+      :style="{ color: 'var(--fg-5)' }"
     >Team Matrix</p>
     <div class="flex-1 overflow-y-auto flex flex-col gap-2">
       <Motion
@@ -168,7 +168,7 @@ function focusedDate(t: string | null) {
         :animate="{ opacity: 1, x: 0 }"
         :transition="{ delay: i * 0.06, type: 'spring', ...SPRING }"
         class="flex items-center gap-3 px-2.5 py-2.5 rounded-xl cursor-pointer group"
-        :style="{ background: isDark ? 'rgba(255,255,255,0.015)' : 'rgba(0,0,0,0.01)' }"
+        :style="{ background: 'var(--fill-0)' }"
       >
         <div class="relative flex-shrink-0">
           <svg width="44" height="44" viewBox="0 0 44 44" class="absolute inset-0">
@@ -205,11 +205,11 @@ function focusedDate(t: string | null) {
         <div class="min-w-0 flex-1">
           <p
             class="text-body truncate"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.83)' : 'rgba(0,0,0,0.77)' }"
+            :style="{ color: 'var(--fg-2)' }"
           >{{ p.name }}</p>
           <p
             class="text-caption"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
+            :style="{ color: 'var(--fg-5)' }"
           >{{ p.role }}</p>
         </div>
         <div class="flex items-center gap-1.5">

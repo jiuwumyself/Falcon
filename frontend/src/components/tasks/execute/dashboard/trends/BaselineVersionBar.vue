@@ -102,7 +102,7 @@ const option = computed(() => {
   <div class="flex flex-col h-full">
     <div class="flex items-center justify-between gap-2 px-1 mb-1">
       <HoverTip :tip="tip" :is-dark="isDark">
-        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+        <span class="text-caption" :style="{ color: 'var(--fg-2)' }">
           {{ comparing ? '版本基准对比（当前 vs 历史）' : '本次延迟分布（均值/P90/P99）' }}
         </span>
       </HoverTip>

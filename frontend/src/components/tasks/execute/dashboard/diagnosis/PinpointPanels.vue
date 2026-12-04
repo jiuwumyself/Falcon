@@ -8,8 +8,8 @@ import type { DiagnosisResponse } from '@/types/task'
 const props = defineProps<{ data: DiagnosisResponse | null; runId?: string | null; isDark: boolean }>()
 const d = (l: string, dk: string) => (props.isDark ? dk : l)
 const card = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
-  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+  background: 'var(--raised)',
+  border: `1px solid var(--line)`,
 }))
 
 const tx = computed(() => props.data?.transactions)

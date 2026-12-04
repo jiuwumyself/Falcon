@@ -114,10 +114,10 @@ const option = computed(() => {
   <div class="flex flex-col">
     <div
       class="text-body font-medium mb-2"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)' }"
+      :style="{ color: 'var(--fg-1)' }"
     >
       各接口响应时间分布
-      <span class="text-caption font-normal" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">
+      <span class="text-caption font-normal" :style="{ color: 'var(--fg-3)' }">
         · min / 均值 / p99（ms）
       </span>
     </div>

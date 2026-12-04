@@ -132,17 +132,17 @@ onBeforeUnmount(() => {
   <div
     class="rounded-xl p-3"
     :style="{
-      background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+      background: 'var(--fill-1)',
+      border: '1px solid var(--line)',
     }"
   >
     <!-- 顶部容量摘要 -->
     <div class="flex items-center gap-3 mb-2.5">
-      <Server :size="14" :color="isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'" />
-      <span class="text-body" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+      <Server :size="14" :color="'var(--fg-2)'" />
+      <span class="text-body" :style="{ color: 'var(--fg-1)' }">
         压力源
       </span>
-      <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
+      <span class="text-caption" :style="{ color: 'var(--fg-3)' }">
         并发 {{ vusers }} · 建议 ≥{{ recommended }} 台 · 已选容量
         <span :style="{ color: totalCapacity >= vusers ? '#10b981' : '#f59e0b' }">
           {{ totalCapacity }}
@@ -151,7 +151,7 @@ onBeforeUnmount(() => {
       </span>
       <button
         class="ml-auto flex items-center gap-1 text-caption cursor-pointer disabled:opacity-50"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
+        :style="{ color: 'var(--fg-2)' }"
         :disabled="loading"
         @click="refresh"
       >
@@ -167,7 +167,7 @@ onBeforeUnmount(() => {
 
     <!-- 表格 / 空态 -->
     <div v-if="!lgs.length" class="text-caption py-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
+         :style="{ color: 'var(--fg-3)' }">
       暂无压力源。点下方「+ 扩容」拉起 agent，或确认 docker-compose 已启 agent 服务。
     </div>
     <div v-else class="flex flex-col gap-1.5 max-h-[180px] overflow-y-auto pr-1">
@@ -198,11 +198,11 @@ onBeforeUnmount(() => {
           <CheckCircle2 v-if="selected.has(g.id)" :size="10" color="#fff" />
         </span>
         <span class="flex-1 min-w-0 truncate"
-              :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+              :style="{ color: 'var(--fg-1)' }">
           {{ g.pod_name }}
         </span>
         <span class="text-tiny"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
+              :style="{ color: 'var(--fg-3)' }">
           {{ g.cpu_cores }}C/{{ g.memory_gb }}G · cap {{ g.max_vusers }}
         </span>
         <span
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
         >{{ g.status }}</span>
         <button
           class="flex items-center justify-center cursor-pointer"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
+          :style="{ color: 'var(--fg-2)' }"
           title="查看系统指标"
           @click.stop="emit('view-metrics', g)"
         >
@@ -226,7 +226,7 @@ onBeforeUnmount(() => {
     <!-- 扩容 / 缩容控件 -->
     <div class="flex items-center gap-1.5 mt-2.5 pt-2.5"
          :style="{
-           borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+           borderTop: '1px solid var(--line)',
          }">
       <input
         v-model.number="scaleCount"
@@ -235,9 +235,9 @@ onBeforeUnmount(() => {
         max="20"
         class="w-12 px-1.5 py-0.5 rounded text-caption text-center outline-none"
         :style="{
-          background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-          color: isDark ? '#fff' : '#1a1a2e',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+          background: 'var(--fill-1)',
+          color: 'var(--fg-1)',
+          border: '1px solid var(--line)',
         }"
       />
       <button
@@ -255,7 +255,7 @@ onBeforeUnmount(() => {
       </button>
       <button
         class="ml-auto flex items-center gap-1 px-2 py-1 rounded text-caption cursor-pointer disabled:opacity-50"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
+        :style="{ color: 'var(--fg-2)' }"
         :disabled="scaling || props.busy"
         @click="releaseIdle"
       >

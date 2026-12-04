@@ -183,7 +183,7 @@ const isEmpty = computed(() => !loading.value && tree.value.length === 0)
     <div
       v-if="loading"
       class="flex items-center gap-2 text-body py-3"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >
       <Motion
         as="div"
@@ -199,7 +199,7 @@ const isEmpty = computed(() => !loading.value && tree.value.length === 0)
     <p
       v-else-if="isEmpty"
       class="text-body py-6 text-center"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >
       没有解析到任何组件
     </p>
@@ -208,8 +208,8 @@ const isEmpty = computed(() => !loading.value && tree.value.length === 0)
       v-else
       class="rounded-lg py-2"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.015)' : 'rgba(0,0,0,0.015)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'}`,
+        background: 'var(--fill-0)',
+        border: '1px solid var(--line-soft)',
       }"
     >
       <ComponentNode

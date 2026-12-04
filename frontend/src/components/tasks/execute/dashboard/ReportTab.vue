@@ -67,7 +67,7 @@ watch(() => props.run?.run_id, fetchStatus, { immediate: true })
     <!-- 头：状态 + 新窗口打开（仅 ready）-->
     <div
       class="flex items-center justify-between gap-2 px-3 py-2 text-caption flex-shrink-0"
-      :style="{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}` }"
+      :style="{ borderBottom: '1px solid var(--line)' }"
     >
       <div class="flex items-center gap-1.5" :style="{ color: muted }">
         <FileText :size="12" />
@@ -104,7 +104,7 @@ watch(() => props.run?.run_id, fetchStatus, { immediate: true })
     <div v-else-if="view === 'can_generate'"
          class="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
       <FileBarChart :size="32" :style="{ color: muted }" />
-      <div class="text-body" :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)' }">
+      <div class="text-body" :style="{ color: 'var(--fg-1)' }">
         点击生成 JMeter 原生 HTML 报告（含 Apdex / 各接口表 / 完整图表）
       </div>
       <div class="text-caption max-w-[440px]" :style="{ color: muted }">

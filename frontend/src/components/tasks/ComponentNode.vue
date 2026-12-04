@@ -258,9 +258,9 @@ const stripeColor = computed(() =>
 )
 
 const toolbarBtnStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)',
+  background: 'var(--fill-2)',
   color: props.isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.77)',
-  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+  border: `1px solid var(--line)`,
 }))
 </script>
 
@@ -299,7 +299,7 @@ const toolbarBtnStyle = computed(() => ({
         >
           <ChevronRight
             :size="14"
-            :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.58)'"
+            :color="'var(--fg-3)'"
           />
         </Motion>
       </button>
@@ -329,7 +329,7 @@ const toolbarBtnStyle = computed(() => ({
         :style="{
           background: isDark ? 'rgba(59,130,246,0.1)' : 'rgba(59,130,246,0.08)',
           border: `1px solid ${isDark ? 'rgba(59,130,246,0.45)' : 'rgba(59,130,246,0.4)'}`,
-          color: isDark ? '#fff' : '#1a1a2e',
+          color: 'var(--fg-1)',
         }"
         @blur="commitRename"
         @keyup.enter="commitRename"
@@ -342,7 +342,7 @@ const toolbarBtnStyle = computed(() => ({
         :class="!isRootTestPlan && isEditable ? 'cursor-pointer hover:underline' : !isRootTestPlan ? 'cursor-text' : ''"
         :style="{
           color: isThreadGroup && node.enabled
-            ? (isDark ? '#ffffff' : '#0D0F14')
+            ? ('var(--fg-1)')
             : (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.81)'),
           fontWeight: isThreadGroup && node.enabled ? 600 : 400,
         }"
@@ -356,7 +356,7 @@ const toolbarBtnStyle = computed(() => ({
       <!-- tag (muted mono) -->
       <span
         class="text-caption font-mono truncate"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         {{ node.tag }}
       </span>
@@ -372,7 +372,7 @@ const toolbarBtnStyle = computed(() => ({
             <Search
               :size="12"
               class="absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"
-              :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'"
+              :color="'var(--fg-3)'"
             />
             <input
               v-if="ctx"
@@ -381,9 +381,9 @@ const toolbarBtnStyle = computed(() => ({
               placeholder="搜索组件..."
               class="w-[180px] pl-7 pr-2 py-1 rounded-md text-body outline-none"
               :style="{
-                background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-                border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
-                color: isDark ? '#fff' : '#1a1a2e',
+                background: 'var(--fill-1)',
+                border: '1px solid var(--line)',
+                color: 'var(--fg-1)',
               }"
             />
           </div>
@@ -420,8 +420,8 @@ const toolbarBtnStyle = computed(() => ({
             class="w-7 h-5 rounded-md flex items-center justify-center flex-shrink-0 mr-1.5 transition-colors"
             :title="csvBinding ? `当前 CSV: ${csvBinding.filename}（点击替换）` : '上传 CSV 参数化文件'"
             :style="{
-              background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+              background: 'var(--fill-2)',
+              border: '1px solid var(--line)',
               cursor: csvUploading ? 'wait' : 'pointer',
               opacity: csvUploading ? 0.6 : 1,
               color: csvBinding
@@ -448,11 +448,11 @@ const toolbarBtnStyle = computed(() => ({
             class="w-7 h-5 rounded-md flex items-center justify-center flex-shrink-0 mr-1.5 transition-colors"
             title="上传 JAR 到 JMeter lib/ext/"
             :style="{
-              background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+              background: 'var(--fill-2)',
+              border: '1px solid var(--line)',
               cursor: jarUploading ? 'wait' : 'pointer',
               opacity: jarUploading ? 0.6 : 1,
-              color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)',
+              color: 'var(--fg-2)',
             }"
             :disabled="jarUploading"
             @click.stop="jarInput?.click()"

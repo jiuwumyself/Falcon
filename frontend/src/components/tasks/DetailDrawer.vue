@@ -104,31 +104,31 @@ const title = computed(() => {
         class="fixed top-0 right-0 bottom-0 w-[420px] z-50 flex flex-col"
         :style="{
           background: isDark ? '#0f0f17' : '#ffffff',
-          borderLeft: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+          borderLeft: '1px solid var(--line)',
           boxShadow: '-8px 0 30px rgba(0,0,0,0.15)',
         }"
       >
         <!-- Header -->
         <div
           class="flex items-start justify-between gap-3 px-5 py-4 flex-shrink-0"
-          :style="{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}` }"
+          :style="{ borderBottom: '1px solid var(--line)' }"
         >
           <div class="flex-1 min-w-0">
             <p
               class="text-caption uppercase tracking-wider mb-0.5"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+              :style="{ color: 'var(--fg-3)' }"
             >编辑组件</p>
             <p
               class="text-[14px] truncate"
-              :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
+              :style="{ color: 'var(--fg-1)' }"
             >{{ title }}</p>
           </div>
           <button
             class="w-7 h-7 rounded-md flex items-center justify-center cursor-pointer flex-shrink-0"
-            :style="{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)' }"
+            :style="{ background: 'var(--fill-2)' }"
             @click="emit('close')"
           >
-            <X :size="13" :color="isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.74)'" />
+            <X :size="13" :color="'var(--fg-1)'" />
           </button>
         </div>
 
@@ -151,7 +151,7 @@ const title = computed(() => {
           <div
             v-if="loading"
             class="flex items-center gap-2 text-body py-3"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+            :style="{ color: 'var(--fg-3)' }"
           >
             <Motion
               as="div"
@@ -227,14 +227,14 @@ const title = computed(() => {
         <!-- Footer -->
         <div
           class="flex items-center justify-end gap-2 px-5 py-3 flex-shrink-0"
-          :style="{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}` }"
+          :style="{ borderTop: '1px solid var(--line)' }"
         >
           <button
             class="px-3 py-1.5 rounded-md text-body cursor-pointer"
             :style="{
-              background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
-              color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+              background: 'var(--fill-1)',
+              color: 'var(--fg-1)',
+              border: '1px solid var(--line)',
             }"
             @click="emit('close')"
           >取消</button>

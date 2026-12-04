@@ -249,7 +249,7 @@ const chartOption = computed(() => {
     class="rounded-xl p-3"
     :style="{
       background: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.64)',
-      border: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}`,
+      border: '1px solid var(--line-soft)',
       height: '320px',
     }"
   >

@@ -99,7 +99,7 @@ const dimColor = computed(() =>
          :style="{ background: sectionBg, border: `1px solid ${sectionBorder}` }">
       <!-- 预检 -->
       <div class="flex items-center gap-2 px-4 py-2.5 text-body"
-           :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)' }">
+           :style="{ color: 'var(--fg-1)' }">
         <span class="font-medium">预检</span>
         <span class="text-caption" :style="{ color: dimColor }">{{ preCheckLines.length }} 行</span>
       </div>
@@ -110,7 +110,7 @@ const dimColor = computed(() =>
 
       <!-- 执行 = Falcon 调度事件 + JMeter 子进程日志 -->
       <div class="flex items-center gap-2 px-4 py-2.5 text-body"
-           :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)', borderTop: `1px solid ${sectionBorder}` }">
+           :style="{ color: 'var(--fg-1)', borderTop: `1px solid ${sectionBorder}` }">
         <span class="font-medium">执行</span>
         <span class="text-caption" :style="{ color: dimColor }">
           {{ runtimeFalconLines.length }} 条事件 · {{ jmeterLines.length }} 行 JMeter log
@@ -126,7 +126,7 @@ const dimColor = computed(() =>
         <div class="text-tiny uppercase tracking-wider pt-3 pb-1" :style="{ color: dimColor }">JMeter 子进程日志（末 500 行）</div>
         <div v-if="!jmeterLines.length" :style="{ color: dimColor }">{{ run ? 'JMeter 还没输出日志' : '尚未启动 run' }}</div>
         <div v-for="(line, i) in jmeterLines" :key="`j-${i}`"
-             :style="{ color: isDark ? 'rgba(255,255,255,0.81)' : 'rgba(0,0,0,0.77)' }">{{ line }}</div>
+             :style="{ color: 'var(--fg-2)' }">{{ line }}</div>
       </div>
     </div>
   </div>

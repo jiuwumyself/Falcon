@@ -454,8 +454,8 @@ function fmtDur(r: TaskRun) {
 function fmtTime(s: string) { return new Date(s).toLocaleString('zh-CN', { hour12: false }).slice(5) }
 
 const card = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
-  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+  background: 'var(--raised)',
+  border: `1px solid var(--line)`,
 }))
 </script>
 

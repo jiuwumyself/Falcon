@@ -53,20 +53,20 @@ const sorted = computed(() => [...props.runs].sort((a, b) => b.id - a.id))
   <div
     class="rounded-xl px-3 py-2 flex items-center gap-2 overflow-x-auto"
     :style="{
-      background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.68)',
+      background: 'var(--raised)',
       border: isDark ? '1px solid rgba(255,255,255,0.04)' : '1px solid rgba(0,0,0,0.04)',
     }"
   >
     <span
       class="text-tiny uppercase tracking-wider whitespace-nowrap mr-1 flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >历史 ({{ sorted.length }})</span>
 
     <!-- 空态 -->
     <span
       v-if="!sorted.length"
       class="text-body flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >还没有运行记录</span>
 
     <!-- chip 串 -->
@@ -83,7 +83,7 @@ const sorted = computed(() => [...props.runs].sort((a, b) => b.id - a.id))
         border: selectedRunId === run.run_id
           ? '1px solid rgba(59,130,246,0.45)'
           : (isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.05)'),
-        color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.8)',
+        color: 'var(--fg-1)',
       }"
       @click="emit('select', run.run_id)"
     >
@@ -97,7 +97,7 @@ const sorted = computed(() => [...props.runs].sort((a, b) => b.id - a.id))
       <Archive
         v-if="run.archived_at"
         :size="10"
-        :color="isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)'"
+        :color="'var(--fg-4)'"
       />
     </button>
   </div>

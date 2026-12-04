@@ -94,13 +94,13 @@ watch(chartRef, (v) => {
         :is-dark="isDark"
       >
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+              :style="{ color: 'var(--fg-2)' }">
           并发数
         </span>
       </HoverTip>
       <div
         class="text-tiny tabular-nums"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         {{ hasReal ? '实测' : '计划' }} 当前 {{ Math.round(current) }} · 峰值 {{ Math.round(peak) }}
       </div>

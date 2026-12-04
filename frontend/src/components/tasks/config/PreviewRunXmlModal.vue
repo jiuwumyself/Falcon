@@ -78,7 +78,7 @@ async function copyXml() {
             width: 'min(1200px, 90vw)',
             height: 'min(820px, 85vh)',
             background: isDark ? '#0f0f17' : '#ffffff',
-            border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+            border: '1px solid var(--line)',
             boxShadow: '0 20px 60px rgba(0,0,0,0.5)',
           }"
           @click.stop
@@ -86,16 +86,16 @@ async function copyXml() {
           <!-- Header -->
           <div
             class="flex items-center justify-between gap-3 px-5 py-3.5 flex-shrink-0"
-            :style="{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}` }"
+            :style="{ borderBottom: '1px solid var(--line)' }"
           >
             <div class="flex-1 min-w-0">
               <p
                 class="text-tiny uppercase tracking-[0.2em] mb-0.5"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+                :style="{ color: 'var(--fg-3)' }"
               >预览跑压测用 XML</p>
               <p
                 class="text-body"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.7)' }"
+                :style="{ color: 'var(--fg-3)' }"
               >内存生成 · 已套 Step 2 配置 · 仅预览不写盘</p>
             </div>
             <div class="flex items-center gap-2 flex-shrink-0">
@@ -103,9 +103,9 @@ async function copyXml() {
                 v-if="xml && !loading"
                 class="px-2.5 py-1 rounded-md flex items-center gap-1 text-caption cursor-pointer"
                 :style="{
-                  background: isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)',
-                  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
-                  color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)',
+                  background: 'var(--fill-2)',
+                  border: '1px solid var(--line)',
+                  color: 'var(--fg-1)',
                 }"
                 @click="copyXml"
               >
@@ -114,10 +114,10 @@ async function copyXml() {
               </button>
               <button
                 class="w-7 h-7 rounded-md flex items-center justify-center cursor-pointer"
-                :style="{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)' }"
+                :style="{ background: 'var(--fill-2)' }"
                 @click="emit('close')"
               >
-                <X :size="13" :color="isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.74)'" />
+                <X :size="13" :color="'var(--fg-1)'" />
               </button>
             </div>
           </div>
@@ -127,7 +127,7 @@ async function copyXml() {
             <div
               v-if="loading"
               class="h-full flex items-center justify-center text-body"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+              :style="{ color: 'var(--fg-3)' }"
             >
               <Motion
                 as="div"

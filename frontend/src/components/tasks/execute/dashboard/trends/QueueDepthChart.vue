@@ -74,11 +74,11 @@ const option = computed(() => {
         :tip="'核心问题（峰值）：突刺打进来，请求有没有在队列里堆积？多久排空？\n\n判读：\n· 几乎贴 0 → 处理能力扛得住突刺\n· 峰值飙高但峰后快速回 0 → 短暂排队，弹性 OK\n· 峰后迟迟不回落 → 系统没消化掉积压，可能雪崩\n\n（数据源：网关/服务端队列指标；当前 mock 占位）'"
         :is-dark="isDark"
       >
-        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+        <span class="text-caption" :style="{ color: 'var(--fg-2)' }">
           请求队列积压深度
         </span>
       </HoverTip>
-      <span v-if="peak" class="text-tiny tabular-nums" :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
+      <span v-if="peak" class="text-tiny tabular-nums" :style="{ color: 'var(--fg-3)' }">
         峰值 {{ Math.round(peak) }}
       </span>
     </div>
@@ -87,7 +87,7 @@ const option = computed(() => {
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >待接入服务端监控数据</div>
     </div>
   </div>

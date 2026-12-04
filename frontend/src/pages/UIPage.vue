@@ -1,11 +1,7 @@
 <script setup lang="ts">
-import { computed } from 'vue'
 import { Eye } from 'lucide-vue-next'
-import { useTheme } from '@/composables/useTheme'
 import GlassNav from '@/components/GlassNav.vue'
 
-const { theme } = useTheme()
-const isDark = computed(() => theme.value === 'dark')
 </script>
 
 <template>
@@ -14,11 +10,11 @@ const isDark = computed(() => theme.value === 'dark')
       <div class="mb-8 mt-2">
         <h1
           class="text-[28px] tracking-tight"
-          :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
+          :style="{ color: 'var(--fg-1)' }"
         >UI 板块</h1>
         <p
           class="text-body mt-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >User Interface testing &amp; monitoring</p>
       </div>
       <GlassNav class="p-10 flex flex-col items-center justify-center min-h-[400px]">
@@ -28,10 +24,10 @@ const isDark = computed(() => theme.value === 'dark')
         >
           <Eye :size="28" color="#8b5cf6" />
         </div>
-        <p class="text-[15px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">UI Testing Suite</p>
+        <p class="text-[15px]" :style="{ color: 'var(--fg-1)' }">UI Testing Suite</p>
         <p
           class="text-body mt-2 text-center max-w-[300px]"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >Build, run and monitor automated UI test scenarios.</p>
       </GlassNav>
     </div>

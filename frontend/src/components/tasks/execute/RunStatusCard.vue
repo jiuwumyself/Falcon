@@ -110,7 +110,7 @@ const showError = computed(() =>
     <div
       class="rounded-2xl px-4 py-3 flex items-center gap-3"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.86)',
+        background: 'var(--raised)',
         border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
         backdropFilter: 'blur(40px)',
       }"
@@ -136,22 +136,22 @@ const showError = computed(() =>
         <span
           v-if="run?.run_id"
           class="text-body font-mono whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
+          :style="{ color: 'var(--fg-2)' }"
         >· {{ run.run_id }}</span>
         <span
           v-if="elapsedSec > 0"
           class="text-body tabular-nums whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
+          :style="{ color: 'var(--fg-2)' }"
         >· {{ formatDuration(elapsedSec) }}<template v-if="totalSec > 0 && !isTerminal"> / {{ formatDuration(totalSec) }}</template></span>
         <span
           v-if="totalRequests !== null && totalRequests > 0"
           class="text-body tabular-nums whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
+          :style="{ color: 'var(--fg-2)' }"
         >· 总请求 {{ totalRequests.toLocaleString() }}</span>
         <span
           v-if="!run"
           class="text-body whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >点击右侧按钮开始压测</span>
       </div>
 
@@ -163,7 +163,7 @@ const showError = computed(() =>
       >
         <div
           class="flex-1 h-1.5 rounded-full overflow-hidden"
-          :style="{ background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' }"
+          :style="{ background: 'var(--fill-3)' }"
         >
           <div
             class="h-full transition-all duration-500"
@@ -175,7 +175,7 @@ const showError = computed(() =>
         </div>
         <span
           class="text-caption tabular-nums w-9 text-right"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
+          :style="{ color: 'var(--fg-2)' }"
         >{{ progressPct }}%</span>
       </div>
 
@@ -217,8 +217,8 @@ const showError = computed(() =>
           type="button"
           class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body font-medium transition-all"
           :style="{
-            background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)',
-            color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.8)',
+            background: 'var(--fill-2)',
+            color: 'var(--fg-1)',
           }"
           @click="emit('view-report')"
         >

@@ -105,10 +105,10 @@ const chips = computed<Chip[]>(() => {
         class="text-tiny px-1.5 py-0.5 rounded cursor-pointer transition-colors flex-shrink-0"
         :style="{
           color: selectedTg === null
-            ? (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.88)')
+            ? ('var(--fg-1)')
             : muted,
           background: selectedTg === null
-            ? (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)')
+            ? ('var(--fill-3)')
             : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'),
           border: `1px solid ${
             selectedTg === null
@@ -126,10 +126,10 @@ const chips = computed<Chip[]>(() => {
         class="text-tiny px-1.5 py-0.5 rounded cursor-pointer transition-colors max-w-[140px] truncate flex-shrink-0"
         :style="{
           color: selectedTg === key
-            ? (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.88)')
+            ? ('var(--fg-1)')
             : muted,
           background: selectedTg === key
-            ? (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)')
+            ? ('var(--fill-3)')
             : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'),
           border: `1px solid ${
             selectedTg === key

@@ -27,7 +27,7 @@ const show = ref(false)
       :style="{
         background: isDark ? 'rgba(20,20,22,0.96)' : 'rgba(255,255,255,0.98)',
         border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
-        color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)',
+        color: 'var(--fg-1)',
         maxWidth: '380px',
         minWidth: '260px',
         pointerEvents: 'none',

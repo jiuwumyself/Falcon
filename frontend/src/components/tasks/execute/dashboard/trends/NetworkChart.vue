@@ -167,7 +167,7 @@ watch(chartRef, (v) => {
         :is-dark="isDark"
       >
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }">
+              :style="{ color: 'var(--fg-1)' }">
           网络流量（接收） · KB/s{{ effectiveExcludeKo ? ' · 剔除失败' : '' }}
         </span>
       </HoverTip>
@@ -195,7 +195,7 @@ watch(chartRef, (v) => {
               :key="row.name"
               class="cursor-pointer transition-opacity"
               :style="{
-                color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)',
+                color: 'var(--fg-1)',
                 opacity: row.visible ? 1 : 0.35,
               }"
               @click="emit('toggleSampler', row.name)"

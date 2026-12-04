@@ -39,9 +39,9 @@ const usesConcurrency = (id: string) => ['baseline', 'load', 'stress'].includes(
       <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: spec.color }" />
       <span
         class="text-body font-medium"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.81)' }"
+        :style="{ color: 'var(--fg-1)' }"
       >{{ spec.label }}</span>
-      <span class="text-tiny" :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }">
+      <span class="text-tiny" :style="{ color: 'var(--fg-3)' }">
         · {{ spec.id }}
       </span>
     </div>
@@ -49,7 +49,7 @@ const usesConcurrency = (id: string) => ['baseline', 'load', 'stress'].includes(
     <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
       <!-- 图① -->
       <div class="h-[210px] rounded-lg p-2"
-           :style="{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.015)' }">
+           :style="{ background: 'var(--fill-0)' }">
         <ConcurrencyRpsChart
           v-if="usesConcurrency(spec.id)"
           :rps="spec.rps" :vu="spec.vu" :is-dark="isDark"
@@ -70,7 +70,7 @@ const usesConcurrency = (id: string) => ['baseline', 'load', 'stress'].includes(
 
       <!-- 图②（按场景恒渲染；真实模式缺数据走组件空态 / baseline 占位）-->
       <div class="h-[210px] rounded-lg p-2"
-           :style="{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.015)' }">
+           :style="{ background: 'var(--fill-0)' }">
         <template v-if="spec.id === 'baseline'">
           <BaselineVersionBar
             v-if="spec.baselineVersions"
@@ -82,7 +82,7 @@ const usesConcurrency = (id: string) => ['baseline', 'load', 'stress'].includes(
           <div
             v-else
             class="h-full flex items-center justify-center text-center text-caption px-3"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
+            :style="{ color: 'var(--fg-3)' }"
           >本次运行尚无接口统计（终态后显示）</div>
         </template>
         <RtScatterChart

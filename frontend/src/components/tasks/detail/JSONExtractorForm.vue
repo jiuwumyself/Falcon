@@ -26,8 +26,8 @@ watch(() => props.detail, (d) => {
 watch(local, () => emit('update:detail', { ...local }), { deep: true })
 
 const inputStyle = (isDark: boolean) => ({
-  background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+  background: 'var(--fill-1)',
+  border: `1px solid var(--line)`,
   color: isDark ? '#fff' : '#1a1a2e',
 })
 </script>
@@ -40,7 +40,7 @@ const inputStyle = (isDark: boolean) => ({
       { key: 'default', label: '默认值', placeholder: '' },
       { key: 'matchNo', label: '匹配序号（-1=随机，0=全部，N=第N个）', placeholder: '1' },
     ]" :key="f.key" class="flex flex-col gap-1">
-      <label class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">{{ f.label }}</label>
+      <label class="text-caption" :style="{ color: 'var(--fg-3)' }">{{ f.label }}</label>
       <input
         v-model="(local as Record<string, string>)[f.key]"
         type="text"

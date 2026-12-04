@@ -128,13 +128,13 @@ function attainColor(pct: number | null): string {
         :is-dark="isDark"
       >
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+              :style="{ color: 'var(--fg-2)' }">
           目标 RPS vs 实际 RPS
         </span>
       </HoverTip>
       <div
         class="text-tiny tabular-nums"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         <template v-if="targetRpsPerSec && targetRpsPerSec > 0">
           目标 {{ targetRpsPerSec.toFixed(1) }} · 实际均值 {{ actualMean.toFixed(1) }} ·
@@ -157,7 +157,7 @@ function attainColor(pct: number | null): string {
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         暂无数据
       </div>

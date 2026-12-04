@@ -145,15 +145,15 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
     <div class="flex items-center gap-1.5 mb-1.5">
       <Database
         :size="11"
-        :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'"
+        :color="'var(--fg-3)'"
       />
       <select
         v-model="selectedSourceId"
         class="text-caption rounded px-1.5 py-0.5 outline-none"
         :style="{
-          background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
-          color: isDark ? '#fff' : '#1a1a2e',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+          background: 'var(--fill-2)',
+          color: 'var(--fg-1)',
+          border: '1px solid var(--line)',
         }"
       >
         <option v-if="sourcesLoading" :value="null">加载中…</option>
@@ -167,7 +167,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
       <span
         v-if="servicesLoading"
         class="text-tiny"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >加载服务…</span>
     </div>
 
@@ -175,13 +175,13 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
     <div
       class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-lg min-h-[34px]"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        background: 'var(--fill-1)',
+        border: '1px solid var(--line)',
       }"
     >
       <Server
         :size="12"
-        :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'"
+        :color="'var(--fg-3)'"
         class="ml-1"
       />
 
@@ -210,7 +210,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
       <button
         v-if="!modelValue.length"
         class="flex items-center gap-1 text-caption px-2 py-0.5 cursor-pointer"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)' }"
+        :style="{ color: 'var(--fg-3)' }"
         @click="openDropdown"
       >
         <Plus :size="11" />
@@ -220,8 +220,8 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
         v-else
         class="flex items-center gap-1 text-caption px-1.5 py-0.5 rounded cursor-pointer"
         :style="{
-          color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)',
-          background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
+          color: 'var(--fg-2)',
+          background: 'var(--fill-1)',
         }"
         title="添加更多服务"
         @click="openDropdown"
@@ -237,7 +237,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
       class="absolute top-full left-0 mt-1 w-[320px] rounded-lg z-30 py-1"
       :style="{
         background: isDark ? '#111116' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        border: '1px solid var(--line)',
         boxShadow: '0 8px 30px rgba(0,0,0,0.18)',
       }"
     >
@@ -245,22 +245,22 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
       <div
         class="flex items-center gap-1.5 px-2.5 py-1.5 mx-1.5 mt-1 rounded"
         :style="{
-          background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
+          background: 'var(--fill-1)',
         }"
       >
-        <Search :size="12" :color="isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)'" />
+        <Search :size="12" :color="'var(--fg-3)'" />
         <input
           ref="searchInput"
           v-model="query"
           placeholder="搜索服务名…"
           class="flex-1 bg-transparent outline-none text-body"
-          :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
+          :style="{ color: 'var(--fg-1)' }"
           @keydown.escape="closeDropdown"
         />
         <button
           v-if="query"
           class="text-tiny cursor-pointer px-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+          :style="{ color: 'var(--fg-3)' }"
           @click="query = ''"
         >清空</button>
       </div>
@@ -270,7 +270,7 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
         <p
           v-if="!candidates.length"
           class="px-3 py-3 text-caption text-center"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >无匹配服务</p>
 
         <button
@@ -306,8 +306,8 @@ onBeforeUnmount(() => document.removeEventListener('mousedown', onDocClick))
       <div
         class="border-t mt-1 pt-1.5 px-3 py-1.5 text-tiny flex items-center justify-between gap-1"
         :style="{
-          borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-          color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)',
+          borderColor: 'var(--line)',
+          color: 'var(--fg-3)',
         }"
       >
         <span class="flex items-center gap-1">

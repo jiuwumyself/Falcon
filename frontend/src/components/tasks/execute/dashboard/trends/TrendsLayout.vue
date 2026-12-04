@@ -376,7 +376,7 @@ function toggleSampler(name: string) {
 
 // 副区块（小图 / 错误表）：标准玻璃感
 const sectionStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
+  background: 'var(--raised)',
   border: props.isDark
     ? '1px solid rgba(255,255,255,0.08)'
     : '1px solid rgba(0,0,0,0.08)',
@@ -385,7 +385,7 @@ const sectionStyle = computed(() => ({
 // 主区块（RPS / RT / Net 三大曲线）：用更亮背景 + 更大内边距表达主次（不加边框/阴影）
 // Tufte 第一原则：用空间和字号表达主次，不用线条（避免 chartjunk）
 const heroStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)',
+  background: 'var(--raised)',
 }))
 </script>
 
@@ -395,7 +395,7 @@ const heroStyle = computed(() => ({
     <div
       class="sticky top-[-12px] z-10 -mx-3 px-3 -mt-3 pt-3 pb-2 backdrop-blur"
       :style="{
-        background: isDark ? 'rgba(10,10,12,0.85)' : 'rgba(245,245,247,0.85)',
+        background: 'color-mix(in srgb, var(--raised) 94%, transparent)',
       }"
     >
       <div class="flex items-start gap-2">
@@ -465,14 +465,14 @@ const heroStyle = computed(() => ({
         <div class="flex items-center gap-3">
           <div
             class="text-caption"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
+            :style="{ color: 'var(--fg-2)' }"
           >
             趋势曲线（hover 联动 · 共用时间轴）
           </div>
           <label
             class="flex items-center gap-1 text-caption cursor-pointer"
             :title="'剔除失败样本（success=false）后看真实业务表现。\n· 延迟：切到 P50/P95/P99 OK 系列\n· RPS：rps - error_count（每秒精确剔除）\n· 网络流量：切到 bytes_recv_ok/bytes_sent_ok（仅 OK 样本）'"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
+            :style="{ color: 'var(--fg-2)' }"
           >
             <input type="checkbox" v-model="excludeKo" class="cursor-pointer" />
             剔除失败样本
@@ -482,15 +482,15 @@ const heroStyle = computed(() => ({
         <div
           v-if="showSplitToggle"
           class="flex text-caption rounded-md overflow-hidden"
-          :style="{ border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}` }"
+          :style="{ border: '1px solid var(--line)' }"
         >
           <button
             class="px-2 py-0.5 cursor-pointer"
             :style="{
               background: splitMode === 'tg'
-                ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)')
+                ? ('var(--fill-3)')
                 : 'transparent',
-              color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)',
+              color: 'var(--fg-1)',
             }"
             @click="splitMode = 'tg'"
           >按接口</button>
@@ -498,9 +498,9 @@ const heroStyle = computed(() => ({
             class="px-2 py-0.5 cursor-pointer"
             :style="{
               background: splitMode === 'host'
-                ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)')
+                ? ('var(--fill-3)')
                 : 'transparent',
-              color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)',
+              color: 'var(--fg-1)',
             }"
             @click="splitMode = 'host'"
           >按主机 ({{ hostKeys.length }})</button>
@@ -586,7 +586,7 @@ const heroStyle = computed(() => ({
     <div
       v-if="!hasAnyData && eRun"
       class="text-center text-body py-3"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >
       暂无指标数据（运行未开始 / 未接入 InfluxDB）
     </div>

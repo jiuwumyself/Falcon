@@ -20,7 +20,7 @@ defineProps<{ isDark: boolean }>()
       <Motion
         as="p"
         class="text-caption tracking-[0.3em] uppercase mb-4"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
+        :style="{ color: 'var(--fg-5)' }"
         :initial="{ opacity: 0, y: 15 }"
         :animate="{ opacity: 1, y: 0 }"
         :transition="{ delay: 0.3 }"
@@ -30,7 +30,7 @@ defineProps<{ isDark: boolean }>()
       <Motion
         as="h1"
         class="text-[40px] lg:text-[56px] tracking-tight leading-tight"
-        :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
+        :style="{ color: 'var(--fg-1)' }"
         :initial="{ opacity: 0, y: 40 }"
         :animate="{ opacity: 1, y: 0 }"
         :transition="{ delay: 0.4, type: 'spring', stiffness: 60 }"
@@ -48,7 +48,7 @@ defineProps<{ isDark: boolean }>()
       <Motion
         as="p"
         class="text-[14px] mt-5 max-w-[420px] mx-auto"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-4)' }"
         :initial="{ opacity: 0 }"
         :animate="{ opacity: 1 }"
         :transition="{ delay: 0.7 }"
@@ -62,9 +62,9 @@ defineProps<{ isDark: boolean }>()
       >
         <span
           class="text-tiny tracking-[0.2em]"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }"
+          :style="{ color: 'var(--fg-5)' }"
         >SCROLL TO EXPLORE</span>
-        <ArrowDown :size="14" :color="isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'" />
+        <ArrowDown :size="14" :color="'var(--fg-5)'" />
       </Motion>
     </div>
   </div>

@@ -67,7 +67,7 @@ function jump(i: number) {
       class="rounded-lg overflow-hidden"
       :style="{
         background: isDark ? '#0D0F14' : '#fafafa',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}`,
+        border: '1px solid var(--line)',
       }"
     >
       <iframe
@@ -82,21 +82,21 @@ function jump(i: number) {
       />
       <div class="flex items-center px-3 py-1.5 gap-2"
            :style="{
-             borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+             borderTop: '1px solid var(--line)',
            }">
         <button
           class="flex items-center justify-center w-6 h-6 rounded cursor-pointer disabled:opacity-30"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
+          :style="{ color: 'var(--fg-2)' }"
           :disabled="currentIndex === 0"
           @click="prev"
         ><ChevronLeft :size="13" /></button>
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+              :style="{ color: 'var(--fg-2)' }">
           {{ currentIndex + 1 }} / {{ panels.length }} · {{ currentPanel?.name }}
         </span>
         <button
           class="flex items-center justify-center w-6 h-6 rounded cursor-pointer disabled:opacity-30"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
+          :style="{ color: 'var(--fg-2)' }"
           :disabled="currentIndex === panels.length - 1"
           @click="next"
         ><ChevronRight :size="13" /></button>
@@ -105,7 +105,7 @@ function jump(i: number) {
           :href="iframeSrc"
           target="_blank"
           class="ml-auto flex items-center gap-1 text-tiny cursor-pointer hover:underline"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >
           <ExternalLink :size="10" />
           新窗口打开

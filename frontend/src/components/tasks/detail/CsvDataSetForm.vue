@@ -26,8 +26,8 @@ watch(() => props.detail, (d) => {
 watch(local, () => emit('update:detail', { ...local }), { deep: true })
 
 const inputStyle = (isDark: boolean) => ({
-  background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+  background: 'var(--fill-1)',
+  border: `1px solid var(--line)`,
   color: isDark ? '#fff' : '#1a1a2e',
 })
 const labelColor = (isDark: boolean) => ({
@@ -41,9 +41,9 @@ const labelColor = (isDark: boolean) => ({
     <p
       class="text-caption rounded-md px-3 py-2"
       :style="{
-        color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)',
-        background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.025)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+        color: 'var(--fg-3)',
+        background: 'var(--fill-1)',
+        border: '1px solid var(--line)',
       }"
     >
       文件通过组件树行内 📎 上传按钮管理，此处不显示文件名路径。
@@ -112,7 +112,7 @@ const labelColor = (isDark: boolean) => ({
           :checked="(local as Record<string, string | boolean>)[f.key] as boolean"
           @change="(local as Record<string, string | boolean>)[f.key] = ($event.target as HTMLInputElement).checked"
         />
-        <label class="text-body" :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }">{{ f.label }}</label>
+        <label class="text-body" :style="{ color: 'var(--fg-1)' }">{{ f.label }}</label>
       </div>
     </div>
   </div>

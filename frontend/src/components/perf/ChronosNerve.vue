@@ -100,18 +100,18 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
         <component
           :is="b.icon"
           :size="14"
-          :color="activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'"
+          :color="activeBiz === b.id ? b.color : 'var(--fg-4)'"
           class="relative z-10"
         />
         <span
           class="text-caption relative z-10"
-          :style="{ color: activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+          :style="{ color: activeBiz === b.id ? b.color : 'var(--fg-3)' }"
         >{{ b.label }}</span>
         <span
           class="text-tiny px-1.5 py-0.5 rounded-md relative z-10"
           :style="{
             background: activeBiz === b.id ? `${b.color}15` : isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
-            color: activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)',
+            color: activeBiz === b.id ? b.color : 'var(--fg-5)',
           }"
         >{{ tasks.filter((t) => t.biz === b.id).length }}</span>
       </Motion>
@@ -153,7 +153,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
         <div class="pt-1.5 flex-1">
           <p
             class="text-[14px]"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }"
+            :style="{ color: 'var(--fg-1)' }"
           >创建</p>
           <AnimatePresence>
             <Motion
@@ -170,7 +170,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
               v-else
               key="biz-sub"
               class="text-tiny"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
+              :style="{ color: 'var(--fg-5)' }"
             >Genesis Anchor · 生产力起点</p>
           </AnimatePresence>
         </div>
@@ -181,11 +181,11 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
     <div class="flex items-center justify-between px-2 mb-2 mt-2 flex-shrink-0">
       <p
         class="text-caption uppercase tracking-[0.2em]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
+        :style="{ color: 'var(--fg-5)' }"
       >Infinite Stream</p>
       <span
         class="text-tiny"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
+        :style="{ color: 'var(--fg-5)' }"
       >{{ allSorted.length }} 项</span>
     </div>
 
@@ -262,8 +262,8 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
               :transition="{ type: 'spring', ...SPRING }"
               class="flex-1 rounded-xl p-3 min-w-0 relative overflow-hidden"
               :style="{
-                background: isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.8)',
-                border: `1px solid ${isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.04)'}`,
+                background: 'var(--raised)',
+                border: '1px solid var(--line-soft)',
               }"
             >
               <div
@@ -276,7 +276,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
                   <span class="text-caption" :style="{ color: stColor(t.status) }">{{ t.time }}</span>
                   <span
                     class="text-tiny"
-                    :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }"
+                    :style="{ color: 'var(--fg-5)' }"
                   >{{ t.id }}</span>
                 </div>
                 <span
@@ -286,7 +286,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
               </div>
               <p
                 class="text-body truncate mb-2"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }"
+                :style="{ color: 'var(--fg-1)' }"
               >{{ t.title }}</p>
               <div class="flex items-center gap-2.5">
                 <div
@@ -299,7 +299,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
                 >{{ personByName(t.owner)!.avatar }}</div>
                 <span
                   class="text-caption"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
+                  :style="{ color: 'var(--fg-5)' }"
                 >{{ t.owner }}</span>
                 <template v-if="bizById(t.biz)">
                   <div

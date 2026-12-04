@@ -158,13 +158,13 @@ const option = computed(() => {
         :is-dark="isDark"
       >
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+              :style="{ color: 'var(--fg-2)' }">
           错误类型堆叠（按秒）
         </span>
       </HoverTip>
       <div
         class="text-tiny tabular-nums flex items-center gap-2 flex-nowrap justify-end overflow-x-auto no-scrollbar"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         <span
           v-for="b in BUCKETS"
@@ -189,7 +189,7 @@ const option = computed(() => {
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         {{ runId ? '尚未出现错误样本' : '未启动 run' }}
       </div>

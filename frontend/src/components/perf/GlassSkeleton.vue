@@ -14,28 +14,28 @@ defineProps<{ isDark: boolean; rimColor: string; index: number }>()
     <div class="flex-shrink-0 w-[44px] flex justify-center">
       <div
         class="w-[16px] h-[16px] rounded-full mt-2"
-        :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }"
+        :style="{ background: 'var(--fill-1)' }"
       />
     </div>
     <div
       class="flex-1 rounded-xl p-3"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
+        background: 'var(--fill-0)',
         backdropFilter: 'blur(40px)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.03)'}`,
+        border: '1px solid var(--line-soft)',
       }"
     >
       <div
         class="h-[10px] w-[60%] rounded mb-2"
-        :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }"
+        :style="{ background: 'var(--fill-1)' }"
       />
       <div
         class="h-[12px] w-[85%] rounded mb-2"
-        :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }"
+        :style="{ background: 'var(--fill-1)' }"
       />
       <div
         class="h-[8px] w-[40%] rounded"
-        :style="{ background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)' }"
+        :style="{ background: 'var(--fill-0)' }"
       />
     </div>
   </Motion>

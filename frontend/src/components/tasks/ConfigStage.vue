@@ -314,7 +314,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
     <div
       v-if="loading"
       class="flex items-center gap-2 text-body py-4"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >
       <Motion
         as="div"
@@ -346,8 +346,8 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
         v-if="disabledNames.length"
         class="flex items-start gap-2 px-3 py-1.5 rounded-md text-caption flex-shrink-0"
         :style="{
-          background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.025)',
-          color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)',
+          background: 'var(--fill-1)',
+          color: 'var(--fg-3)',
         }"
       >
         <Info :size="11" class="flex-shrink-0 mt-0.5" />
@@ -371,7 +371,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
       <p
         v-if="currentConfig"
         class="flex-shrink-0 text-caption leading-relaxed m-0"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.66)' : 'rgba(0,0,0,0.62)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         以下配置会覆盖脚本里该线程组自身的并发数与时长；「稳态时长」不含 Ramp-up，实际运行 = Ramp-up + 稳态时长。
       </p>
@@ -393,7 +393,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
           <div class="flex flex-col gap-2">
             <p
               class="text-tiny uppercase tracking-[0.2em]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+              :style="{ color: 'var(--fg-3)' }"
             >执行环境</p>
             <EnvironmentPicker v-model="environmentId" :is-dark="isDark" />
           </div>
@@ -401,7 +401,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
           <div class="flex flex-col gap-2">
             <p
               class="text-tiny uppercase tracking-[0.2em] flex items-center gap-1.5"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
+              :style="{ color: 'var(--fg-3)' }"
             >
               被压测服务
               <Loader v-if="serviceSaving" :size="10" class="animate-spin" />
@@ -518,11 +518,11 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
               :key="sug.domain"
               class="rounded-md p-2.5 flex flex-col gap-1.5"
               :style="{
-                background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
-                border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+                background: 'var(--fill-0)',
+                border: '1px solid var(--line)',
               }"
             >
-              <div class="text-caption font-mono" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+              <div class="text-caption font-mono" :style="{ color: 'var(--fg-1)' }">
                 {{ sug.domain }}
                 <span class="ml-1.5 opacity-50">探测 {{ sug.probe_path }}</span>
               </div>
@@ -540,7 +540,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
                       : c.confidence === 'doubtful' ? '#f59e0b' : '#ef4444',
                   }"
                 >{{ c.confidence === 'good' ? '可用' : c.confidence === 'doubtful' ? '存疑' : '不通' }}</span>
-                <span class="font-mono flex-shrink-0" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">{{ c.ip }}</span>
+                <span class="font-mono flex-shrink-0" :style="{ color: 'var(--fg-1)' }">{{ c.ip }}</span>
                 <span class="flex-1 truncate opacity-60">{{ c.note }} · {{ c.source }}</span>
                 <button
                   v-if="c.confidence !== 'unreachable'"
@@ -572,7 +572,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
       <p
         v-else-if="!loading"
         class="text-body py-4 text-center"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >该 JMX 里没有启用的线程组</p>
     </template>
 

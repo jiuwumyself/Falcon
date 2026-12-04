@@ -61,7 +61,7 @@ function fmtMs(v: number) { return v >= 1000 ? (v / 1000).toFixed(2) + 's' : Mat
 function fmtNum(v: number) { return v >= 10000 ? (v / 1000).toFixed(1) + 'k' : String(v) }
 
 const card = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
+  background: 'var(--raised)',
   border: `1px solid ${props.expanded ? hm.value.color + '50' : props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
 }))
 </script>

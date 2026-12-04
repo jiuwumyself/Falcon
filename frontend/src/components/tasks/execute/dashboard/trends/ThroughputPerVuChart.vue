@@ -94,13 +94,13 @@ watch(chartRef, (v) => {
         :is-dark="isDark"
       >
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+              :style="{ color: 'var(--fg-2)' }">
           人均吞吐量
         </span>
       </HoverTip>
       <div
         class="text-tiny tabular-nums"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         当前 {{ current.toFixed(2) }} · 峰值 {{ peak.toFixed(2) }}
       </div>

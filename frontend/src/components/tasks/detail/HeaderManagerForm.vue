@@ -47,7 +47,7 @@ function removeHeader(i: number) {
   <div class="flex flex-col gap-2">
     <label
       class="text-tiny uppercase tracking-wider mb-1"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+      :style="{ color: 'var(--fg-3)' }"
     >Headers ({{ local.headers.length }})</label>
 
     <div
@@ -61,9 +61,9 @@ function removeHeader(i: number) {
         placeholder="Header-Name"
         class="flex-1 px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
         :style="{
-          background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
-          color: isDark ? '#fff' : '#1a1a2e',
+          background: 'var(--fill-1)',
+          border: '1px solid var(--line)',
+          color: 'var(--fg-1)',
         }"
       />
       <input
@@ -72,9 +72,9 @@ function removeHeader(i: number) {
         placeholder="value"
         class="flex-[2] px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
         :style="{
-          background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
-          color: isDark ? '#fff' : '#1a1a2e',
+          background: 'var(--fill-1)',
+          border: '1px solid var(--line)',
+          color: 'var(--fg-1)',
         }"
       />
       <button

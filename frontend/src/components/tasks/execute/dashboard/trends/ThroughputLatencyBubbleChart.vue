@@ -93,7 +93,7 @@ const option = computed(() => ({
         :tip="'核心问题（吞吐量）：哪个接口是吞吐瓶颈 / 尾延迟抖得最厉害？\n\n判读：\n· 气泡靠右下（高 TPS 低延迟）→ 健康\n· 气泡靠左上（低 TPS 高延迟）→ 拖后腿的瓶颈接口\n· 气泡越大 → 该接口 P99-P50 跨度越大，延迟越不稳定'"
         :is-dark="isDark"
       >
-        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+        <span class="text-caption" :style="{ color: 'var(--fg-2)' }">
           吞吐 vs 延迟 气泡图（按接口）
         </span>
       </HoverTip>
@@ -103,7 +103,7 @@ const option = computed(() => ({
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >暂无接口数据</div>
     </div>
   </div>

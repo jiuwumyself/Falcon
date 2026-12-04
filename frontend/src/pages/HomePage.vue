@@ -64,7 +64,7 @@ useMotionValueEvent(scrollYProgress, 'change', (v: number) => {
 </script>
 
 <template>
-  <div class="h-full relative" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+  <div class="h-full relative" :style="{ color: 'var(--fg-1)' }">
     <ScrollDots :active="activeSection" :total="4" :colors="DOT_COLORS" />
     <div
       ref="scrollRef"

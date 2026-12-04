@@ -54,7 +54,7 @@ const tgDetails = computed(() =>
     :style="embedded
       ? {}
       : {
-          background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.76)',
+          background: 'var(--raised)',
           border: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.04)',
         }"
   >
@@ -66,8 +66,8 @@ const tgDetails = computed(() =>
       @mouseenter="showTgPop = true"
       @mouseleave="showTgPop = false"
     >
-      <Layers :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
+      <Layers :size="13" :color="'var(--fg-3)'" />
+      <span :style="{ color: 'var(--fg-1)' }">
         <b class="font-semibold">{{ tgCount }}</b> 个 TG
       </span>
       <div
@@ -81,7 +81,7 @@ const tgDetails = computed(() =>
       >
         <div
           class="text-tiny uppercase tracking-wider mb-1.5"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+          :style="{ color: 'var(--fg-3)' }"
         >启用的 ThreadGroup</div>
         <div
           v-for="tg in tgDetails"
@@ -90,10 +90,10 @@ const tgDetails = computed(() =>
         >
           <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" :style="{ background: tg.color }" />
           <span class="font-mono text-caption"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.58)' }">
+                :style="{ color: 'var(--fg-3)' }">
             {{ tg.path }}
           </span>
-          <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
+          <span :style="{ color: 'var(--fg-1)' }">
             {{ tg.label }}
           </span>
         </div>
@@ -102,11 +102,11 @@ const tgDetails = computed(() =>
 
     <!-- 总线程数 -->
     <div class="inline-flex items-center gap-1.5">
-      <Users :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
+      <Users :size="13" :color="'var(--fg-3)'" />
+      <span :style="{ color: 'var(--fg-1)' }">
         <template v-if="onlyArrivals">
           <b class="font-semibold">{{ rpsTarget ?? '?' }}</b>
-          <span class="ml-1" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">RPS</span>
+          <span class="ml-1" :style="{ color: 'var(--fg-3)' }">RPS</span>
         </template>
         <template v-else>
           <b class="font-semibold">{{ threadsTotal }}</b> VU
@@ -116,29 +116,29 @@ const tgDetails = computed(() =>
 
     <!-- 总时长 -->
     <div class="inline-flex items-center gap-1.5">
-      <Clock :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
+      <Clock :size="13" :color="'var(--fg-3)'" />
+      <span :style="{ color: 'var(--fg-1)' }">
         <b class="font-semibold">{{ formatDuration(durationSec) }}</b>
       </span>
     </div>
 
     <!-- 环境 -->
     <div class="inline-flex items-center gap-1.5">
-      <Globe :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
+      <Globe :size="13" :color="'var(--fg-3)'" />
       <template v-if="environment">
-        <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
+        <span :style="{ color: 'var(--fg-1)' }">
           <b class="font-semibold">{{ environment.name }}</b>
         </span>
       </template>
-      <span v-else :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">
+      <span v-else :style="{ color: 'var(--fg-3)' }">
         无环境
       </span>
     </div>
 
     <!-- CSV 绑定数 -->
     <div class="inline-flex items-center gap-1.5">
-      <FileSpreadsheet :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
+      <FileSpreadsheet :size="13" :color="'var(--fg-3)'" />
+      <span :style="{ color: 'var(--fg-1)' }">
         <b class="font-semibold">{{ csvCount }}</b> CSV
       </span>
     </div>

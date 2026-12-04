@@ -26,8 +26,8 @@ watch(() => props.detail, (d) => {
 watch(local, () => emit('update:detail', { ...local }), { deep: true })
 
 const inputStyle = (isDark: boolean) => ({
-  background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+  background: 'var(--fill-1)',
+  border: `1px solid var(--line)`,
   color: isDark ? '#fff' : '#1a1a2e',
 })
 const labelColor = (isDark: boolean) => ({

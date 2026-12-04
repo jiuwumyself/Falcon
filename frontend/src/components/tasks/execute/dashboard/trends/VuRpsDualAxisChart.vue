@@ -140,13 +140,13 @@ const option = computed(() => {
         :is-dark="isDark"
       >
         <span class="text-caption"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
+              :style="{ color: 'var(--fg-2)' }">
           VU / RPS 跟随性（双轴对比）
         </span>
       </HoverTip>
       <div
         class="text-tiny tabular-nums"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         <span v-if="peakVu">峰值 {{ Math.round(peakVu) }} VU{{ vuIsPlanned ? '（计划）' : '' }} · {{ peakRps.toFixed(0) }} RPS</span>
         <span
@@ -166,7 +166,7 @@ const option = computed(() => {
       <div
         v-else
         class="h-full flex items-center justify-center text-caption"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
+        :style="{ color: 'var(--fg-3)' }"
       >
         暂无数据
       </div>
