@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted, ref } from 'vue'
+import { computed, onMounted, ref, type Ref } from 'vue'
 import { Database, Radar, TerminalSquare, Activity, Plus, Trash2, X } from 'lucide-vue-next'
 import SSection from '../ui/SSection.vue'
 import SButton from '../ui/SButton.vue'
@@ -17,21 +17,24 @@ import {
 // ── 单例配置：本地副本 + 脏检查 ───────────────────────────────────────
 function useSingleton<T extends object>(key: 'backend-listener' | 'pinpoint' | 'arthas', secret?: keyof T) {
   const api = settingsApi.integration<T>(key)
-  const saved = ref<T | null>(null)
-  const draft = ref<T | null>(null)
+  const saved = ref<T | null>(null) as Ref<T | null>
+  // draft 非空（加载前是空对象）：模板里表单在 SField 插槽内，v-if 的空值收窄传不进插槽；
+  // 是否已加载用 loaded 判断
+  const draft = ref({} as T) as Ref<T>
+  const loaded = ref(false)
   const saving = ref(false)
   const dirty = computed(() => {
-    if (!saved.value || !draft.value) return false
+    if (!saved.value) return false
     const a = { ...(saved.value as any) }, b = { ...(draft.value as any) }
     if (secret && b[secret] !== undefined) return true
     if (secret) { delete a[secret]; delete b[secret] }
     return JSON.stringify(a) !== JSON.stringify(b)
   })
   async function load() {
-    try { saved.value = await api.get(); draft.value = JSON.parse(JSON.stringify(saved.value)) } catch (e) { toastError(e, '加载配置失败') }
+    try { saved.value = await api.get(); draft.value = JSON.parse(JSON.stringify(saved.value)); loaded.value = true } catch (e) { toastError(e, '加载配置失败') }
   }
   async function save(label: string) {
-    if (!draft.value) return
+    if (!loaded.value) return
     saving.value = true
     try {
       const body = { ...(draft.value as any) }
@@ -41,22 +44,21 @@ function useSingleton<T extends object>(key: 'backend-listener' | 'pinpoint' | '
       toast(`${label} 已保存，立即生效`)
     } catch (e) { toastError(e, '保存失败') } finally { saving.value = false }
   }
-  function reset() { draft.value = JSON.parse(JSON.stringify(saved.value)) }
-  return { saved, draft, saving, dirty, load, save, reset }
+  function reset() { if (saved.value) draft.value = JSON.parse(JSON.stringify(saved.value)) }
+  return { saved, draft, loaded, saving, dirty, load, save, reset }
 }
 
-const bl = useSingleton<BackendListenerCfg>('backend-listener')
-const pp = useSingleton<PinpointCfg>('pinpoint', 'auth_token')
-const ar = useSingleton<ArthasCfg>('arthas', 'password')
+const { draft: blDraft, loaded: blLoaded, saving: blSaving, dirty: blDirty, load: blLoad, save: blSave, reset: blReset } = useSingleton<BackendListenerCfg>('backend-listener')
+const { draft: ppDraft, loaded: ppLoaded, saved: ppSaved, saving: ppSaving, dirty: ppDirty, load: ppLoad, save: ppSave, reset: ppReset } = useSingleton<PinpointCfg>('pinpoint', 'auth_token')
+const { draft: arDraft, loaded: arLoaded, saved: arSaved, saving: arSaving, dirty: arDirty, load: arLoad, save: arSave, reset: arReset } = useSingleton<ArthasCfg>('arthas', 'password')
 
 // extra_args 用 key/value 行编辑
 const extraRows = ref<{ k: string; v: string }[]>([])
 function syncExtraFromDraft() {
-  extraRows.value = Object.entries(bl.draft.value?.extra_args ?? {}).map(([k, v]) => ({ k, v: String(v) }))
+  extraRows.value = Object.entries(blDraft.value.extra_args ?? {}).map(([k, v]) => ({ k, v: String(v) }))
 }
 function syncExtraToDraft() {
-  if (!bl.draft.value) return
-  bl.draft.value.extra_args = Object.fromEntries(extraRows.value.filter((r) => r.k.trim()).map((r) => [r.k.trim(), r.v]))
+  blDraft.value.extra_args = Object.fromEntries(extraRows.value.filter((r) => r.k.trim()).map((r) => [r.k.trim(), r.v]))
 }
 
 // ── Prometheus 数据源（多条）──────────────────────────────────────────
@@ -100,7 +102,7 @@ async function removeProm() {
 }
 
 onMounted(async () => {
-  await Promise.all([bl.load(), pp.load(), ar.load(), loadProms()])
+  await Promise.all([blLoad(), ppLoad(), arLoad(), loadProms()])
   syncExtraFromDraft()
 })
 </script>
@@ -116,18 +118,18 @@ onMounted(async () => {
             <h3 class="text-body font-semibold text-fg-1">InfluxDB 实时指标</h3>
             <p class="text-tiny text-fg-3">压测时向所有任务注入 Backend Listener，执行页的实时曲线依赖它</p>
           </div>
-          <SSwitch v-if="bl.draft.value" v-model="bl.draft.value.enabled" />
+          <SSwitch v-if="blLoaded" v-model="blDraft.enabled" />
         </header>
-        <div v-if="bl.draft.value" class="p-5 space-y-4" :class="!bl.draft.value.enabled && 'opacity-60'">
+        <div v-if="blLoaded" class="p-5 space-y-4" :class="!blDraft.enabled && 'opacity-60'">
           <SField label="InfluxDB 写入地址" hint="例：http://10.0.0.1:8086/write?db=jmeter。留空时即使开启也不注入。">
-            <SInput v-model="bl.draft.value.influxdb_url" mono placeholder="http://influxdb:8086/write?db=jmeter" />
+            <SInput v-model="blDraft.influxdb_url" mono placeholder="http://influxdb:8086/write?db=jmeter" />
           </SField>
           <div class="grid grid-cols-2 gap-4">
-            <SField label="Application 标签"><SInput v-model="bl.draft.value.application" placeholder="可选" /></SField>
-            <SField label="Measurement"><SInput v-model="bl.draft.value.measurement" mono /></SField>
+            <SField label="Application 标签"><SInput v-model="blDraft.application" placeholder="可选" /></SField>
+            <SField label="Measurement"><SInput v-model="blDraft.measurement" mono /></SField>
           </div>
           <SField label="实现类" hint="InfluxDB 用默认值即可；Graphite 换成 GraphiteBackendListenerClient">
-            <SInput v-model="bl.draft.value.classname" mono />
+            <SInput v-model="blDraft.classname" mono />
           </SField>
           <div>
             <div class="flex items-center justify-between mb-1.5">
@@ -142,10 +144,10 @@ onMounted(async () => {
             </div>
           </div>
         </div>
-        <footer v-if="bl.dirty.value" class="flex justify-end gap-2 px-5 py-3 border-t border-line bg-primary/5 rounded-b-2xl">
+        <footer v-if="blDirty" class="flex justify-end gap-2 px-5 py-3 border-t border-line bg-primary/5 rounded-b-2xl">
           <span class="mr-auto self-center text-tiny text-primary">有未保存的修改</span>
-          <SButton size="sm" variant="ghost" @click="bl.reset(); syncExtraFromDraft()">撤销</SButton>
-          <SButton size="sm" variant="primary" :loading="bl.saving.value" @click="bl.save('InfluxDB 配置')">保存</SButton>
+          <SButton size="sm" variant="ghost" @click="blReset(); syncExtraFromDraft()">撤销</SButton>
+          <SButton size="sm" variant="primary" :loading="blSaving" @click="blSave('InfluxDB 配置')">保存</SButton>
         </footer>
       </section>
 
@@ -158,19 +160,19 @@ onMounted(async () => {
               <h3 class="text-body font-semibold text-fg-1">Pinpoint 链路追踪</h3>
               <p class="text-tiny text-fg-3">压测结束后自动拉取慢调用 trace</p>
             </div>
-            <SSwitch v-if="pp.draft.value" v-model="pp.draft.value.enabled" />
+            <SSwitch v-if="ppLoaded" v-model="ppDraft.enabled" />
           </header>
-          <div v-if="pp.draft.value" class="p-5 space-y-4 flex-1" :class="!pp.draft.value.enabled && 'opacity-60'">
-            <SField label="Pinpoint Web 地址"><SInput v-model="pp.draft.value.base_url" mono placeholder="http://pinpoint.internal:8079" /></SField>
+          <div v-if="ppLoaded" class="p-5 space-y-4 flex-1" :class="!ppDraft.enabled && 'opacity-60'">
+            <SField label="Pinpoint Web 地址"><SInput v-model="ppDraft.base_url" mono placeholder="http://pinpoint.internal:8079" /></SField>
             <div class="grid grid-cols-[1fr_120px] gap-4">
-              <SField label="访问令牌" hint="内网无鉴权可留空"><SSecret v-model="pp.draft.value.auth_token" :is-set="pp.saved.value?.auth_token_set ?? false" /></SField>
-              <SField label="超时（秒）"><SInput v-model="pp.draft.value.request_timeout_sec" type="number" /></SField>
+              <SField label="访问令牌" hint="内网无鉴权可留空"><SSecret v-model="ppDraft.auth_token" :is-set="ppSaved?.auth_token_set ?? false" /></SField>
+              <SField label="超时（秒）"><SInput v-model="ppDraft.request_timeout_sec" type="number" /></SField>
             </div>
           </div>
-          <footer v-if="pp.dirty.value" class="flex justify-end gap-2 px-5 py-3 border-t border-line bg-primary/5 rounded-b-2xl">
+          <footer v-if="ppDirty" class="flex justify-end gap-2 px-5 py-3 border-t border-line bg-primary/5 rounded-b-2xl">
             <span class="mr-auto self-center text-tiny text-primary">有未保存的修改</span>
-            <SButton size="sm" variant="ghost" @click="pp.reset()">撤销</SButton>
-            <SButton size="sm" variant="primary" :loading="pp.saving.value" @click="pp.save('Pinpoint 配置')">保存</SButton>
+            <SButton size="sm" variant="ghost" @click="ppReset()">撤销</SButton>
+            <SButton size="sm" variant="primary" :loading="ppSaving" @click="ppSave('Pinpoint 配置')">保存</SButton>
           </footer>
         </section>
 
@@ -182,23 +184,23 @@ onMounted(async () => {
               <h3 class="text-body font-semibold text-fg-1">Arthas 在线诊断</h3>
               <p class="text-tiny text-fg-3">通过 zapp-server 连接 pod 终端</p>
             </div>
-            <SSwitch v-if="ar.draft.value" v-model="ar.draft.value.enabled" />
+            <SSwitch v-if="arLoaded" v-model="arDraft.enabled" />
           </header>
-          <div v-if="ar.draft.value" class="p-5 space-y-4 flex-1" :class="!ar.draft.value.enabled && 'opacity-60'">
+          <div v-if="arLoaded" class="p-5 space-y-4 flex-1" :class="!arDraft.enabled && 'opacity-60'">
             <div class="grid grid-cols-2 gap-4">
-              <SField label="HTTP 地址" hint="留空用默认"><SInput v-model="ar.draft.value.http_base_url" mono placeholder="https://zapp-server…" /></SField>
-              <SField label="WebSocket 地址" hint="留空用默认"><SInput v-model="ar.draft.value.ws_base_url" mono placeholder="wss://zapp-server…" /></SField>
+              <SField label="HTTP 地址" hint="留空用默认"><SInput v-model="arDraft.http_base_url" mono placeholder="https://zapp-server…" /></SField>
+              <SField label="WebSocket 地址" hint="留空用默认"><SInput v-model="arDraft.ws_base_url" mono placeholder="wss://zapp-server…" /></SField>
             </div>
             <div class="grid grid-cols-[1fr_1fr_100px] gap-4">
-              <SField label="账号" hint="留空回落环境变量"><SInput v-model="ar.draft.value.account" /></SField>
-              <SField label="密码"><SSecret v-model="ar.draft.value.password" :is-set="ar.saved.value?.password_set ?? false" /></SField>
-              <SField label="超时（秒）"><SInput v-model="ar.draft.value.request_timeout_sec" type="number" /></SField>
+              <SField label="账号" hint="留空回落环境变量"><SInput v-model="arDraft.account" /></SField>
+              <SField label="密码"><SSecret v-model="arDraft.password" :is-set="arSaved?.password_set ?? false" /></SField>
+              <SField label="超时（秒）"><SInput v-model="arDraft.request_timeout_sec" type="number" /></SField>
             </div>
           </div>
-          <footer v-if="ar.dirty.value" class="flex justify-end gap-2 px-5 py-3 border-t border-line bg-primary/5 rounded-b-2xl">
+          <footer v-if="arDirty" class="flex justify-end gap-2 px-5 py-3 border-t border-line bg-primary/5 rounded-b-2xl">
             <span class="mr-auto self-center text-tiny text-primary">有未保存的修改</span>
-            <SButton size="sm" variant="ghost" @click="ar.reset()">撤销</SButton>
-            <SButton size="sm" variant="primary" :loading="ar.saving.value" @click="ar.save('Arthas 配置')">保存</SButton>
+            <SButton size="sm" variant="ghost" @click="arReset()">撤销</SButton>
+            <SButton size="sm" variant="primary" :loading="arSaving" @click="arSave('Arthas 配置')">保存</SButton>
           </footer>
         </section>
       </div>
