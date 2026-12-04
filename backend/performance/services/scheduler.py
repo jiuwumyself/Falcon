@@ -23,8 +23,8 @@ from pathlib import Path
 from typing import TYPE_CHECKING
 
 from .jmx import (
-    JmxParseError, _inject_backend_listener_per_tg, _inject_error_response_listener,
-    _set_csv_filename_at_path,
+    JmxParseError, _inject_backend_listener_per_tg, _inject_dns_cache_manager,
+    _inject_error_response_listener, _set_csv_filename_at_path,
     build_run_xml, replace_thread_group, toggle_component,
 )
 
@@ -471,11 +471,16 @@ def _split_tg_params(kind: str, params: dict, i: int, n: int) -> tuple[dict, boo
         u = _split_int(_tg_i(p, 'users') or _tg_i(p, 'num_threads'), n)[i]
         if u <= 0:
             return {}, True
-        return {
+        out = {
             'users': u,
             'ramp_up': _tg_i(p, 'ramp_up') or _tg_i(p, 'ramp_time'),
             'duration': _tg_i(p, 'duration'),
-        }, False
+        }
+        # 「循环次数」必须透传：丢了 → setUp 类「每线程跑 1 圈」在多机下退化成按时长
+        # 无限循环（开课/建数据接口被反复调用）
+        if 'loops' in p:
+            out['loops'] = _tg_i(p, 'loops')
+        return out, False
     if kind == 'SteppingThreadGroup':
         return {
             'initial_threads': _split_int(_tg_i(p, 'initial_threads'), n)[i],
@@ -569,9 +574,13 @@ def _apply_shard_split(
             elif new_params:
                 out = replace_thread_group(out, path=path, kind=kind, params=new_params)
             # new_params 空且未 disable（未知 kind）→ 原样保留
-        except JmxParseError:
-            # path 在 build_run_xml 之后理论上一定有效；脏数据跳过（保留原配置）
-            continue
+        except JmxParseError as e:
+            # 绝不能跳过：跳过 = 保留 base 里的全量 TG，每台 agent 都跑满配置值，
+            # 总压力 ×N（实测 1000 VU × 10 台 → 10000）。宁可整次 run 失败。
+            raise ValueError(
+                f'分片改写线程组失败（path={path}, kind={kind}）：{e}；'
+                f'为避免每台 agent 跑全量压力，已中止派发',
+            ) from e
     return out
 
 
@@ -591,11 +600,15 @@ def build_shard_jmx(
 
     total_shards 由 _run_distributed 传 len(shards)，也是 _apply_shard_split 拆分的分母。
     """
-    # 先拿基础 xml（含 Step 2 thread-groups + csv-bindings + DNS 注入）
+    # 先拿基础 xml（含 Step 2 thread-groups + csv-bindings）
     # 不让 build_run_xml 注入 BackendListener，scheduler 自己加（要带 host tag）
+    # ⚠️ DNS 也**不能**在这里注入：DNSCacheManager 插在 TestPlan 子树第 0 位，会把
+    # 后面所有兄弟节点的索引 +1，下面按 path（如 '0.4'）定位 TG / CSVDataSet 全部
+    # 错位 → TG 拆分失效（每台 agent 跑全量）+ CSV 路径没改写（agent 上不可达）。
+    # 所有按 path 的改写做完之后再注入 DNS（见下方）。
     base = build_run_xml(
         task,
-        inject_environment_dns=True,
+        inject_environment_dns=False,
         inject_backend_listener=False,
     )
     # 按分片精确拆 TG（驱动数据 = task.thread_groups_config，与 base 同源）
@@ -627,6 +640,10 @@ def build_shard_jmx(
     if asset_map:
         from .jmx import patch_sampler_file_paths  # noqa: PLC0415
         sliced = patch_sampler_file_paths(sliced, asset_map)
+
+    # 按 path 的改写（TG 拆分 / CSV / 附件）都已完成，现在才能注入 DNS（会改变兄弟索引）
+    if task.environment_id:
+        sliced = _inject_dns_cache_manager(sliced, task.environment.host_entries or [])
 
     # 每个 enabled TG 各注入一个 BackendListener（详见 jmx._inject_backend_listener_per_tg
     # 的注释）；每个 listener 额外带 host/shard tag，前端"按主机"切线时仍能区分 pod。

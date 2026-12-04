@@ -1114,18 +1114,24 @@ class RunExecutor:
             )
         # 每台 agent 起一个分片任务
         for shard in shards:
-            shard_jmx = scheduler_svc.build_shard_jmx(
-                self.run.task,
-                run_id=self.run.run_id,
-                shard=shard,
-                total_shards=len(shards),
-                # 分布式：jmx 在 agent 容器里跑，烤进容器可达的 InfluxDB URL
-                # （主控自己读 InfluxDB 仍走 settings.INFLUXDB_URL）
-                influxdb_url=getattr(
-                    settings, 'AGENT_INFLUXDB_URL', getattr(settings, 'INFLUXDB_URL', ''),
-                ),
-                influxdb_db=getattr(settings, 'INFLUXDB_DB', 'jmeter'),
-            )
+            try:
+                shard_jmx = scheduler_svc.build_shard_jmx(
+                    self.run.task,
+                    run_id=self.run.run_id,
+                    shard=shard,
+                    total_shards=len(shards),
+                    # 分布式：jmx 在 agent 容器里跑，烤进容器可达的 InfluxDB URL
+                    # （主控自己读 InfluxDB 仍走 settings.INFLUXDB_URL）
+                    influxdb_url=getattr(
+                        settings, 'AGENT_INFLUXDB_URL', getattr(settings, 'INFLUXDB_URL', ''),
+                    ),
+                    influxdb_db=getattr(settings, 'INFLUXDB_DB', 'jmeter'),
+                )
+            except (ValueError, jmx_svc.JmxParseError) as e:
+                # 拆分失败按同一份配置算，第一片就会失败 → 此时还没有任何 agent 开跑
+                self._append_runtime_log('ERROR', f'shard 构建失败 → agent {shard.pod_name}：{e}')
+                self._update_run(error_message=f'分片 JMX 构建失败：{e}')
+                return 1
             files = [('jmx_file', ('run.jmx', shard_jmx, 'application/xml'))]
             # 阶段 3：把 task.csv_bindings 的 CSV 文件作 multipart 上传给 agent。
             # build_shard_jmx 已经把 CSVDataSet filename 改成 'csv/<filename>'（agent 端
