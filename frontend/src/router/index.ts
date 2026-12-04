@@ -17,6 +17,7 @@ const routes: RouteRecordRaw[] = [
           { path: 'performance/tasks', name: 'performance-tasks', component: () => import('@/pages/TasksPage.vue') },
           { path: 'ui', name: 'ui', component: () => import('@/pages/UIPage.vue') },
           { path: 'api', name: 'api', component: () => import('@/pages/APIPage.vue') },
+          { path: 'settings', name: 'settings', component: () => import('@/pages/SettingsPage.vue') },
         ],
       },
     ],

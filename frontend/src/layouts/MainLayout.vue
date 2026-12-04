@@ -51,7 +51,7 @@ watch(activeTabName, () => nextTick(updateSlider))
 <template>
   <div
     class="h-screen overflow-hidden transition-colors duration-500 relative"
-    :style="{ background: isDark ? '#0A0A0A' : '#F5F5F7' }"
+    :style="{ background: isDark ? '#0D0F14' : '#F4F5F8' }"
   >
     <template v-if="isDark">
       <div
@@ -76,7 +76,7 @@ watch(activeTabName, () => nextTick(updateSlider))
             >
               <FalconLogo :size="18" />
               <span
-                class="text-[11px] tracking-tight hidden sm:block"
+                class="text-caption tracking-tight hidden sm:block"
                 :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
               >Falcon Eyes</span>
             </div>
@@ -89,19 +89,19 @@ watch(activeTabName, () => nextTick(updateSlider))
                 :animate="{ left: sliderStyle.left, width: sliderStyle.width }"
                 :transition="{ type: 'spring', stiffness: 400, damping: 30 }"
                 :style="{
-                  background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(255,255,255,0.8)',
-                  boxShadow: isDark ? '0 2px 8px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.06)',
+                  background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(255,255,255,0.9)',
+                  boxShadow: isDark ? '0 2px 8px rgba(0,0,0,0.2)' : '0 2px 8px rgba(0,0,0,0.08)',
                 }"
               />
               <button
                 v-for="item in NAV_ITEMS"
                 :key="item.name"
                 :ref="setTabRef(item.name)"
-                class="relative z-10 px-3 py-0.5 rounded-full text-[11.5px] transition-colors duration-200 cursor-pointer whitespace-nowrap"
+                class="relative z-10 px-3 py-0.5 rounded-full text-caption transition-colors duration-200 cursor-pointer whitespace-nowrap"
                 :style="{
                   color: activeTabName === item.name
                     ? isDark ? '#fff' : '#1a1a2e'
-                    : isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)',
+                    : isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)',
                 }"
                 @click="handleNav(item.path)"
               >
@@ -114,7 +114,7 @@ watch(activeTabName, () => nextTick(updateSlider))
               as="button"
               :while-tap="{ scale: 0.9 }"
               class="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer"
-              :style="{ background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }"
+              :style="{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }"
               @click="(e: MouseEvent) => toggleTheme(e)"
             >
               <AnimatePresence mode="wait">
@@ -130,16 +130,18 @@ watch(activeTabName, () => nextTick(updateSlider))
               </AnimatePresence>
             </Motion>
             <Motion
-              as="a"
-              href="/admin/"
-              target="_blank"
-              rel="noopener"
+              as="button"
               :while-tap="{ scale: 0.9 }"
-              class="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer"
-              :style="{ background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }"
-              title="后台管理"
+              class="w-7 h-7 rounded-full flex items-center justify-center cursor-pointer transition-colors"
+              :style="{
+                background: activeTabName === 'settings'
+                  ? (isDark ? 'rgba(59,130,246,0.22)' : 'rgba(37,99,235,0.12)')
+                  : (isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)'),
+              }"
+              title="系统设置"
+              @click="router.push('/settings')"
             >
-              <Settings :size="13" :color="isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'" />
+              <Settings :size="14" :color="activeTabName === 'settings' ? '#60a5fa' : (isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)')" />
             </Motion>
             <div class="relative">
               <Motion
@@ -149,10 +151,10 @@ watch(activeTabName, () => nextTick(updateSlider))
                 style="background: conic-gradient(from 0deg, #3b82f6, #7c3aed, #3b82f6); filter: blur(2px)"
               />
               <div
-                class="relative w-7 h-7 rounded-full flex items-center justify-center text-[10px] text-white"
+                class="relative w-7 h-7 rounded-full flex items-center justify-center text-tiny text-white"
                 :style="{
                   background: 'linear-gradient(135deg, #3b82f6, #7c3aed)',
-                  border: `1.5px solid ${isDark ? '#0A0A0A' : '#F5F5F7'}`,
+                  border: `1.5px solid ${isDark ? '#0D0F14' : '#F4F5F8'}`,
                 }"
               >FE</div>
             </div>
