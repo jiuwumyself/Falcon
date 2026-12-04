@@ -225,18 +225,18 @@ watch(chartRef, (v) => {
           :tip="'核心问题：用户感受到的响应时间是多长？尾延迟有多差？\n\n判读条件：\n· P99 / P50 比 > 3 → 长尾严重，少数请求拖累用户体验\n· P99 缓慢上升 → 内存泄漏 / 连接池 leak（soak 场景重点关注）\n· P99 陡升 → 系统逼近极限（load/stress 拐点信号）\n· 周期性峰 → GC pause / 锁竞争 / 定时任务干扰'"
           :is-dark="isDark"
         >
-          <span class="text-[11.5px]"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)' }">
+          <span class="text-caption"
+                :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }">
             延迟 · ms{{ effectiveExcludeKo ? ' · 剔除失败' : '' }}
           </span>
         </HoverTip>
       </div>
       <!-- Segmented control 排序：按接口 P95（默认）/ P50/P95/P99 / 拆解三段 -->
       <div
-        class="flex items-center text-[11px] rounded-md p-0.5 gap-0.5"
+        class="flex items-center text-caption rounded-md p-0.5 gap-0.5"
         :style="{
           background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
-          border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
+          border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
         }"
       >
         <button
@@ -247,8 +247,8 @@ watch(chartRef, (v) => {
               ? (isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.95)')
               : 'transparent',
             color: mode === 'tx-p95'
-              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.85)')
-              : (isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'),
+              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)')
+              : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
           }"
           @click="mode = 'tx-p95'"
         >按接口 P95</button>
@@ -260,8 +260,8 @@ watch(chartRef, (v) => {
               ? (isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.95)')
               : 'transparent',
             color: mode === 'all-percentiles'
-              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.85)')
-              : (isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'),
+              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)')
+              : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
           }"
           @click="mode = 'all-percentiles'"
         >P50/P95/P99</button>
@@ -274,8 +274,8 @@ watch(chartRef, (v) => {
               ? (isDark ? 'rgba(255,255,255,0.10)' : 'rgba(255,255,255,0.95)')
               : 'transparent',
             color: mode === 'breakdown'
-              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.85)')
-              : (isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'),
+              ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)')
+              : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
           }"
           @click="mode = 'breakdown'"
         >拆解三段</button>
@@ -289,7 +289,7 @@ watch(chartRef, (v) => {
         autoresize
         style="width: 100%; height: 100%"
       />
-      <div class="overflow-y-auto no-scrollbar text-[11px] tabular-nums">
+      <div class="overflow-y-auto no-scrollbar text-caption tabular-nums">
         <table class="w-full">
           <thead>
             <tr :style="{ color: SEMANTIC.latency }">
@@ -305,7 +305,7 @@ watch(chartRef, (v) => {
               class="transition-opacity"
               :class="row.clickable ? 'cursor-pointer' : ''"
               :style="{
-                color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.8)',
+                color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)',
                 opacity: row.visible ? 1 : 0.35,
               }"
               @click="onRowClick(row)"

@@ -51,15 +51,15 @@ function focusedDate(t: string | null) {
           :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }"
           @click="prev"
         >
-          <ChevronLeft :size="16" :color="isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)'" />
+          <ChevronLeft :size="16" :color="isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'" />
         </Motion>
         <div class="text-center">
           <p
             class="text-[18px] tracking-wide"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.8)' }"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }"
           >{{ MONTH_NAMES[vm] }}</p>
           <p
-            class="text-[12px]"
+            class="text-body"
             :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }"
           >{{ vy }}</p>
         </div>
@@ -70,14 +70,14 @@ function focusedDate(t: string | null) {
           :style="{ background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)' }"
           @click="next"
         >
-          <ChevronRight :size="16" :color="isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)'" />
+          <ChevronRight :size="16" :color="isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'" />
         </Motion>
       </div>
 
       <div class="grid grid-cols-7 mb-1">
         <div v-for="w in WEEK_DAYS" :key="w" class="text-center py-1">
           <span
-            class="text-[11px] tracking-wider"
+            class="text-caption tracking-wider"
             :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
           >{{ w }}</span>
         </div>
@@ -134,8 +134,8 @@ function focusedDate(t: string | null) {
               :style="{
                 color: d.current && d.day === todayDate && isCurrentMonth ? rimColor
                   : d.current && d.day === selectedDate && isCurrentMonth ? '#3b82f6'
-                    : !d.current ? (isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.1)')
-                      : isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)',
+                    : !d.current ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)')
+                      : isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)',
               }"
             >{{ d.day }}</span>
             <div
@@ -157,7 +157,7 @@ function focusedDate(t: string | null) {
     />
 
     <p
-      class="text-[11px] uppercase tracking-[0.2em] px-2 mb-3"
+      class="text-caption uppercase tracking-[0.2em] px-2 mb-3"
       :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
     >Team Matrix</p>
     <div class="flex-1 overflow-y-auto flex flex-col gap-2">
@@ -195,7 +195,7 @@ function focusedDate(t: string | null) {
             />
           </svg>
           <div
-            class="w-11 h-11 rounded-xl flex items-center justify-center text-[12px] text-white relative z-10"
+            class="w-11 h-11 rounded-xl flex items-center justify-center text-body text-white relative z-10"
             :style="{
               background: `linear-gradient(135deg, ${p.color}dd, ${p.color}88)`,
               boxShadow: `0 3px 10px ${p.color}25, inset 0 1px 0 rgba(255,255,255,0.15), inset 0 -1px 0 rgba(0,0,0,0.15)`,
@@ -204,12 +204,12 @@ function focusedDate(t: string | null) {
         </div>
         <div class="min-w-0 flex-1">
           <p
-            class="text-[13px] truncate"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.65)' : 'rgba(0,0,0,0.65)' }"
+            class="text-body truncate"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.83)' : 'rgba(0,0,0,0.77)' }"
           >{{ p.name }}</p>
           <p
-            class="text-[11px]"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)' }"
+            class="text-caption"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
           >{{ p.role }}</p>
         </div>
         <div class="flex items-center gap-1.5">
@@ -221,7 +221,7 @@ function focusedDate(t: string | null) {
             }"
           />
           <span
-            class="text-[10px]"
+            class="text-tiny"
             :style="{ color: p.status === 'running' ? '#22c55e' : '#3b82f6' }"
           >{{ p.status === 'running' ? '执行中' : '分析中' }}</span>
         </div>

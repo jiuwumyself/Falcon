@@ -67,21 +67,21 @@ const isTerminal = computed(() =>
   <div class="flex flex-col h-full min-h-0 rounded-xl"
        :style="{
          background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-         border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+         border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
        }">
     <!-- Tabs 切换器 -->
     <div class="flex items-center gap-0 px-3 overflow-x-auto"
          :style="{
-           borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+           borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
          }">
       <button
         v-for="t in visibleTabs"
         :key="t.id"
-        class="flex items-center gap-1.5 px-3 py-2 text-[12px] cursor-pointer flex-shrink-0"
+        class="flex items-center gap-1.5 px-3 py-2 text-body cursor-pointer flex-shrink-0"
         :style="{
           color: active === t.id
             ? (isDark ? '#fff' : '#1a1a2e')
-            : (isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.55)'),
+            : (isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.7)'),
           borderBottom: `2px solid ${active === t.id ? '#3b82f6' : 'transparent'}`,
         }"
         @click="active = t.id"
@@ -101,8 +101,8 @@ const isTerminal = computed(() =>
         />
         <!-- 分享：开只读视图（指标趋势/服务诊断/查看报告 + 进度条，无控制按钮）+ 复制链接 -->
         <button
-          class="flex items-center gap-1 px-2.5 py-1 text-[12px] cursor-pointer flex-shrink-0 rounded-md ml-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }"
+          class="flex items-center gap-1 px-2.5 py-1 text-body cursor-pointer flex-shrink-0 rounded-md ml-1"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
           title="分享只读视图（复制链接 + 新窗口打开）"
           @click="onShare"
         >
@@ -112,7 +112,7 @@ const isTerminal = computed(() =>
         <!-- 标签行末尾：任务简介 chips（｜分隔；场景徽章已去掉，看 Trends 切换器）-->
         <div
           class="ml-auto flex items-center pl-3 flex-shrink-0"
-          :style="{ borderLeft: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}` }"
+          :style="{ borderLeft: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}` }"
         >
           <RunPlanSummary
             :task="task"

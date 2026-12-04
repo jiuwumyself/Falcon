@@ -55,14 +55,14 @@ onBeforeUnmount(() => {
       width: '140px',
       background: isDark ? 'rgba(20,20,20,0.95)' : 'rgba(255,255,255,0.97)',
       backdropFilter: 'blur(20px)',
-      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+      border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
       boxShadow: '0 8px 24px rgba(0,0,0,0.18)',
     }"
     @click.stop
     @contextmenu.stop.prevent
   >
     <button
-      class="w-full flex items-center gap-2 px-3 py-2 text-[12px] cursor-pointer transition-colors"
+      class="w-full flex items-center gap-2 px-3 py-2 text-body cursor-pointer transition-colors"
       :style="{ color: '#ef4444' }"
       @mouseenter="(e: MouseEvent) => ((e.currentTarget as HTMLElement).style.background = isDark ? 'rgba(239,68,68,0.12)' : 'rgba(239,68,68,0.08)')"
       @mouseleave="(e: MouseEvent) => ((e.currentTarget as HTMLElement).style.background = 'transparent')"

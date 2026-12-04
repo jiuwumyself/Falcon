@@ -111,7 +111,7 @@ const METRICS = [
           <div class="flex items-center justify-center gap-3 mb-3">
             <div class="h-[1px] w-8" :style="{ background: `${mod.color}30` }" />
             <span
-              class="text-[11px] tracking-[0.3em] uppercase"
+              class="text-caption tracking-[0.3em] uppercase"
               :style="{ color: `${mod.color}80` }"
             >{{ mod.index }}</span>
             <div class="h-[1px] w-8" :style="{ background: `${mod.color}30` }" />
@@ -121,8 +121,8 @@ const METRICS = [
             :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
           >{{ mod.title }}</h2>
           <p
-            class="text-[13px] mt-2"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.35)' }"
+            class="text-body mt-2"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
           >{{ mod.subtitle }}</p>
         </Motion>
 
@@ -151,8 +151,8 @@ const METRICS = [
               />
             </p>
             <p
-              class="text-[9px] mt-2 uppercase tracking-wider"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)' }"
+              class="text-micro mt-2 uppercase tracking-wider"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
             >{{ m.label }}</p>
           </Motion>
         </div>
@@ -164,8 +164,8 @@ const METRICS = [
             :transition="{ delay: 0.5 }"
           >
             <p
-              class="text-[10px] mb-3 flex items-center justify-center gap-1.5 uppercase tracking-wider"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)' }"
+              class="text-tiny mb-3 flex items-center justify-center gap-1.5 uppercase tracking-wider"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
             >
               <TrendingUp :size="10" /> 成功率
             </p>
@@ -177,8 +177,8 @@ const METRICS = [
             :transition="{ delay: 0.6 }"
           >
             <p
-              class="text-[10px] mb-3 flex items-center justify-center gap-1.5 uppercase tracking-wider"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)' }"
+              class="text-tiny mb-3 flex items-center justify-center gap-1.5 uppercase tracking-wider"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
             >
               <Activity :size="10" /> 并发
             </p>

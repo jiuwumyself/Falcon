@@ -134,19 +134,19 @@ function toggleExpand(label: string) {
 }
 
 const cardStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.6)',
-  border: props.isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
+  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
+  border: props.isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
   backdropFilter: 'blur(40px)',
 }))
 
 const headerColor = computed(() =>
-  props.isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)',
+  props.isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)',
 )
 const cellColor = computed(() =>
-  props.isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.85)',
+  props.isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)',
 )
 const dividerColor = computed(() =>
-  props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+  props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
 )
 const rowHoverBg = computed(() =>
   props.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
@@ -160,12 +160,12 @@ const rowHoverBg = computed(() =>
       <div class="flex items-center gap-2">
         <Table2 :size="14" :color="headerColor" />
         <span
-          class="text-[12.5px] font-medium"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.75)' }"
+          class="text-body font-medium"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.83)' }"
         >接口级统计</span>
         <span
           v-if="!isTerminal && stats.length"
-          class="text-[10.5px] px-1.5 py-0.5 rounded"
+          class="text-tiny px-1.5 py-0.5 rounded"
           :style="{
             background: 'rgba(59,130,246,0.12)',
             color: '#3b82f6',
@@ -175,21 +175,21 @@ const rowHoverBg = computed(() =>
 
       <span
         v-if="stats.length"
-        class="text-[10.5px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }"
+        class="text-tiny"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
       >点击表头排序</span>
     </div>
 
     <!-- 空态 -->
     <div
       v-if="!stats.length"
-      class="text-center py-6 text-[12px]"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+      class="text-center py-6 text-body"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
     >运行结束后展示接口级统计</div>
 
     <!-- 表格 -->
     <div v-else class="overflow-x-auto">
-      <table class="w-full text-[11.5px] tabular-nums">
+      <table class="w-full text-caption tabular-nums">
         <thead>
           <tr :style="{ color: headerColor }">
             <th
@@ -201,7 +201,7 @@ const rowHoverBg = computed(() =>
                 ci === 0 ? 'pl-2' : '',
                 ci === COLUMNS.length - 1 ? 'pr-2' : '',
               ]"
-              :style="{ color: sortCol === col.key ? (isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.8)') : headerColor }"
+              :style="{ color: sortCol === col.key ? (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)') : headerColor }"
               @click="setSort(col.key)"
             >
               <span class="inline-flex items-center gap-0.5" :class="col.align === 'right' ? 'flex-row-reverse' : ''">
@@ -234,7 +234,7 @@ const rowHoverBg = computed(() =>
                   <component
                     :is="expandedLabel === s.label ? ChevronDown : ChevronRight"
                     :size="11"
-                    :color="isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'"
+                    :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'"
                   />
                   <span class="truncate" :title="isAll(s) ? '全部接口汇总' : s.label">{{ isAll(s) ? '全部' : s.label }}</span>
                 </div>
@@ -263,8 +263,8 @@ const rowHoverBg = computed(() =>
             <tr v-if="expandedLabel === s.label" :style="{ borderTop: `1px solid ${dividerColor}` }">
               <td colspan="9" class="py-3 px-4">
                 <div
-                  class="flex flex-wrap gap-x-6 gap-y-2 text-[11px]"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }"
+                  class="flex flex-wrap gap-x-6 gap-y-2 text-caption"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
                 >
                   <div>Min <span :style="{ color: cellColor }">{{ fmtInt(s.min_ms) }} ms</span></div>
                   <div>平均响应大小 <span :style="{ color: cellColor }">{{ fmtKB(s.avg_bytes) }}</span></div>
@@ -272,11 +272,11 @@ const rowHoverBg = computed(() =>
                 </div>
                 <div
                   v-if="errorsFor(s).length"
-                  class="mt-3 text-[11px]"
+                  class="mt-3 text-caption"
                 >
                   <div
                     class="font-medium mb-1"
-                    :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+                    :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
                   >错误明细</div>
                   <div class="flex flex-col gap-1.5">
                     <div
@@ -290,16 +290,16 @@ const rowHoverBg = computed(() =>
                       >{{ err.code }}</span>
                       <!-- 完整响应 body 接在 code 后面（无 body 退回 HTTP 派生短句）-->
                       <span
-                        class="font-mono text-[10.5px] break-all flex-1 min-w-0"
-                        :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.72)' }"
+                        class="font-mono text-tiny break-all flex-1 min-w-0"
+                        :style="{ color: isDark ? 'rgba(255,255,255,0.87)' : 'rgba(0,0,0,0.81)' }"
                       >{{ err.body || err.message }}</span>
-                      <span class="flex-shrink-0 tabular-nums" :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">×{{ fmtInt(err.count) }}</span>
+                      <span class="flex-shrink-0 tabular-nums" :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">×{{ fmtInt(err.count) }}</span>
                     </div>
                   </div>
                 </div>
                 <div
                   v-else
-                  class="mt-2 text-[11px]"
+                  class="mt-2 text-caption"
                   :style="{ color: '#10b981' }"
                 >✓ 全部请求成功</div>
               </td>

@@ -49,12 +49,12 @@ const tgDetails = computed(() =>
   <div
     v-if="tgCount > 0"
     :class="embedded
-      ? 'flex flex-wrap items-center gap-x-3 gap-y-1.5 text-[11px]'
-      : 'rounded-xl px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-[12.5px]'"
+      ? 'flex flex-wrap items-center gap-x-3 gap-y-1.5 text-caption'
+      : 'rounded-xl px-4 py-2.5 flex flex-wrap items-center gap-x-4 gap-y-2 text-body'"
     :style="embedded
       ? {}
       : {
-          background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.55)',
+          background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.76)',
           border: isDark ? '1px solid rgba(255,255,255,0.05)' : '1px solid rgba(0,0,0,0.04)',
         }"
   >
@@ -66,8 +66,8 @@ const tgDetails = computed(() =>
       @mouseenter="showTgPop = true"
       @mouseleave="showTgPop = false"
     >
-      <Layers :size="13" :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)' }">
+      <Layers :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
+      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
         <b class="font-semibold">{{ tgCount }}</b> 个 TG
       </span>
       <div
@@ -75,25 +75,25 @@ const tgDetails = computed(() =>
         class="absolute left-0 top-full mt-2 z-30 min-w-[200px] rounded-lg p-2.5 shadow-xl"
         :style="{
           background: isDark ? 'rgba(20,20,30,0.97)' : 'rgba(255,255,255,0.98)',
-          border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
+          border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
           backdropFilter: 'blur(20px)',
         }"
       >
         <div
-          class="text-[10px] uppercase tracking-wider mb-1.5"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          class="text-tiny uppercase tracking-wider mb-1.5"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >启用的 ThreadGroup</div>
         <div
           v-for="tg in tgDetails"
           :key="tg.path"
-          class="flex items-center gap-2 py-1 text-[12px]"
+          class="flex items-center gap-2 py-1 text-body"
         >
           <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" :style="{ background: tg.color }" />
-          <span class="font-mono text-[11px]"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.4)' }">
+          <span class="font-mono text-caption"
+                :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.58)' }">
             {{ tg.path }}
           </span>
-          <span :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)' }">
+          <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
             {{ tg.label }}
           </span>
         </div>
@@ -102,11 +102,11 @@ const tgDetails = computed(() =>
 
     <!-- 总线程数 -->
     <div class="inline-flex items-center gap-1.5">
-      <Users :size="13" :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)' }">
+      <Users :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
+      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
         <template v-if="onlyArrivals">
           <b class="font-semibold">{{ rpsTarget ?? '?' }}</b>
-          <span class="ml-1" :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }">RPS</span>
+          <span class="ml-1" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">RPS</span>
         </template>
         <template v-else>
           <b class="font-semibold">{{ threadsTotal }}</b> VU
@@ -116,29 +116,29 @@ const tgDetails = computed(() =>
 
     <!-- 总时长 -->
     <div class="inline-flex items-center gap-1.5">
-      <Clock :size="13" :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)' }">
+      <Clock :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
+      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
         <b class="font-semibold">{{ formatDuration(durationSec) }}</b>
       </span>
     </div>
 
     <!-- 环境 -->
     <div class="inline-flex items-center gap-1.5">
-      <Globe :size="13" :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'" />
+      <Globe :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
       <template v-if="environment">
-        <span :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)' }">
+        <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
           <b class="font-semibold">{{ environment.name }}</b>
         </span>
       </template>
-      <span v-else :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }">
+      <span v-else :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">
         无环境
       </span>
     </div>
 
     <!-- CSV 绑定数 -->
     <div class="inline-flex items-center gap-1.5">
-      <FileSpreadsheet :size="13" :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'" />
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)' }">
+      <FileSpreadsheet :size="13" :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.62)'" />
+      <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">
         <b class="font-semibold">{{ csvCount }}</b> CSV
       </span>
     </div>
@@ -147,7 +147,7 @@ const tgDetails = computed(() =>
   <!-- 没配置 Step 2 时的兜底提示 -->
   <div
     v-else
-    :class="embedded ? 'text-[12px]' : 'rounded-xl px-4 py-2.5 text-[12.5px]'"
+    :class="embedded ? 'text-body' : 'rounded-xl px-4 py-2.5 text-body'"
     :style="embedded
       ? { color: '#f59e0b' }
       : {

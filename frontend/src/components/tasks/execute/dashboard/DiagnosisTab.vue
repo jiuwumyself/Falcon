@@ -67,20 +67,20 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer) })
 <template>
   <div class="h-full min-h-0 overflow-y-auto">
     <div class="p-4 space-y-2.5">
-      <p v-if="!services.length" class="text-[12px] py-10 text-center"
-         :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+      <p v-if="!services.length" class="text-body py-10 text-center"
+         :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
         <Stethoscope :size="20" class="inline-block mb-2" /><br>请在 Step 2 选择服务以查看诊断面板。
       </p>
       <template v-else>
         <!-- 时间窗：本次压测 + 下拉选近 N 分（右对齐）-->
         <div class="flex items-center justify-end gap-2 px-0.5">
-          <span class="text-[10px]" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">时间窗</span>
+          <span class="text-tiny" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">时间窗</span>
           <select v-model="range"
-                  class="text-[12px] px-2 py-1 rounded-md outline-none cursor-pointer"
+                  class="text-body px-2 py-1 rounded-md outline-none cursor-pointer"
                   :style="{
-                    background: d('rgba(0,0,0,0.04)', 'rgba(255,255,255,0.06)'),
+                    background: d('rgba(0,0,0,0.04)', 'rgba(255,255,255,0.08)'),
                     color: d('#1a1a2e', '#fff'),
-                    border: `1px solid ${d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)')}`,
+                    border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.1)')}`,
                   }">
             <option v-for="r in availRanges" :key="r.id" :value="r.id"
                     :style="{ background: d('#fff', '#1a2330'), color: d('#1a1a2e', '#fff') }">{{ r.label }}</option>

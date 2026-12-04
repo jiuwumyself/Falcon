@@ -21,7 +21,7 @@ function handleLogin(e: Event) {
 </script>
 
 <template>
-  <div class="flex h-screen w-screen overflow-hidden" style="background: #0A0A0A">
+  <div class="flex h-screen w-screen overflow-hidden" style="background: #0D0F14">
     <!-- Left: Particle Nebula -->
     <div class="hidden lg:flex flex-1 relative items-center justify-center overflow-hidden">
       <ParticleCanvas />
@@ -36,7 +36,7 @@ function handleLogin(e: Event) {
       </div>
       <div
         class="absolute inset-0 pointer-events-none"
-        style="background: radial-gradient(ellipse at center, transparent 30%, #0A0A0A 75%)"
+        style="background: radial-gradient(ellipse at center, transparent 30%, #0D0F14 75%)"
       />
       <Motion
         class="absolute bottom-12 left-12 z-10"
@@ -44,7 +44,7 @@ function handleLogin(e: Event) {
         :animate="{ opacity: 1, y: 0 }"
         :transition="{ delay: 0.5, duration: 0.8 }"
       >
-        <p class="text-white/30 tracking-[0.3em] text-[11px] uppercase">Precision in Speed</p>
+        <p class="text-white/55 tracking-[0.3em] text-caption uppercase">Precision in Speed</p>
       </Motion>
     </div>
 
@@ -66,8 +66,8 @@ function handleLogin(e: Event) {
             background: rgba(255,255,255,0.04);
             backdrop-filter: blur(40px);
             -webkit-backdrop-filter: blur(40px);
-            box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.08), inset 0 -1px 0 0 rgba(255,255,255,0.02), 0 20px 60px rgba(0,0,0,0.4);
-            border: 1px solid rgba(255,255,255,0.06);
+            box-shadow: inset 0 1px 0 0 rgba(255,255,255,0.1), inset 0 -1px 0 0 rgba(255,255,255,0.02), 0 20px 60px rgba(0,0,0,0.58);
+            border: 1px solid rgba(255,255,255,0.08);
           "
         >
           <!-- Logo -->
@@ -75,14 +75,14 @@ function handleLogin(e: Event) {
             <FalconLogo :size="36" />
             <div>
               <h1 class="text-white text-[20px] tracking-tight">Falcon Eyes</h1>
-              <p class="text-white/30 text-[11px] tracking-wider">INTELLIGENT TEST PLATFORM</p>
+              <p class="text-white/55 text-caption tracking-wider">INTELLIGENT TEST PLATFORM</p>
             </div>
           </div>
 
           <form class="space-y-5" @submit="handleLogin">
             <!-- Email -->
             <div class="relative">
-              <label class="text-white/50 text-[12px] mb-1.5 block tracking-wide">EMAIL</label>
+              <label class="text-white/72 text-body mb-1.5 block tracking-wide">EMAIL</label>
               <div class="relative">
                 <input
                   v-model="email"
@@ -91,7 +91,7 @@ function handleLogin(e: Event) {
                   class="w-full px-4 py-3 rounded-2xl text-white placeholder-white/20 outline-none transition-all duration-300 text-[14px]"
                   :style="{
                     background: 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${focusedField === 'email' ? 'rgba(59,130,246,0.5)' : 'rgba(255,255,255,0.06)'}`,
+                    border: `1px solid ${focusedField === 'email' ? 'rgba(59,130,246,0.5)' : 'rgba(255,255,255,0.08)'}`,
                     boxShadow: focusedField === 'email'
                       ? '0 0 20px rgba(59,130,246,0.1), inset 0 0 20px rgba(59,130,246,0.03)'
                       : 'none',
@@ -104,7 +104,7 @@ function handleLogin(e: Event) {
 
             <!-- Password -->
             <div class="relative">
-              <label class="text-white/50 text-[12px] mb-1.5 block tracking-wide">PASSWORD</label>
+              <label class="text-white/72 text-body mb-1.5 block tracking-wide">PASSWORD</label>
               <div class="relative">
                 <input
                   v-model="password"
@@ -113,7 +113,7 @@ function handleLogin(e: Event) {
                   class="w-full px-4 py-3 pr-12 rounded-2xl text-white placeholder-white/20 outline-none transition-all duration-300 text-[14px]"
                   :style="{
                     background: 'rgba(255,255,255,0.04)',
-                    border: `1px solid ${focusedField === 'password' ? 'rgba(59,130,246,0.5)' : 'rgba(255,255,255,0.06)'}`,
+                    border: `1px solid ${focusedField === 'password' ? 'rgba(59,130,246,0.5)' : 'rgba(255,255,255,0.08)'}`,
                     boxShadow: focusedField === 'password'
                       ? '0 0 20px rgba(59,130,246,0.1), inset 0 0 20px rgba(59,130,246,0.03)'
                       : 'none',
@@ -123,7 +123,7 @@ function handleLogin(e: Event) {
                 />
                 <button
                   type="button"
-                  class="absolute right-3 top-1/2 -translate-y-1/2 text-white/30 hover:text-white/60 transition-colors"
+                  class="absolute right-3 top-1/2 -translate-y-1/2 text-white/55 hover:text-white/80 transition-colors"
                   @click="showPass = !showPass"
                 >
                   <component :is="showPass ? EyeOff : Eye" :size="16" />
@@ -159,7 +159,7 @@ function handleLogin(e: Event) {
           </form>
 
           <div class="mt-8 text-center">
-            <p class="text-white/20 text-[12px]">
+            <p class="text-white/45 text-body">
               Don't have an account?
               <span class="text-blue-400/60 cursor-pointer hover:text-blue-400 transition-colors">
                 Request Access

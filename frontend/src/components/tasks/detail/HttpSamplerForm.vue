@@ -87,7 +87,7 @@ function removeFile(i: number) { local.files.splice(i, 1) }
 function inputStyle(dark: boolean) {
   return {
     background: dark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-    border: `1px solid ${dark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+    border: `1px solid ${dark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
     color: dark ? '#fff' : '#1a1a2e',
   }
 }
@@ -98,20 +98,20 @@ function inputStyle(dark: boolean) {
     <!-- ─ Basic ─────────────────────────────────── -->
     <section class="flex flex-col gap-3">
       <h3
-        class="text-[10px] uppercase tracking-[0.2em]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+        class="text-tiny uppercase tracking-[0.2em]"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
       >基础</h3>
 
       <div>
         <label
-          class="block text-[10px] uppercase tracking-wider mb-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          class="block text-tiny uppercase tracking-wider mb-1"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >Domain</label>
         <input
           v-model="local.domain"
           type="text"
           placeholder="example.com"
-          class="w-full px-3 py-2 rounded-md text-[13px] outline-none"
+          class="w-full px-3 py-2 rounded-md text-body outline-none"
           :style="inputStyle(isDark)"
         />
       </div>
@@ -119,25 +119,25 @@ function inputStyle(dark: boolean) {
       <div class="grid grid-cols-2 gap-3">
         <div>
           <label
-            class="block text-[10px] uppercase tracking-wider mb-1"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+            class="block text-tiny uppercase tracking-wider mb-1"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
           >Port</label>
           <input
             v-model="local.port"
             type="text"
             placeholder="80"
-            class="w-full px-3 py-2 rounded-md text-[13px] outline-none"
+            class="w-full px-3 py-2 rounded-md text-body outline-none"
             :style="inputStyle(isDark)"
           />
         </div>
         <div>
           <label
-            class="block text-[10px] uppercase tracking-wider mb-1"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+            class="block text-tiny uppercase tracking-wider mb-1"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
           >Protocol</label>
           <select
             v-model="local.protocol"
-            class="w-full px-3 py-2 rounded-md text-[13px] outline-none"
+            class="w-full px-3 py-2 rounded-md text-body outline-none"
             :style="inputStyle(isDark)"
           >
             <option v-for="p in PROTOCOLS" :key="p" :value="p">{{ p || '(继承)' }}</option>
@@ -147,12 +147,12 @@ function inputStyle(dark: boolean) {
 
       <div>
         <label
-          class="block text-[10px] uppercase tracking-wider mb-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          class="block text-tiny uppercase tracking-wider mb-1"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >Method</label>
         <select
           v-model="local.method"
-          class="w-full px-3 py-2 rounded-md text-[13px] outline-none"
+          class="w-full px-3 py-2 rounded-md text-body outline-none"
           :style="inputStyle(isDark)"
         >
           <option v-for="m in METHODS" :key="m" :value="m">{{ m }}</option>
@@ -161,14 +161,14 @@ function inputStyle(dark: boolean) {
 
       <div>
         <label
-          class="block text-[10px] uppercase tracking-wider mb-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          class="block text-tiny uppercase tracking-wider mb-1"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >Path</label>
         <input
           v-model="local.path"
           type="text"
           placeholder="/api/login"
-          class="w-full px-3 py-2 rounded-md text-[13px] font-mono outline-none"
+          class="w-full px-3 py-2 rounded-md text-body font-mono outline-none"
           :style="inputStyle(isDark)"
         />
       </div>
@@ -178,8 +178,8 @@ function inputStyle(dark: boolean) {
     <section class="flex flex-col gap-2">
       <div class="flex items-center justify-between">
         <h3
-          class="text-[10px] uppercase tracking-[0.2em]"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+          class="text-tiny uppercase tracking-[0.2em]"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
         >请求内容</h3>
         <!-- Mode switch: segmented control -->
         <div
@@ -187,26 +187,26 @@ function inputStyle(dark: boolean) {
           :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)' }"
         >
           <button
-            class="px-3 py-1 rounded-[5px] text-[11px] transition-colors cursor-pointer"
+            class="px-3 py-1 rounded-[5px] text-caption transition-colors cursor-pointer"
             :style="{
               background: local.bodyMode === 'params'
                 ? (isDark ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.95)')
                 : 'transparent',
               color: local.bodyMode === 'params'
                 ? (isDark ? '#fff' : '#1a1a2e')
-                : (isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'),
+                : (isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'),
             }"
             @click="local.bodyMode = 'params'"
           >参数</button>
           <button
-            class="px-3 py-1 rounded-[5px] text-[11px] transition-colors cursor-pointer"
+            class="px-3 py-1 rounded-[5px] text-caption transition-colors cursor-pointer"
             :style="{
               background: local.bodyMode === 'raw'
                 ? (isDark ? 'rgba(255,255,255,0.09)' : 'rgba(255,255,255,0.95)')
                 : 'transparent',
               color: local.bodyMode === 'raw'
                 ? (isDark ? '#fff' : '#1a1a2e')
-                : (isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'),
+                : (isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'),
             }"
             @click="local.bodyMode = 'raw'"
           >消息体</button>
@@ -224,14 +224,14 @@ function inputStyle(dark: boolean) {
             v-model="p.name"
             type="text"
             placeholder="name"
-            class="flex-1 px-2.5 py-1.5 rounded-md text-[12px] font-mono outline-none"
+            class="flex-1 px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
             :style="inputStyle(isDark)"
           />
           <input
             v-model="p.value"
             type="text"
             placeholder="value"
-            class="flex-[2] px-2.5 py-1.5 rounded-md text-[12px] font-mono outline-none"
+            class="flex-[2] px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
             :style="inputStyle(isDark)"
           />
           <button
@@ -248,11 +248,11 @@ function inputStyle(dark: boolean) {
         </div>
         <p
           v-if="!local.params.length"
-          class="text-[11px] py-2"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+          class="text-caption py-2"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
         >还没有参数，点下面加一行。</p>
         <button
-          class="px-3 py-2 rounded-md text-[12px] flex items-center justify-center gap-1.5 cursor-pointer"
+          class="px-3 py-2 rounded-md text-body flex items-center justify-center gap-1.5 cursor-pointer"
           :style="{
             background: isDark ? 'rgba(59,130,246,0.08)' : 'rgba(59,130,246,0.06)',
             color: '#3b82f6',
@@ -271,12 +271,12 @@ function inputStyle(dark: boolean) {
           v-model="local.body"
           placeholder='{"key": "value"}'
           rows="8"
-          class="w-full px-3 py-2 rounded-md text-[12px] font-mono outline-none resize-y"
+          class="w-full px-3 py-2 rounded-md text-body font-mono outline-none resize-y"
           :style="inputStyle(isDark)"
         />
         <p
-          class="text-[10px]"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+          class="text-tiny"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
         >写入 `postBodyRaw=true`，整段文本作为请求体发送（需在 HeaderManager 里加匹配的 Content-Type）。</p>
       </template>
     </section>
@@ -284,8 +284,8 @@ function inputStyle(dark: boolean) {
     <!-- ─ Files ─────────────────────────────────── -->
     <section class="flex flex-col gap-2">
       <h3
-        class="text-[10px] uppercase tracking-[0.2em]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+        class="text-tiny uppercase tracking-[0.2em]"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
       >文件上传 (multipart)</h3>
 
       <div
@@ -294,7 +294,7 @@ function inputStyle(dark: boolean) {
         class="flex flex-col gap-1.5 p-2 rounded-md"
         :style="{
           background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+          border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
         }"
       >
         <div class="flex items-center gap-2">
@@ -302,7 +302,7 @@ function inputStyle(dark: boolean) {
             v-model="f.path"
             type="text"
             placeholder="点右侧上传，或手填压力机上的绝对路径"
-            class="flex-1 px-2.5 py-1 rounded-md text-[12px] font-mono outline-none"
+            class="flex-1 px-2.5 py-1 rounded-md text-body font-mono outline-none"
             :style="inputStyle(isDark)"
           />
           <input
@@ -342,14 +342,14 @@ function inputStyle(dark: boolean) {
             v-model="f.paramname"
             type="text"
             placeholder="paramName"
-            class="flex-1 px-2.5 py-1 rounded-md text-[11px] font-mono outline-none"
+            class="flex-1 px-2.5 py-1 rounded-md text-caption font-mono outline-none"
             :style="inputStyle(isDark)"
           />
           <input
             v-model="f.mimetype"
             type="text"
             placeholder="image/jpeg"
-            class="flex-1 px-2.5 py-1 rounded-md text-[11px] font-mono outline-none"
+            class="flex-1 px-2.5 py-1 rounded-md text-caption font-mono outline-none"
             :style="inputStyle(isDark)"
           />
         </div>
@@ -357,16 +357,16 @@ function inputStyle(dark: boolean) {
 
       <p
         v-if="uploadErr"
-        class="text-[11px] py-1"
+        class="text-caption py-1"
         :style="{ color: '#ef4444' }"
       >{{ uploadErr }}</p>
       <p
         v-if="!local.files.length"
-        class="text-[11px] py-2"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="text-caption py-2"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >没有要上传的文件。</p>
       <button
-        class="px-3 py-2 rounded-md text-[12px] flex items-center justify-center gap-1.5 cursor-pointer"
+        class="px-3 py-2 rounded-md text-body flex items-center justify-center gap-1.5 cursor-pointer"
         :style="{
           background: isDark ? 'rgba(59,130,246,0.08)' : 'rgba(59,130,246,0.06)',
           color: '#3b82f6',

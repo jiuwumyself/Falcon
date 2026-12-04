@@ -257,7 +257,7 @@ const mockSelectedSpec = computed<ScenarioMockSpec | null>(() => {
   <div v-else class="flex flex-col h-full">
     <div
       v-if="ctx?.mixed"
-      class="text-[10.5px] px-2 py-1 mb-1 rounded"
+      class="text-tiny px-2 py-1 mb-1 rounded"
       :style="{
         background: isDark ? 'rgba(245,158,11,0.1)' : 'rgba(245,158,11,0.08)',
         color: '#f59e0b',

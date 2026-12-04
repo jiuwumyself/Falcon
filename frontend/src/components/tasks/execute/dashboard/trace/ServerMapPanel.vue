@@ -139,7 +139,7 @@ const chartNodes = computed(() =>
     const chip = chipCache.value[chipKey(iconType(n.service_type), ringOf(n))]
     // 节点直径：芯片为视觉单位，按调用量在 38~52 间微调；焦点固定大些
     const size = isFocus ? 50 : Math.max(34, Math.min(46, sizeFor(n.total_count) + 8))
-    const labelColor = isFocus ? '#06b6d4' : n.error_rate > 0 ? '#ef4444' : dim('rgba(0,0,0,0.72)', 'rgba(255,255,255,0.8)')
+    const labelColor = isFocus ? '#06b6d4' : n.error_rate > 0 ? '#ef4444' : dim('rgba(0,0,0,0.81)', 'rgba(255,255,255,0.9)')
     return {
       name: n.key,                       // links 用 key 匹配（唯一）
       dispName: n.name || n.key,
@@ -162,14 +162,14 @@ const chartLinks = computed(() => {
     target: l.to,
     // 时间标签横排显示在线中间，带淡底保证可读（双向两条线各自的标签上下分开）
     label: {
-      show: true, fontSize: 9, position: 'middle' as const,
-      color: dim('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.72)'),
+      show: true, fontSize: 11, position: 'middle' as const,
+      color: dim('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.87)'),
       backgroundColor: dim('rgba(245,247,250,0.82)', 'rgba(18,26,38,0.8)'),
       padding: [1, 3] as [number, number], borderRadius: 3,
       formatter: () => `${l.total_count.toLocaleString()} (${l.avg_ms}ms)`,
     },
     lineStyle: {
-      color: l.error_rate > 0 ? '#ef4444' : dim('rgba(0,0,0,0.3)', 'rgba(255,255,255,0.3)'),
+      color: l.error_rate > 0 ? '#ef4444' : dim('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.55)'),
       width: edgeWidth(l.total_count),
       opacity: l.error_rate > 0 ? 0.85 : 0.5,
       // 单向=直线；双向(来回)=两条近平行线，各弯到一侧分开
@@ -184,7 +184,7 @@ const option = computed(() => ({
     trigger: 'item' as const,
     backgroundColor: dim('#fff', '#1f2937'),
     borderColor: dim('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.1)'),
-    textStyle: { color: dim('#111', '#eee'), fontSize: 11 },
+    textStyle: { color: dim('#111', '#eee'), fontSize: 12 },
     formatter: (p: any) => {
       if (p.dataType === 'edge') {
         const l: ServerMapLink = p.data.stat
@@ -207,8 +207,8 @@ const option = computed(() => ({
     label: {
       show: true,
       position: 'bottom' as const,
-      fontSize: 9,
-      color: dim('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.75)'),
+      fontSize: 11,
+      color: dim('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.88)'),
       formatter: (p: any) => p.data.dispName ?? '',
     },
     emphasis: { focus: 'adjacency' as const, lineStyle: { width: 4 } },
@@ -229,27 +229,27 @@ const chartHeight = computed(() => Math.min(560, Math.max(220, layout.value.rows
 <template>
   <div class="flex flex-col gap-2">
     <div class="flex items-center gap-1.5 px-1"
-         :style="{ color: dim('rgba(0,0,0,0.65)', 'rgba(255,255,255,0.7)') }">
+         :style="{ color: dim('rgba(0,0,0,0.77)', 'rgba(255,255,255,0.86)') }">
       <span class="w-0.5 h-3.5 rounded-full" style="background:#06b6d4" />
-      <span class="text-[12px] font-medium">服务拓扑 · Pinpoint（{{ data.nodes.length }} 节点 / {{ data.links.length }} 调用）</span>
-      <span v-if="data.fallback_recent" class="text-[10px] px-1.5 py-0.5 rounded-md"
+      <span class="text-body font-medium">服务拓扑 · Pinpoint（{{ data.nodes.length }} 节点 / {{ data.links.length }} 调用）</span>
+      <span v-if="data.fallback_recent" class="text-tiny px-1.5 py-0.5 rounded-md"
             :style="{ color: '#b45309', background: dim('#fef3c7', 'rgba(245,158,11,0.15)') }"
             title="run 时段 Pinpoint 无该服务拓扑，展示近 30 分钟参考拓扑">近期</span>
       <a v-if="serverMapUrl" :href="serverMapUrl" target="_blank" rel="noopener"
-         class="ml-auto inline-flex items-center gap-0.5 text-[11px] text-blue-500 hover:underline">
+         class="ml-auto inline-flex items-center gap-0.5 text-caption text-blue-500 hover:underline">
         在 Pinpoint 打开 <ExternalLink :size="11" />
       </a>
     </div>
 
     <!-- 跳过的服务提示 -->
-    <p v-if="data.skipped?.length" class="text-[10.5px] px-1"
-       :style="{ color: dim('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+    <p v-if="data.skipped?.length" class="text-tiny px-1"
+       :style="{ color: dim('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
       未含拓扑：{{ data.skipped.map(s => s.service).join('、') }}（不是 Pinpoint 应用，可在 admin 配 pinpoint_app）
     </p>
 
     <!-- 无上下游调用：收成一行提示，不占大片空白 -->
-    <p v-if="!hasLinks" class="text-[11px] py-3 text-center rounded-lg"
-       :style="{ color: dim('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.45)'), background: dim('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
+    <p v-if="!hasLinks" class="text-caption py-3 text-center rounded-lg"
+       :style="{ color: dim('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.68)'), background: dim('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
       该服务在此时段无上下游调用关系（Pinpoint 未采到链路）
     </p>
 
@@ -258,7 +258,7 @@ const chartHeight = computed(() => Math.min(560, Math.max(220, layout.value.rows
     <div class="rounded-lg" :style="{ background: dim('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
       <VChart :option="option" autoresize :style="{ width:'100%', height: chartHeight + 'px' }" />
     </div>
-    <p class="text-[10px] px-1" :style="{ color: dim('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+    <p class="text-tiny px-1" :style="{ color: dim('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
       中心=本次服务（青环）· 左=主要调用方 / 右=主要被调（各 top {{ TOP_N }}）· 图标=服务类型 · 红环=有错误 · 滚轮/触控板缩放、拖动平移 · 点节点/连线看明细 · 完整拓扑点「在 Pinpoint 打开」
     </p>
     </template>

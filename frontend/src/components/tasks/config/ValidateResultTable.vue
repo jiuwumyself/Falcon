@@ -47,13 +47,13 @@ const summary = computed(() => {
   <div>
     <div class="flex items-center justify-between mb-2">
       <p
-        class="text-[10px] uppercase tracking-[0.2em]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+        class="text-tiny uppercase tracking-[0.2em]"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
       >试跑结果 · {{ results.length }} 条</p>
       <p
         v-if="results.length"
-        class="text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+        class="text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
       >
         <span style="color: #10b981">{{ summary.ok }} 成功</span>
         <span class="mx-1.5">·</span>
@@ -64,7 +64,7 @@ const summary = computed(() => {
     <!-- 本次执行的 TG 列表（让用户对齐：禁用 TG 不参与） -->
     <div
       v-if="executedTgs.length"
-      class="flex items-start gap-2 px-3 py-2 mb-1.5 rounded-md text-[11px]"
+      class="flex items-start gap-2 px-3 py-2 mb-1.5 rounded-md text-caption"
       :style="{
         background: isDark ? 'rgba(139,92,246,0.08)' : 'rgba(139,92,246,0.06)',
         border: `1px solid ${isDark ? 'rgba(139,92,246,0.25)' : 'rgba(139,92,246,0.22)'}`,
@@ -77,7 +77,7 @@ const summary = computed(() => {
         <span v-for="(tg, i) in executedTgs" :key="tg.path">
           <span class="font-medium">{{ tg.testname || tg.path }}</span>
           <span
-            class="text-[10px] ml-0.5"
+            class="text-tiny ml-0.5"
             :style="{ color: isDark ? 'rgba(167,139,250,0.55)' : 'rgba(124,58,237,0.55)' }"
           >({{ tg.kind.replace('ThreadGroup', 'TG') }})</span>
           <span v-if="i < executedTgs.length - 1">、</span>
@@ -90,7 +90,7 @@ const summary = computed(() => {
     <div
       v-for="(w, i) in warnings"
       :key="`top-w-${i}`"
-      class="flex items-start gap-2 px-3 py-2 mb-1.5 rounded-md text-[11px]"
+      class="flex items-start gap-2 px-3 py-2 mb-1.5 rounded-md text-caption"
       :style="{
         background: isDark ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.08)',
         border: `1px solid ${isDark ? 'rgba(245,158,11,0.25)' : 'rgba(245,158,11,0.22)'}`,
@@ -104,16 +104,16 @@ const summary = computed(() => {
       class="rounded-lg overflow-hidden"
       :style="{
         background: isDark ? 'rgba(255,255,255,0.015)' : 'rgba(0,0,0,0.015)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.06)'}`,
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.08)'}`,
       }"
     >
       <!-- Header -->
       <div
-        class="grid text-[10px] uppercase tracking-wider px-3 py-2"
+        class="grid text-tiny uppercase tracking-wider px-3 py-2"
         :style="{
           gridTemplateColumns: '20px 24px 1fr 1.4fr 50px 60px',
           gap: '8px',
-          color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)',
+          color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)',
           borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}`,
         }"
       >
@@ -128,7 +128,7 @@ const summary = computed(() => {
       <!-- Rows -->
       <template v-for="(r, i) in results" :key="i">
         <div
-          class="grid items-center px-3 py-2 text-[12px] cursor-pointer"
+          class="grid items-center px-3 py-2 text-body cursor-pointer"
           :style="{
             gridTemplateColumns: '20px 24px 1fr 1.4fr 50px 60px',
             gap: '8px',
@@ -150,7 +150,7 @@ const summary = computed(() => {
             <ChevronRight
               :size="12"
               :color="hasDetail(r)
-                ? (isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.5)')
+                ? (isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.66)')
                 : (isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.18)')"
             />
           </Motion>
@@ -165,33 +165,33 @@ const summary = computed(() => {
             :title="r.testname || '(未命名)'"
           >{{ r.testname || '(未命名)' }}</span>
           <span
-            class="truncate font-mono text-[11px]"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+            class="truncate font-mono text-caption"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
             :title="r.url"
           >{{ r.url }}</span>
           <span
-            class="font-mono text-[11px]"
+            class="font-mono text-caption"
             :style="{ color: statusColor(r.status) }"
           >{{ r.status || '-' }}</span>
           <span
-            class="font-mono text-[11px]"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+            class="font-mono text-caption"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
           >{{ r.elapsed_ms }}ms</span>
 
           <!-- Error row (spans all cols) -->
           <span
             v-if="!r.ok && r.error"
-            class="col-span-6 text-[11px] text-red-500 mt-0.5"
+            class="col-span-6 text-caption text-red-500 mt-0.5"
           >⚠ {{ r.error }}</span>
           <span
             v-if="r.unresolved_vars && r.unresolved_vars.length"
-            class="col-span-6 text-[11px] mt-0.5"
+            class="col-span-6 text-caption mt-0.5"
             style="color: #f59e0b"
           >⚠ 有未解析变量：{{ r.unresolved_vars.join(', ') }}（不在 CSV / 环境变量 / 提取器里）</span>
           <span
             v-for="(w, wi) in (r.warnings || [])"
             :key="`w-${wi}`"
-            class="col-span-6 text-[11px] mt-0.5"
+            class="col-span-6 text-caption mt-0.5"
             style="color: #f97316"
           >⚠ {{ w }}</span>
         </div>
@@ -211,20 +211,20 @@ const summary = computed(() => {
               borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'}`,
             }"
           >
-            <div class="px-4 py-3 flex flex-col gap-3 text-[11px]">
+            <div class="px-4 py-3 flex flex-col gap-3 text-caption">
               <!-- 断言失败列表 -->
               <div
                 v-if="r.assertion_failures && r.assertion_failures.length"
                 class="flex flex-col gap-1"
               >
                 <p
-                  class="text-[10px] uppercase tracking-wider"
+                  class="text-tiny uppercase tracking-wider"
                   style="color: #ef4444"
                 >断言失败 · {{ r.assertion_failures.length }} 条</p>
                 <div
                   v-for="(af, afi) in r.assertion_failures"
                   :key="afi"
-                  class="px-2 py-1 rounded font-mono text-[11px]"
+                  class="px-2 py-1 rounded font-mono text-caption"
                   :style="{
                     background: isDark ? 'rgba(239,68,68,0.08)' : 'rgba(239,68,68,0.06)',
                     color: '#ef4444',
@@ -235,26 +235,26 @@ const summary = computed(() => {
               <!-- response_message（HTTP status 行的 message） -->
               <div v-if="r.response_message" class="flex gap-2">
                 <span
-                  class="text-[10px] uppercase tracking-wider w-[90px] flex-shrink-0"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+                  class="text-tiny uppercase tracking-wider w-[90px] flex-shrink-0"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
                 >Response Msg</span>
                 <span
                   class="font-mono"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)' }"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }"
                 >{{ r.response_message }}</span>
               </div>
 
               <!-- 请求详情 -->
               <div v-if="r.request_data" class="flex flex-col gap-1">
                 <p
-                  class="text-[10px] uppercase tracking-wider"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+                  class="text-tiny uppercase tracking-wider"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
                 >Request</p>
                 <pre
-                  class="font-mono text-[11px] whitespace-pre-wrap break-all px-2 py-1.5 rounded max-h-[200px] overflow-auto"
+                  class="font-mono text-caption whitespace-pre-wrap break-all px-2 py-1.5 rounded max-h-[200px] overflow-auto"
                   :style="{
                     background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
-                    color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)',
+                    color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)',
                   }"
                 >{{ r.request_data }}</pre>
               </div>
@@ -262,14 +262,14 @@ const summary = computed(() => {
               <!-- 响应头 -->
               <div v-if="r.response_headers" class="flex flex-col gap-1">
                 <p
-                  class="text-[10px] uppercase tracking-wider"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+                  class="text-tiny uppercase tracking-wider"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
                 >Response Headers</p>
                 <pre
-                  class="font-mono text-[11px] whitespace-pre-wrap break-all px-2 py-1.5 rounded max-h-[200px] overflow-auto"
+                  class="font-mono text-caption whitespace-pre-wrap break-all px-2 py-1.5 rounded max-h-[200px] overflow-auto"
                   :style="{
                     background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
-                    color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)',
+                    color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)',
                   }"
                 >{{ r.response_headers }}</pre>
               </div>
@@ -277,22 +277,22 @@ const summary = computed(() => {
               <!-- 响应体 -->
               <div v-if="r.response_body" class="flex flex-col gap-1">
                 <p
-                  class="text-[10px] uppercase tracking-wider"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+                  class="text-tiny uppercase tracking-wider"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
                 >Response Body</p>
                 <pre
-                  class="font-mono text-[11px] whitespace-pre-wrap break-all px-2 py-1.5 rounded max-h-[400px] overflow-auto"
+                  class="font-mono text-caption whitespace-pre-wrap break-all px-2 py-1.5 rounded max-h-[400px] overflow-auto"
                   :style="{
                     background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
-                    color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)',
+                    color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)',
                   }"
                 >{{ r.response_body }}</pre>
               </div>
 
               <p
                 v-if="!hasDetail(r)"
-                class="text-[11px]"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+                class="text-caption"
+                :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
               >(此条没捕获到响应详情：sampler 没真跑，或被前置失败短路。若整组接口都是这样，先查 CSVDataSet 是否已绑定 CSV)</p>
             </div>
           </Motion>
@@ -301,8 +301,8 @@ const summary = computed(() => {
 
       <p
         v-if="!results.length"
-        class="px-3 py-4 text-[11px] text-center"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="px-3 py-4 text-caption text-center"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >(点上方的「试跑」按钮，每个接口跑 1 次)</p>
     </div>
   </div>

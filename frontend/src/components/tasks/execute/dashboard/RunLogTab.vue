@@ -68,27 +68,27 @@ function preCheckColor(line: string): string {
   if (line.startsWith('✅')) return '#10b981'
   if (line.startsWith('❌')) return '#ef4444'
   if (line.startsWith('⚠️') || line.startsWith('⚠')) return '#f59e0b'
-  if (line.startsWith('ℹ')) return props.isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'
+  if (line.startsWith('ℹ')) return props.isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'
   if (line.startsWith('[预检]')) return props.isDark ? '#a78bfa' : '#7c3aed'
-  return props.isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)'
+  return props.isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)'
 }
 
 function runtimeColor(line: string): string {
   // 格式：HH:MM:SS.mmm | LEVEL | msg
   if (line.includes('| ERROR')) return '#ef4444'
   if (line.includes('| WARN')) return '#f59e0b'
-  if (line.includes('| INFO')) return props.isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.75)'
-  return props.isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)'
+  if (line.includes('| INFO')) return props.isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.83)'
+  return props.isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)'
 }
 
 const sectionBg = computed(() =>
   props.isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
 )
 const sectionBorder = computed(() =>
-  props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
+  props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
 )
 const dimColor = computed(() =>
-  props.isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)',
+  props.isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)',
 )
 </script>
 
@@ -98,35 +98,35 @@ const dimColor = computed(() =>
     <div class="rounded-xl overflow-hidden"
          :style="{ background: sectionBg, border: `1px solid ${sectionBorder}` }">
       <!-- 预检 -->
-      <div class="flex items-center gap-2 px-4 py-2.5 text-[12.5px]"
-           :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.85)' }">
+      <div class="flex items-center gap-2 px-4 py-2.5 text-body"
+           :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)' }">
         <span class="font-medium">预检</span>
-        <span class="text-[11px]" :style="{ color: dimColor }">{{ preCheckLines.length }} 行</span>
+        <span class="text-caption" :style="{ color: dimColor }">{{ preCheckLines.length }} 行</span>
       </div>
-      <div class="px-4 pb-3 text-[12.5px] leading-[1.7] font-mono">
+      <div class="px-4 pb-3 text-body leading-[1.7] font-mono">
         <div v-if="!preCheckLines.length" class="py-1" :style="{ color: dimColor }">还没有预检输出</div>
         <div v-for="(line, i) in preCheckLines" :key="`p-${i}`" :style="{ color: preCheckColor(line) }">{{ line }}</div>
       </div>
 
       <!-- 执行 = Falcon 调度事件 + JMeter 子进程日志 -->
-      <div class="flex items-center gap-2 px-4 py-2.5 text-[12.5px]"
-           :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.85)', borderTop: `1px solid ${sectionBorder}` }">
+      <div class="flex items-center gap-2 px-4 py-2.5 text-body"
+           :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)', borderTop: `1px solid ${sectionBorder}` }">
         <span class="font-medium">执行</span>
-        <span class="text-[11px]" :style="{ color: dimColor }">
+        <span class="text-caption" :style="{ color: dimColor }">
           {{ runtimeFalconLines.length }} 条事件 · {{ jmeterLines.length }} 行 JMeter log
         </span>
-        <span v-if="!isTerminal && run" class="text-[10px] px-1.5 py-0.5 rounded ml-auto"
+        <span v-if="!isTerminal && run" class="text-tiny px-1.5 py-0.5 rounded ml-auto"
               :style="{ background: isDark ? 'rgba(34,197,94,0.15)' : 'rgba(34,197,94,0.12)', color: '#22c55e' }">LIVE 3s</span>
       </div>
-      <div class="px-4 pb-3 text-[12.5px] leading-[1.7] font-mono">
-        <div class="text-[10.5px] uppercase tracking-wider pt-1 pb-1" :style="{ color: dimColor }">Falcon 调度事件</div>
+      <div class="px-4 pb-3 text-body leading-[1.7] font-mono">
+        <div class="text-tiny uppercase tracking-wider pt-1 pb-1" :style="{ color: dimColor }">Falcon 调度事件</div>
         <div v-if="!runtimeFalconLines.length" :style="{ color: dimColor }">还没有运行事件</div>
         <div v-for="(line, i) in runtimeFalconLines" :key="`f-${i}`" :style="{ color: runtimeColor(line) }">{{ line }}</div>
 
-        <div class="text-[10.5px] uppercase tracking-wider pt-3 pb-1" :style="{ color: dimColor }">JMeter 子进程日志（末 500 行）</div>
+        <div class="text-tiny uppercase tracking-wider pt-3 pb-1" :style="{ color: dimColor }">JMeter 子进程日志（末 500 行）</div>
         <div v-if="!jmeterLines.length" :style="{ color: dimColor }">{{ run ? 'JMeter 还没输出日志' : '尚未启动 run' }}</div>
         <div v-for="(line, i) in jmeterLines" :key="`j-${i}`"
-             :style="{ color: isDark ? 'rgba(255,255,255,0.62)' : 'rgba(0,0,0,0.65)' }">{{ line }}</div>
+             :style="{ color: isDark ? 'rgba(255,255,255,0.81)' : 'rgba(0,0,0,0.77)' }">{{ line }}</div>
       </div>
     </div>
   </div>

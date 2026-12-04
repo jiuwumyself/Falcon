@@ -68,12 +68,12 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer) })
 
 <template>
   <div class="h-screen w-screen flex flex-col p-3 gap-3 overflow-hidden"
-       :style="{ background: isDark ? '#0A0A0A' : '#F5F5F7' }">
-    <div v-if="loading" class="flex-1 flex items-center justify-center gap-2 text-[13px]"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }">
+       :style="{ background: isDark ? '#0D0F14' : '#F4F5F8' }">
+    <div v-if="loading" class="flex-1 flex items-center justify-center gap-2 text-body"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }">
       <Loader2 :size="16" class="animate-spin" /> 加载分享数据…
     </div>
-    <div v-else-if="error || !task" class="flex-1 flex items-center justify-center text-[13px]"
+    <div v-else-if="error || !task" class="flex-1 flex items-center justify-center text-body"
          :style="{ color: '#ef4444' }">
       {{ error || '任务不存在' }}
     </div>
@@ -81,7 +81,7 @@ onBeforeUnmount(() => { if (timer) clearInterval(timer) })
       <!-- 顶部：任务名 + 只读进度条 -->
       <div class="flex items-center gap-3 flex-shrink-0">
         <span class="text-[14px] font-medium" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">{{ task.title }}</span>
-        <span class="text-[11px] px-1.5 py-0.5 rounded" :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)', background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)' }">分享视图 · 只读</span>
+        <span class="text-caption px-1.5 py-0.5 rounded" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)', background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)' }">分享视图 · 只读</span>
       </div>
       <RunControlBar
         :selected-run="run"

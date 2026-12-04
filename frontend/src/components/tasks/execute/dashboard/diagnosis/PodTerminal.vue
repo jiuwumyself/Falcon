@@ -26,7 +26,7 @@ let buffer = ''   // 累积近期输出，供「保存到诊断」
 
 function connect() {
   const t = new Terminal({
-    fontSize: 12, fontFamily: 'monospace', cursorBlink: true, convertEol: true,
+    fontSize: 13, fontFamily: 'monospace', cursorBlink: true, convertEol: true,
     theme: props.isDark
       ? { background: '#0b0f17', foreground: '#d6deeb' }
       : { background: '#ffffff', foreground: '#1a1a2e', cursor: '#1a1a2e' },
@@ -82,18 +82,18 @@ onBeforeUnmount(() => {
 
 <template>
   <div class="rounded-lg overflow-hidden" :style="{ border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.12)'}` }">
-    <div class="flex items-center gap-2 px-2.5 py-1.5 text-[11px]"
-         :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)', color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)' }">
+    <div class="flex items-center gap-2 px-2.5 py-1.5 text-caption"
+         :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)', color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)' }">
       <Plug :size="12" :color="status === 'open' ? '#10b981' : status === 'connecting' ? '#f59e0b' : '#ef4444'" />
       <span>{{ pod }} / {{ container }}</span>
-      <span class="text-[10px]" :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <span class="text-tiny" :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         {{ status === 'open' ? '已连接' : status === 'connecting' ? '连接中…' : '已断开' }}
       </span>
       <span class="flex-1" />
       <button class="inline-flex items-center gap-1 px-2 py-0.5 rounded" :style="{ color: '#10b981' }" title="把近期输出存到诊断（供 Step 4）" @click="saveOutput">
         <Save :size="12" />保存到诊断
       </button>
-      <button class="inline-flex items-center gap-1 px-2 py-0.5 rounded" :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }" @click="emit('close')">
+      <button class="inline-flex items-center gap-1 px-2 py-0.5 rounded" :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }" @click="emit('close')">
         <X :size="12" />关闭
       </button>
     </div>

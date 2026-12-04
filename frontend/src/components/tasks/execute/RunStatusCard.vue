@@ -110,8 +110,8 @@ const showError = computed(() =>
     <div
       class="rounded-2xl px-4 py-3 flex items-center gap-3"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.7)',
-        border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.06)',
+        background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.86)',
+        border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
         backdropFilter: 'blur(40px)',
       }"
     >
@@ -135,23 +135,23 @@ const showError = computed(() =>
         </span>
         <span
           v-if="run?.run_id"
-          class="text-[12px] font-mono whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)' }"
+          class="text-body font-mono whitespace-nowrap"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
         >· {{ run.run_id }}</span>
         <span
           v-if="elapsedSec > 0"
-          class="text-[12px] tabular-nums whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)' }"
+          class="text-body tabular-nums whitespace-nowrap"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
         >· {{ formatDuration(elapsedSec) }}<template v-if="totalSec > 0 && !isTerminal"> / {{ formatDuration(totalSec) }}</template></span>
         <span
           v-if="totalRequests !== null && totalRequests > 0"
-          class="text-[12px] tabular-nums whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)' }"
+          class="text-body tabular-nums whitespace-nowrap"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
         >· 总请求 {{ totalRequests.toLocaleString() }}</span>
         <span
           v-if="!run"
-          class="text-[12px] whitespace-nowrap"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+          class="text-body whitespace-nowrap"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
         >点击右侧按钮开始压测</span>
       </div>
 
@@ -163,7 +163,7 @@ const showError = computed(() =>
       >
         <div
           class="flex-1 h-1.5 rounded-full overflow-hidden"
-          :style="{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)' }"
+          :style="{ background: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)' }"
         >
           <div
             class="h-full transition-all duration-500"
@@ -174,8 +174,8 @@ const showError = computed(() =>
           />
         </div>
         <span
-          class="text-[11px] tabular-nums w-9 text-right"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)' }"
+          class="text-caption tabular-nums w-9 text-right"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }"
         >{{ progressPct }}%</span>
       </div>
 
@@ -185,7 +185,7 @@ const showError = computed(() =>
           v-if="!run || isTerminal"
           type="button"
           :disabled="busy"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body font-medium transition-all"
           :class="{ 'opacity-50 cursor-not-allowed': busy }"
           :style="{
             background: 'linear-gradient(135deg, #10b981, #059669)',
@@ -200,7 +200,7 @@ const showError = computed(() =>
           v-if="canCancel"
           type="button"
           :disabled="busy || run?.status === 'cancelling'"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body font-medium transition-all"
           :class="{ 'opacity-50 cursor-not-allowed': busy || run?.status === 'cancelling' }"
           :style="{
             background: 'rgba(239,68,68,0.12)',
@@ -215,10 +215,10 @@ const showError = computed(() =>
         <button
           v-if="canViewReport"
           type="button"
-          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-[13px] font-medium transition-all"
+          class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-lg text-body font-medium transition-all"
           :style="{
-            background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)',
-            color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.7)',
+            background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)',
+            color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.8)',
           }"
           @click="emit('view-report')"
         >
@@ -231,7 +231,7 @@ const showError = computed(() =>
     <!-- 错误信息（失败时单独一行展开） -->
     <div
       v-if="showError"
-      class="rounded-lg px-3 py-2 text-[12px]"
+      class="rounded-lg px-3 py-2 text-body"
       :style="{
         background: 'rgba(239,68,68,0.08)',
         border: '1px solid rgba(239,68,68,0.2)',

@@ -124,7 +124,7 @@ const taskDates = computed(() => new Set(TASKS.map((t) => t.date)))
 const dofActive = computed(() => focusedTask.value !== null)
 
 const panelGlass = computed(() => ({
-  background: isDark.value ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.45)',
+  background: isDark.value ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.68)',
   backdropFilter: 'blur(80px)',
   WebkitBackdropFilter: 'blur(80px)',
   borderRadius: '24px',

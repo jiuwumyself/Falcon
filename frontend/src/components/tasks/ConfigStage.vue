@@ -313,8 +313,8 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
     <!-- Loading / empty -->
     <div
       v-if="loading"
-      class="flex items-center gap-2 text-[12px] py-4"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+      class="flex items-center gap-2 text-body py-4"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
     >
       <Motion
         as="div"
@@ -327,7 +327,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
       加载配置…
     </div>
 
-    <p v-if="loadError" class="text-[12px] text-red-500 flex items-center gap-1">
+    <p v-if="loadError" class="text-body text-red-500 flex items-center gap-1">
       <AlertCircle :size="12" /> {{ loadError }}
     </p>
 
@@ -344,10 +344,10 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
       <!-- 禁用 TG 的提示 (如果有) -->
       <div
         v-if="disabledNames.length"
-        class="flex items-start gap-2 px-3 py-1.5 rounded-md text-[11px] flex-shrink-0"
+        class="flex items-start gap-2 px-3 py-1.5 rounded-md text-caption flex-shrink-0"
         :style="{
           background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.025)',
-          color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)',
+          color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)',
         }"
       >
         <Info :size="11" class="flex-shrink-0 mt-0.5" />
@@ -370,8 +370,8 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
            不写清楚的话，用户会以为「脚本里写了 90 秒怎么跑了 390 秒」是 bug。 -->
       <p
         v-if="currentConfig"
-        class="flex-shrink-0 text-[11px] leading-relaxed m-0"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.45)' }"
+        class="flex-shrink-0 text-caption leading-relaxed m-0"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.66)' : 'rgba(0,0,0,0.62)' }"
       >
         以下配置会覆盖脚本里该线程组自身的并发数与时长；「稳态时长」不含 Ramp-up，实际运行 = Ramp-up + 稳态时长。
       </p>
@@ -392,16 +392,16 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
 
           <div class="flex flex-col gap-2">
             <p
-              class="text-[10px] uppercase tracking-[0.2em]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+              class="text-tiny uppercase tracking-[0.2em]"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
             >执行环境</p>
             <EnvironmentPicker v-model="environmentId" :is-dark="isDark" />
           </div>
 
           <div class="flex flex-col gap-2">
             <p
-              class="text-[10px] uppercase tracking-[0.2em] flex items-center gap-1.5"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+              class="text-tiny uppercase tracking-[0.2em] flex items-center gap-1.5"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
             >
               被压测服务
               <Loader v-if="serviceSaving" :size="10" class="animate-spin" />
@@ -413,20 +413,20 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
               @update:model-value="onServiceNamesChange"
               @update:source-id="onPrometheusSourceChange"
             />
-            <p v-if="serviceError" class="text-[11px] text-red-500 flex items-center gap-1">
+            <p v-if="serviceError" class="text-caption text-red-500 flex items-center gap-1">
               <AlertCircle :size="11" /> {{ serviceError }}
             </p>
           </div>
 
           <div class="flex flex-col gap-2 mt-auto pt-3">
-            <div v-if="saveError" class="text-[11px] text-red-500 flex items-center gap-1">
+            <div v-if="saveError" class="text-caption text-red-500 flex items-center gap-1">
               <AlertCircle :size="11" /> {{ saveError }}
             </div>
-            <div v-if="showSaved" class="text-[11px] flex items-center gap-1" style="color: #10b981">
+            <div v-if="showSaved" class="text-caption flex items-center gap-1" style="color: #10b981">
               <CheckCircle2 :size="11" /> 已保存 · 跑压测时按当前配置生成
             </div>
             <button
-              class="self-start flex items-center gap-1 text-[11px] cursor-pointer hover:underline"
+              class="self-start flex items-center gap-1 text-caption cursor-pointer hover:underline"
               :style="{ color: isDark ? 'rgba(167,139,250,0.85)' : '#7c3aed' }"
               @click="showPreviewXml = true"
             >
@@ -435,7 +435,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
             </button>
             <div class="flex gap-2">
               <button
-                class="flex-1 px-3 py-2 rounded-lg text-[12px] flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                class="flex-1 px-3 py-2 rounded-lg text-body flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 :disabled="validating || !configs.length"
                 :style="{
                   background: isDark ? 'rgba(59,130,246,0.12)' : 'rgba(59,130,246,0.08)',
@@ -457,7 +457,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
                 {{ validating ? '试跑中…' : '试跑' }}
               </button>
               <button
-                class="flex-1 px-3 py-2 rounded-lg text-[12px] text-white flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
+                class="flex-1 px-3 py-2 rounded-lg text-body text-white flex items-center justify-center gap-1.5 cursor-pointer disabled:opacity-50"
                 :disabled="saving || !configs.length"
                 :style="{
                   background: `linear-gradient(135deg, ${currentScenarioDef.color}, ${currentScenarioDef.color}aa)`,
@@ -491,13 +491,13 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
           />
 
           <!-- Validate results -->
-          <div v-if="validateError" class="text-[11px] text-red-500 flex items-center gap-1">
+          <div v-if="validateError" class="text-caption text-red-500 flex items-center gap-1">
             <AlertCircle :size="11" /> {{ validateError }}
           </div>
           <!-- 缺 hosts 映射：一键补全（候选来自已有环境条目，加之前用 Host 头验证过） -->
           <div v-if="needHostFix" class="flex-shrink-0 flex flex-col gap-2">
             <button
-              class="self-start px-2.5 py-1.5 rounded-md text-[11px] flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+              class="self-start px-2.5 py-1.5 rounded-md text-caption flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
               :style="{
                 background: isDark ? 'rgba(245,158,11,0.12)' : 'rgba(245,158,11,0.1)',
                 color: '#f59e0b',
@@ -511,7 +511,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
               {{ hostProbing ? '正在探测候选 IP…' : '查找可用 IP 并补全 hosts' }}
             </button>
 
-            <p v-if="hostErr" class="text-[11px]" :style="{ color: '#ef4444' }">{{ hostErr }}</p>
+            <p v-if="hostErr" class="text-caption" :style="{ color: '#ef4444' }">{{ hostErr }}</p>
 
             <div
               v-for="sug in hostSuggestions"
@@ -519,20 +519,20 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
               class="rounded-md p-2.5 flex flex-col gap-1.5"
               :style="{
                 background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(0,0,0,0.02)',
-                border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+                border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
               }"
             >
-              <div class="text-[11px] font-mono" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+              <div class="text-caption font-mono" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
                 {{ sug.domain }}
                 <span class="ml-1.5 opacity-50">探测 {{ sug.probe_path }}</span>
               </div>
               <div
                 v-for="c in sug.candidates"
                 :key="c.ip"
-                class="flex items-center gap-2 text-[11px]"
+                class="flex items-center gap-2 text-caption"
               >
                 <span
-                  class="px-1.5 py-0.5 rounded text-[10px] flex-shrink-0"
+                  class="px-1.5 py-0.5 rounded text-tiny flex-shrink-0"
                   :style="{
                     background: c.confidence === 'good' ? 'rgba(16,185,129,0.14)'
                       : c.confidence === 'doubtful' ? 'rgba(245,158,11,0.14)' : 'rgba(239,68,68,0.12)',
@@ -544,7 +544,7 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
                 <span class="flex-1 truncate opacity-60">{{ c.note }} · {{ c.source }}</span>
                 <button
                   v-if="c.confidence !== 'unreachable'"
-                  class="px-2 py-0.5 rounded text-[10px] flex items-center gap-1 cursor-pointer flex-shrink-0 disabled:opacity-50"
+                  class="px-2 py-0.5 rounded text-tiny flex items-center gap-1 cursor-pointer flex-shrink-0 disabled:opacity-50"
                   :style="{
                     background: 'rgba(59,130,246,0.12)', color: '#3b82f6',
                     border: '1px solid rgba(59,130,246,0.25)',
@@ -571,8 +571,8 @@ const showSaved = computed(() => savedAt.value > 0 && Date.now() - savedAt.value
 
       <p
         v-else-if="!loading"
-        class="text-[12px] py-4 text-center"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+        class="text-body py-4 text-center"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
       >该 JMX 里没有启用的线程组</p>
     </template>
 

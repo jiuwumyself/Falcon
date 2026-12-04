@@ -91,7 +91,7 @@ const title = computed(() => {
         :exit="{ opacity: 0 }"
         :transition="{ duration: 0.2 }"
         class="fixed inset-0 z-40"
-        style="background: rgba(0,0,0,0.3); backdrop-filter: blur(2px)"
+        style="background: rgba(0,0,0,0.5); backdrop-filter: blur(2px)"
         @click="emit('close')"
       />
       <!-- Drawer -->
@@ -104,19 +104,19 @@ const title = computed(() => {
         class="fixed top-0 right-0 bottom-0 w-[420px] z-50 flex flex-col"
         :style="{
           background: isDark ? '#0f0f17' : '#ffffff',
-          borderLeft: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+          borderLeft: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
           boxShadow: '-8px 0 30px rgba(0,0,0,0.15)',
         }"
       >
         <!-- Header -->
         <div
           class="flex items-start justify-between gap-3 px-5 py-4 flex-shrink-0"
-          :style="{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}` }"
+          :style="{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}` }"
         >
           <div class="flex-1 min-w-0">
             <p
-              class="text-[11px] uppercase tracking-wider mb-0.5"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+              class="text-caption uppercase tracking-wider mb-0.5"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
             >编辑组件</p>
             <p
               class="text-[14px] truncate"
@@ -125,17 +125,17 @@ const title = computed(() => {
           </div>
           <button
             class="w-7 h-7 rounded-md flex items-center justify-center cursor-pointer flex-shrink-0"
-            :style="{ background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)' }"
+            :style="{ background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)' }"
             @click="emit('close')"
           >
-            <X :size="13" :color="isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.6)'" />
+            <X :size="13" :color="isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.74)'" />
           </button>
         </div>
 
         <!-- 禁用 TG 警告 (祖先链有禁用时) -->
         <div
           v-if="node && !effectiveEnabled"
-          class="flex items-start gap-2 px-5 py-2.5 flex-shrink-0 text-[11px]"
+          class="flex items-start gap-2 px-5 py-2.5 flex-shrink-0 text-caption"
           :style="{
             background: isDark ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.08)',
             borderBottom: `1px solid ${isDark ? 'rgba(245,158,11,0.2)' : 'rgba(245,158,11,0.18)'}`,
@@ -150,8 +150,8 @@ const title = computed(() => {
         <div class="flex-1 overflow-y-auto px-5 py-5">
           <div
             v-if="loading"
-            class="flex items-center gap-2 text-[12px] py-3"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+            class="flex items-center gap-2 text-body py-3"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
           >
             <Motion
               as="div"
@@ -166,7 +166,7 @@ const title = computed(() => {
 
           <p
             v-if="error"
-            class="text-[12px] text-red-500 mb-3 flex items-center gap-1"
+            class="text-body text-red-500 mb-3 flex items-center gap-1"
           >
             <AlertCircle :size="12" /> {{ error }}
           </p>
@@ -227,19 +227,19 @@ const title = computed(() => {
         <!-- Footer -->
         <div
           class="flex items-center justify-end gap-2 px-5 py-3 flex-shrink-0"
-          :style="{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}` }"
+          :style="{ borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}` }"
         >
           <button
-            class="px-3 py-1.5 rounded-md text-[12px] cursor-pointer"
+            class="px-3 py-1.5 rounded-md text-body cursor-pointer"
             :style="{
               background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)',
-              color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+              color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
             }"
             @click="emit('close')"
           >取消</button>
           <button
-            class="px-3 py-1.5 rounded-md text-[12px] text-white flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
+            class="px-3 py-1.5 rounded-md text-body text-white flex items-center gap-1.5 cursor-pointer disabled:opacity-50"
             :disabled="!detail || loading || saving"
             style="background: linear-gradient(135deg, #3b82f6, #8b5cf6)"
             @click="save"

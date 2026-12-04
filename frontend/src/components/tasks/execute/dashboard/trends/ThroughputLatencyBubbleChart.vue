@@ -49,7 +49,7 @@ const option = computed(() => ({
   grid: { left: 50, right: 18, top: 30, bottom: 32 },
   legend: {
     top: 0, left: 'center', itemWidth: 9, itemHeight: 9, itemGap: 10,
-    textStyle: { color: labelColor(props.isDark), fontSize: 10 },
+    textStyle: { color: labelColor(props.isDark), fontSize: 11 },
   },
   tooltip: {
     trigger: 'item' as const,
@@ -66,9 +66,9 @@ const option = computed(() => ({
     nameLocation: 'middle' as const,
     nameGap: 22,
     min: 0,
-    nameTextStyle: { color: labelColor(props.isDark), fontSize: 10 },
+    nameTextStyle: { color: labelColor(props.isDark), fontSize: 11 },
     axisLine: { lineStyle: { color: axisColor(props.isDark) } },
-    axisLabel: { color: labelColor(props.isDark), fontSize: 10 },
+    axisLabel: { color: labelColor(props.isDark), fontSize: 11 },
     splitLine: { lineStyle: { color: gridLineColor(props.isDark) } },
   },
   yAxis: {
@@ -77,9 +77,9 @@ const option = computed(() => ({
     nameLocation: 'middle' as const,
     nameGap: 36,
     min: 0,
-    nameTextStyle: { color: labelColor(props.isDark), fontSize: 10 },
+    nameTextStyle: { color: labelColor(props.isDark), fontSize: 11 },
     axisLine: { show: false },
-    axisLabel: { color: labelColor(props.isDark), fontSize: 10 },
+    axisLabel: { color: labelColor(props.isDark), fontSize: 11 },
     splitLine: { lineStyle: { color: gridLineColor(props.isDark) } },
   },
   series: series.value,
@@ -93,7 +93,7 @@ const option = computed(() => ({
         :tip="'核心问题（吞吐量）：哪个接口是吞吐瓶颈 / 尾延迟抖得最厉害？\n\n判读：\n· 气泡靠右下（高 TPS 低延迟）→ 健康\n· 气泡靠左上（低 TPS 高延迟）→ 拖后腿的瓶颈接口\n· 气泡越大 → 该接口 P99-P50 跨度越大，延迟越不稳定'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]" :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           吞吐 vs 延迟 气泡图（按接口）
         </span>
       </HoverTip>
@@ -102,8 +102,8 @@ const option = computed(() => ({
       <VChart v-if="hasData" :option="option" autoresize style="width: 100%; height: 100%" />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >暂无接口数据</div>
     </div>
   </div>

@@ -37,7 +37,7 @@ const overallP95 = computed<number | null>(() => {
   return statsOf(pts).mean
 })
 
-const muted = computed(() => props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.55)')
+const muted = computed(() => props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.7)')
 
 // 主场景徽章：run 快照优先，回退当前 task 配置；第一个 TG 为主场景，多 TG 附 +N。
 // （上一轮从 RunPlanSummary 信息条移除，闭环到 KpiBar 这里。）
@@ -83,7 +83,7 @@ const chips = computed<Chip[]>(() => {
     <!-- 主场景徽章（单 TG 即唯一场景；多 TG = 主场景 + N，切换仍按 TG）-->
     <span
       v-if="primaryScenario"
-      class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-[11px] flex-shrink-0 cursor-default"
+      class="inline-flex items-center gap-1 px-1.5 py-0.5 rounded text-caption flex-shrink-0 cursor-default"
       :style="{
         background: `${primaryScenario.color}1f`,
         color: primaryScenario.color,
@@ -102,13 +102,13 @@ const chips = computed<Chip[]>(() => {
     <template v-if="tgKeys.length > 1">
       <button
         type="button"
-        class="text-[10.5px] px-1.5 py-0.5 rounded cursor-pointer transition-colors flex-shrink-0"
+        class="text-tiny px-1.5 py-0.5 rounded cursor-pointer transition-colors flex-shrink-0"
         :style="{
           color: selectedTg === null
-            ? (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.85)')
+            ? (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.88)')
             : muted,
           background: selectedTg === null
-            ? (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)')
+            ? (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)')
             : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'),
           border: `1px solid ${
             selectedTg === null
@@ -123,13 +123,13 @@ const chips = computed<Chip[]>(() => {
         v-for="key in tgKeys"
         :key="key"
         type="button"
-        class="text-[10.5px] px-1.5 py-0.5 rounded cursor-pointer transition-colors max-w-[140px] truncate flex-shrink-0"
+        class="text-tiny px-1.5 py-0.5 rounded cursor-pointer transition-colors max-w-[140px] truncate flex-shrink-0"
         :style="{
           color: selectedTg === key
-            ? (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.85)')
+            ? (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.88)')
             : muted,
           background: selectedTg === key
-            ? (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.08)')
+            ? (isDark ? 'rgba(255,255,255,0.12)' : 'rgba(0,0,0,0.1)')
             : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.04)'),
           border: `1px solid ${
             selectedTg === key
@@ -142,17 +142,17 @@ const chips = computed<Chip[]>(() => {
       >{{ key }}</button>
     </template>
 
-    <span class="text-[10.5px] tracking-wide opacity-70" :style="{ color: muted }">累计</span>
+    <span class="text-tiny tracking-wide opacity-70" :style="{ color: muted }">累计</span>
 
     <span
       v-for="(c, i) in chips"
       :key="i"
-      class="text-[11.5px] tabular-nums"
+      class="text-caption tabular-nums"
       :style="{ color: c.color }"
       :title="c.title"
     >{{ c.label }}</span>
 
-    <span class="text-[10px] ml-auto opacity-50" :style="{ color: muted }">
+    <span class="text-tiny ml-auto opacity-50" :style="{ color: muted }">
       基于 InfluxDB（终态后以 JTL 为准）
     </span>
   </div>

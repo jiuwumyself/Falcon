@@ -27,11 +27,11 @@ watch(local, () => emit('update:detail', { ...local }), { deep: true })
 
 const inputStyle = (isDark: boolean) => ({
   background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
   color: isDark ? '#fff' : '#1a1a2e',
 })
 const labelColor = (isDark: boolean) => ({
-  color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)',
+  color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)',
 })
 </script>
 
@@ -39,54 +39,54 @@ const labelColor = (isDark: boolean) => ({
   <div class="flex flex-col gap-4">
     <!-- Filename notice -->
     <p
-      class="text-[11px] rounded-md px-3 py-2"
+      class="text-caption rounded-md px-3 py-2"
       :style="{
-        color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)',
+        color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)',
         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.025)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
       }"
     >
       文件通过组件树行内 📎 上传按钮管理，此处不显示文件名路径。
     </p>
 
     <div class="flex flex-col gap-1">
-      <label class="text-[11px]" :style="labelColor(isDark)">变量名（逗号分隔）</label>
+      <label class="text-caption" :style="labelColor(isDark)">变量名（逗号分隔）</label>
       <input
         v-model="local.variableNames"
         type="text"
         placeholder="username,password"
-        class="px-2.5 py-1.5 rounded-md text-[12px] font-mono outline-none"
+        class="px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
         :style="inputStyle(isDark)"
       />
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-[11px]" :style="labelColor(isDark)">分隔符</label>
+      <label class="text-caption" :style="labelColor(isDark)">分隔符</label>
       <input
         v-model="local.delimiter"
         type="text"
         placeholder=","
-        class="px-2.5 py-1.5 rounded-md text-[12px] font-mono outline-none w-24"
+        class="px-2.5 py-1.5 rounded-md text-body font-mono outline-none w-24"
         :style="inputStyle(isDark)"
       />
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-[11px]" :style="labelColor(isDark)">文件编码</label>
+      <label class="text-caption" :style="labelColor(isDark)">文件编码</label>
       <input
         v-model="local.fileEncoding"
         type="text"
         placeholder="UTF-8"
-        class="px-2.5 py-1.5 rounded-md text-[12px] outline-none w-36"
+        class="px-2.5 py-1.5 rounded-md text-body outline-none w-36"
         :style="inputStyle(isDark)"
       />
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-[11px]" :style="labelColor(isDark)">共享模式</label>
+      <label class="text-caption" :style="labelColor(isDark)">共享模式</label>
       <select
         v-model="local.shareMode"
-        class="px-2.5 py-1.5 rounded-md text-[12px] outline-none"
+        class="px-2.5 py-1.5 rounded-md text-body outline-none"
         :style="inputStyle(isDark)"
       >
         <option value="shareMode.all">全部线程</option>
@@ -96,7 +96,7 @@ const labelColor = (isDark: boolean) => ({
     </div>
 
     <div class="flex flex-col gap-2">
-      <label class="text-[11px]" :style="labelColor(isDark)">选项</label>
+      <label class="text-caption" :style="labelColor(isDark)">选项</label>
       <div
         v-for="f in [
           { key: 'ignoreFirstLine', label: '忽略第一行（列名行）' },
@@ -112,7 +112,7 @@ const labelColor = (isDark: boolean) => ({
           :checked="(local as Record<string, string | boolean>)[f.key] as boolean"
           @change="(local as Record<string, string | boolean>)[f.key] = ($event.target as HTMLInputElement).checked"
         />
-        <label class="text-[12px]" :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.8)' }">{{ f.label }}</label>
+        <label class="text-body" :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }">{{ f.label }}</label>
       </div>
     </div>
   </div>

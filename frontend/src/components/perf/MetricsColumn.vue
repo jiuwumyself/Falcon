@@ -109,15 +109,15 @@ function personByName(name: string) {
     <!-- Header -->
     <div class="flex items-center justify-between mb-3 px-1">
       <p
-        class="text-[11px] uppercase tracking-[0.2em]"
+        class="text-caption uppercase tracking-[0.2em]"
         :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
       >Schedule Planner</p>
       <div class="flex items-center gap-1.5">
         <div v-for="l in PHASE_LEGEND" :key="l.label" class="flex items-center gap-1 ml-2">
           <div class="w-[6px] h-[6px] rounded-sm" :style="{ background: l.color }" />
           <span
-            class="text-[10px]"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)' }"
+            class="text-tiny"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
           >{{ l.label }}</span>
         </div>
       </div>
@@ -141,14 +141,14 @@ function personByName(name: string) {
       >
         <span
           class="text-[16px] relative z-10"
-          :style="{ color: d === selectedDate ? '#3b82f6' : isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          :style="{ color: d === selectedDate ? '#3b82f6' : isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >{{ d }}</span>
         <span
-          class="text-[10px] relative z-10"
+          class="text-tiny relative z-10"
           :style="{ color: d === selectedDate ? '#3b82f6' : isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }"
         >四月</span>
         <span
-          class="text-[10px] px-1.5 py-0.5 rounded-md relative z-10"
+          class="text-tiny px-1.5 py-0.5 rounded-md relative z-10"
           :style="{
             background: d === selectedDate
               ? 'rgba(59,130,246,0.1)'
@@ -162,19 +162,19 @@ function personByName(name: string) {
     <!-- Day summary -->
     <div class="flex items-center gap-4 mb-3 px-2">
       <div class="flex items-center gap-1.5">
-        <Activity :size="14" :color="isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)'" />
+        <Activity :size="14" :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'" />
         <span
-          class="text-[12px]"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          class="text-body"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >
           <Anim :value="dayTasks.length" /> 个任务
         </span>
       </div>
       <div class="flex items-center gap-1.5">
-        <Clock :size="14" :color="isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)'" />
+        <Clock :size="14" :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'" />
         <span
-          class="text-[12px]"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          class="text-body"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >
           共 <Anim :value="Math.round(totalDayMins)" /> 分钟
         </span>
@@ -193,7 +193,7 @@ function personByName(name: string) {
         >
           <div class="w-[48px] flex-shrink-0 text-right pr-2 -mt-[6px]">
             <span
-              class="text-[12px]"
+              class="text-body"
               :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }"
             >{{ String(h).padStart(2, '0') }}:00</span>
           </div>
@@ -233,7 +233,7 @@ function personByName(name: string) {
               minHeight: '56px',
               height: expandedTask === t.id ? 'auto' : `${taskBlock(t).height}px`,
               zIndex: focusedTask === t.id ? 20 : expandedTask === t.id ? 15 : 10 - i,
-              background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.5)',
+              background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.72)',
               border: `1px solid ${focusedTask === t.id ? `${stColor(t.status)}30` : isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.05)'}`,
               boxShadow: focusedTask === t.id
                 ? `0 4px 24px ${stColor(t.status)}25, 0 0 0 1px ${stColor(t.status)}20, 0 0 40px ${stColor(t.status)}15`
@@ -255,17 +255,17 @@ function personByName(name: string) {
             <div class="pl-4 pr-3 py-2.5 relative">
               <div class="absolute -top-[2px] right-2 opacity-0 group-hover:opacity-100 transition-opacity">
                 <span
-                  class="text-[9px] px-1.5 py-0.5 rounded"
+                  class="text-micro px-1.5 py-0.5 rounded"
                   :style="{
-                    background: isDark ? 'rgba(0,0,0,0.6)' : 'rgba(0,0,0,0.06)',
-                    color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.35)',
+                    background: isDark ? 'rgba(0,0,0,0.74)' : 'rgba(0,0,0,0.08)',
+                    color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.55)',
                   }"
                 >{{ taskBlock(t).durMins.toFixed(0) }}min</span>
               </div>
 
               <div class="flex items-center justify-between mb-2">
                 <div class="flex items-center gap-2 min-w-0">
-                  <span class="text-[12px] flex-shrink-0" :style="{ color: stColor(t.status) }">{{ t.time }}</span>
+                  <span class="text-body flex-shrink-0" :style="{ color: stColor(t.status) }">{{ t.time }}</span>
                   <Motion
                     v-if="t.status === 'running'"
                     class="w-[6px] h-[6px] rounded-full flex-shrink-0"
@@ -274,12 +274,12 @@ function personByName(name: string) {
                     :transition="{ duration: 1.5, repeat: Infinity }"
                   />
                   <p
-                    class="text-[13px] truncate"
-                    :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)' }"
+                    class="text-body truncate"
+                    :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)' }"
                   >{{ t.title }}</p>
                 </div>
                 <span
-                  class="text-[11px] px-2 py-0.5 rounded-lg flex-shrink-0 ml-2"
+                  class="text-caption px-2 py-0.5 rounded-lg flex-shrink-0 ml-2"
                   :style="{ background: `${stColor(t.status)}0c`, color: stColor(t.status) }"
                 >{{ t.duration }}</span>
               </div>
@@ -322,22 +322,22 @@ function personByName(name: string) {
               <div class="flex items-center gap-2.5">
                 <div
                   v-if="personByName(t.owner)"
-                  class="w-5 h-5 rounded-md flex items-center justify-center text-[8px] text-white flex-shrink-0"
+                  class="w-5 h-5 rounded-md flex items-center justify-center text-micro text-white flex-shrink-0"
                   :style="{
                     background: personByName(t.owner)!.color,
                     boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)',
                   }"
                 >{{ personByName(t.owner)!.avatar }}</div>
                 <span
-                  class="text-[11px]"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)' }"
+                  class="text-caption"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
                 >{{ t.owner }}</span>
                 <div class="flex items-center gap-3 ml-auto">
-                  <span class="text-[10px]" style="color: #60a5fa">
+                  <span class="text-tiny" style="color: #60a5fa">
                     <Anim :value="t.rps" /> rps
                   </span>
                   <span
-                    class="text-[10px]"
+                    class="text-tiny"
                     :style="{ color: t.p99 > P99_THRESHOLD ? '#f97316' : '#10b981' }"
                   >
                     P99: <Anim :value="t.p99" :decimals="1" suffix="ms" />
@@ -376,13 +376,13 @@ function personByName(name: string) {
                       <div class="flex items-center gap-1.5 mb-1">
                         <div class="w-[5px] h-[5px] rounded-sm" :style="{ background: ph.color }" />
                         <span
-                          class="text-[10px]"
-                          :style="{ color: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.3)' }"
+                          class="text-tiny"
+                          :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
                         >{{ ph.label }}</span>
                       </div>
                       <p class="text-[16px]" :style="{ color: ph.color }">{{ ph.val }}</p>
                       <p
-                        class="text-[10px]"
+                        class="text-tiny"
                         :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }"
                       >{{ ph.pct.toFixed(0) }}%</p>
                     </div>
@@ -400,13 +400,13 @@ function personByName(name: string) {
                       >
                         <component :is="m.icon" :size="14" :color="m.c" class="mx-auto mb-1" />
                         <p
-                          class="text-[13px]"
-                          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }"
+                          class="text-body"
+                          :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
                         >
                           <Anim :value="m.val" :decimals="m.d || 0" :suffix="m.sfx || ''" />
                         </p>
                         <p
-                          class="text-[9px]"
+                          class="text-micro"
                           :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }"
                         >{{ m.label }}</p>
                       </div>
@@ -419,7 +419,7 @@ function personByName(name: string) {
                     <div class="flex items-center gap-1.5 mb-1.5">
                       <Activity :size="12" :color="isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)'" />
                       <span
-                        class="text-[10px]"
+                        class="text-tiny"
                         :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }"
                       >Throughput Wave</span>
                     </div>
@@ -447,7 +447,7 @@ function personByName(name: string) {
               }"
             >
               <AlertTriangle :size="10" color="#f97316" />
-              <span class="text-[10px]" style="color: #f97316">
+              <span class="text-tiny" style="color: #f97316">
                 P99: <Anim :value="t.p99" :decimals="1" suffix="ms" />
               </span>
             </Motion>
@@ -463,7 +463,7 @@ function personByName(name: string) {
               class="mx-auto mb-2"
             />
             <p
-              class="text-[13px]"
+              class="text-body"
               :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' }"
             >该日期无任务</p>
           </div>

@@ -53,20 +53,20 @@ const sorted = computed(() => [...props.runs].sort((a, b) => b.id - a.id))
   <div
     class="rounded-xl px-3 py-2 flex items-center gap-2 overflow-x-auto"
     :style="{
-      background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.45)',
+      background: isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.68)',
       border: isDark ? '1px solid rgba(255,255,255,0.04)' : '1px solid rgba(0,0,0,0.04)',
     }"
   >
     <span
-      class="text-[10px] uppercase tracking-wider whitespace-nowrap mr-1 flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+      class="text-tiny uppercase tracking-wider whitespace-nowrap mr-1 flex-shrink-0"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
     >历史 ({{ sorted.length }})</span>
 
     <!-- 空态 -->
     <span
       v-if="!sorted.length"
-      class="text-[12px] flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+      class="text-body flex-shrink-0"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
     >还没有运行记录</span>
 
     <!-- chip 串 -->
@@ -75,15 +75,15 @@ const sorted = computed(() => [...props.runs].sort((a, b) => b.id - a.id))
       :key="run.id"
       type="button"
       :title="tooltipFor(run)"
-      class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-[11.5px] font-mono transition-all flex-shrink-0"
+      class="inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-caption font-mono transition-all flex-shrink-0"
       :style="{
         background: selectedRunId === run.run_id
           ? (isDark ? 'rgba(59,130,246,0.18)' : 'rgba(59,130,246,0.1)')
           : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.025)'),
         border: selectedRunId === run.run_id
           ? '1px solid rgba(59,130,246,0.45)'
-          : (isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.05)'),
-        color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.7)',
+          : (isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.05)'),
+        color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.8)',
       }"
       @click="emit('select', run.run_id)"
     >
@@ -97,7 +97,7 @@ const sorted = computed(() => [...props.runs].sort((a, b) => b.id - a.id))
       <Archive
         v-if="run.archived_at"
         :size="10"
-        :color="isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'"
+        :color="isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)'"
       />
     </button>
   </div>

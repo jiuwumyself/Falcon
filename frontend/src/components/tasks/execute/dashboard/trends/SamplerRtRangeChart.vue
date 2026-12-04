@@ -78,7 +78,7 @@ const option = computed(() => {
       itemWidth: 10,
       itemHeight: 10,
       itemGap: 12,
-      textStyle: { color: labelColor(props.isDark), fontSize: 10 },
+      textStyle: { color: labelColor(props.isDark), fontSize: 11 },
     },
     tooltip: {
       trigger: 'axis' as const,
@@ -89,8 +89,8 @@ const option = computed(() => {
     xAxis: {
       type: 'value' as const,
       name: 'ms',
-      nameTextStyle: { color: labelColor(props.isDark), fontSize: 10 },
-      axisLabel: { color: labelColor(props.isDark), fontSize: 10 },
+      nameTextStyle: { color: labelColor(props.isDark), fontSize: 11 },
+      axisLabel: { color: labelColor(props.isDark), fontSize: 11 },
       axisLine: { lineStyle: { color: axisColor(props.isDark) } },
       splitLine: { lineStyle: { color: gridLineColor(props.isDark) } },
     },
@@ -113,11 +113,11 @@ const option = computed(() => {
 <template>
   <div class="flex flex-col">
     <div
-      class="text-[12px] font-medium mb-2"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.7)' }"
+      class="text-body font-medium mb-2"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)' }"
     >
       各接口响应时间分布
-      <span class="text-[11px] font-normal" :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }">
+      <span class="text-caption font-normal" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }">
         · min / 均值 / p99（ms）
       </span>
     </div>

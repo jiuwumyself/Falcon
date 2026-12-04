@@ -59,8 +59,8 @@ const hasErrors = computed(() =>
 )
 
 const cardStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.6)',
-  border: props.isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.06)',
+  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
+  border: props.isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.08)',
   backdropFilter: 'blur(40px)',
 }))
 </script>
@@ -70,12 +70,12 @@ const cardStyle = computed(() => ({
     <!-- 加载 / 错误态 -->
     <div
       v-if="loading && !stats.length"
-      class="text-center py-6 text-[12px]"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+      class="text-center py-6 text-body"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
     >加载中…</div>
     <div
       v-else-if="errorMessage && !stats.length"
-      class="text-center py-6 text-[12px]"
+      class="text-center py-6 text-body"
       :style="{ color: '#ef4444' }"
     >加载失败：{{ errorMessage }}</div>
 

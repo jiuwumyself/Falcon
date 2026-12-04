@@ -162,9 +162,9 @@ const chartOption = computed(() => {
   const peakY = pts.reduce((m, p) => Math.max(m, p.y), 0)
   const totalT = pts.reduce((m, p) => Math.max(m, p.t), 1)
 
-  const axisColor = props.isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'
-  const labelColor = props.isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'
-  const gridColor = props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  const axisColor = props.isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)'
+  const labelColor = props.isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'
+  const gridColor = props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
 
   // Build a subtle gradient fill
   return {
@@ -174,7 +174,7 @@ const chartOption = computed(() => {
       backgroundColor: props.isDark ? 'rgba(20,20,30,0.95)' : 'rgba(255,255,255,0.98)',
       borderColor: props.scenarioColor,
       borderWidth: 1,
-      textStyle: { color: props.isDark ? '#e8e8ed' : '#1a1a2e', fontSize: 12 },
+      textStyle: { color: props.isDark ? '#e8e8ed' : '#1a1a2e', fontSize: 13 },
       formatter: (params: any) => {
         const p = params[0]
         return `${fmtTime(p.value[0])}<br/><strong style="color:${props.scenarioColor}">${Math.round(p.value[1])}</strong> ${yAxisName.value}`
@@ -190,11 +190,11 @@ const chartOption = computed(() => {
       axisLabel: {
         formatter: (v: number) => fmtTime(v),
         color: labelColor,
-        fontSize: 10,
+        fontSize: 11,
       },
       axisLine: { lineStyle: { color: axisColor } },
       splitLine: { lineStyle: { color: gridColor, type: 'dashed' } },
-      nameTextStyle: { color: labelColor, fontSize: 10 },
+      nameTextStyle: { color: labelColor, fontSize: 11 },
     },
     yAxis: {
       type: 'value',
@@ -203,10 +203,10 @@ const chartOption = computed(() => {
       nameGap: 36,
       min: 0,
       max: Math.max(10, Math.ceil(peakY * 1.1)),
-      axisLabel: { color: labelColor, fontSize: 10 },
+      axisLabel: { color: labelColor, fontSize: 11 },
       axisLine: { lineStyle: { color: axisColor } },
       splitLine: { lineStyle: { color: gridColor, type: 'dashed' } },
-      nameTextStyle: { color: labelColor, fontSize: 10 },
+      nameTextStyle: { color: labelColor, fontSize: 11 },
     },
     series: [
       {
@@ -234,7 +234,7 @@ const chartOption = computed(() => {
           itemStyle: { color: props.scenarioColor },
           label: {
             formatter: (p: any) => `${Math.round(p.value)}`,
-            fontSize: 10,
+            fontSize: 11,
             color: '#fff',
           },
         },
@@ -248,7 +248,7 @@ const chartOption = computed(() => {
   <div
     class="rounded-xl p-3"
     :style="{
-      background: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.4)',
+      background: isDark ? 'rgba(0,0,0,0.2)' : 'rgba(255,255,255,0.64)',
       border: `1px solid ${isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}`,
       height: '320px',
     }"

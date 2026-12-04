@@ -56,8 +56,8 @@ const hasData = computed(() => props.rps.length > 0 || props.vu.length > 0)
 const vuSeriesName = computed(() => props.vuIsPlanned ? 'VU（计划）' : 'VU')
 
 const option = computed(() => {
-  const axisColor = props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'
-  const gridLine = props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  const axisColor = props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'
+  const gridLine = props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
   const xMin = props.xRange?.[0]
   const xMax = props.xRange?.[1]
   return {
@@ -65,18 +65,18 @@ const option = computed(() => {
     tooltip: {
       trigger: 'axis' as const,
       backgroundColor: props.isDark ? 'rgba(20,20,22,0.92)' : 'rgba(255,255,255,0.95)',
-      borderColor: props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 11 },
+      borderColor: props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 12 },
     },
     legend: {
       top: 0, right: 0, itemWidth: 10, itemHeight: 8, itemGap: 12,
-      textStyle: { color: axisColor, fontSize: 10 },
+      textStyle: { color: axisColor, fontSize: 11 },
     },
     xAxis: {
       type: 'time' as const,
       ...(xMin && xMax ? { min: xMin, max: xMax } : {}),
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { show: false },
     },
     yAxis: [
@@ -86,9 +86,9 @@ const option = computed(() => {
         position: 'left' as const,
         nameLocation: 'middle' as const,
         nameGap: 40,
-        nameTextStyle: { color: axisColor, fontSize: 10 },
+        nameTextStyle: { color: axisColor, fontSize: 11 },
         axisLine: { show: true, lineStyle: { color: '#94a3b8' } },
-        axisLabel: { color: axisColor, fontSize: 10 },
+        axisLabel: { color: axisColor, fontSize: 11 },
         splitLine: { lineStyle: { color: gridLine } },
       },
       {
@@ -97,9 +97,9 @@ const option = computed(() => {
         position: 'right' as const,
         nameLocation: 'middle' as const,
         nameGap: 40,
-        nameTextStyle: { color: axisColor, fontSize: 10 },
+        nameTextStyle: { color: axisColor, fontSize: 11 },
         axisLine: { show: true, lineStyle: { color: '#3b82f6' } },
-        axisLabel: { color: axisColor, fontSize: 10 },
+        axisLabel: { color: axisColor, fontSize: 11 },
         splitLine: { show: false },
       },
     ],
@@ -139,14 +139,14 @@ const option = computed(() => {
         :tip="'核心问题（峰值）：5s 冲高时 RPS 跟没跟上 + 60s hold 是否平稳 + 退出后 RPS 衰减是否符合\n\n判读条件：\n· VU 起冲瞬间 RPS 同步起 → 响应快，连接池预热充分\n· VU 达峰但 RPS 仍在爬 → 冷启动延迟，连接池/缓存未 warm\n· VU 退出后 RPS 还在出 → 队列堆积，请求排队\n· Hold 期 RPS 不平 → 系统抖动，可能 GC 撞\n· 跟随率 ≥ 80%（绿）→ 健康；50-80%（黄）→ 慢；< 50%（红）→ 严重滞后'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           VU / RPS 跟随性（双轴对比）
         </span>
       </HoverTip>
       <div
-        class="text-[10.5px] tabular-nums"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+        class="text-tiny tabular-nums"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
       >
         <span v-if="peakVu">峰值 {{ Math.round(peakVu) }} VU{{ vuIsPlanned ? '（计划）' : '' }} · {{ peakRps.toFixed(0) }} RPS</span>
         <span
@@ -165,8 +165,8 @@ const option = computed(() => {
       />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >
         暂无数据
       </div>

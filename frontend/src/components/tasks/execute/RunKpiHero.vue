@@ -134,8 +134,8 @@ function tickStops(idx: number): string[] {
       :transition="{ duration: 0.5, delay: i * 0.07 }"
       class="relative overflow-hidden rounded-2xl"
       :style="{
-        background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.6)',
-        border: isDark ? '1px solid rgba(255,255,255,0.06)' : '1px solid rgba(0,0,0,0.05)',
+        background: isDark ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.8)',
+        border: isDark ? '1px solid rgba(255,255,255,0.08)' : '1px solid rgba(0,0,0,0.05)',
         backdropFilter: 'blur(40px)',
         minHeight: '108px',
       }"
@@ -143,8 +143,8 @@ function tickStops(idx: number): string[] {
       <!-- 主内容 -->
       <div class="relative z-10 px-4 pt-3 pb-3.5 h-full flex flex-col justify-between">
         <div
-          class="text-[11px] uppercase tracking-wider font-medium"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+          class="text-caption uppercase tracking-wider font-medium"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
         >
           {{ def.label }}
         </div>
@@ -160,8 +160,8 @@ function tickStops(idx: number): string[] {
             :style="{ color: mainColor(def) }"
           >{{ formatValue(def.value(), def.decimals) }}</span>
           <span
-            class="text-[13px] font-medium pb-0.5"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+            class="text-body font-medium pb-0.5"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
           >{{ def.divisorText() }}</span>
         </div>
       </div>

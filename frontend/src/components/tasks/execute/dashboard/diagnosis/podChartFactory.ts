@@ -49,13 +49,13 @@ export function makeLineOption(series: NamedSeries[], unit: string, isDark: bool
     xAxis: {
       type: 'time' as const,
       axisLine: { lineStyle: { color: axisColor(isDark) } },
-      axisLabel: { fontSize: 9, color: labelColor(isDark) },
+      axisLabel: { fontSize: 11, color: labelColor(isDark) },
       splitLine: { show: false },
     },
     yAxis: {
       type: 'value' as const,
       axisLine: { show: false },
-      axisLabel: { fontSize: 9, color: labelColor(isDark) },
+      axisLabel: { fontSize: 11, color: labelColor(isDark) },
       splitLine: { lineStyle: { color: gridLineColor(isDark) } },
     },
     series: series.map((s) => ({

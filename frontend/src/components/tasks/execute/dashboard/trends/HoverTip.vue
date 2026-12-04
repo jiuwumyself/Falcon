@@ -23,11 +23,11 @@ const show = ref(false)
     <slot />
     <span
       v-if="show && tip"
-      class="absolute z-50 left-0 top-full mt-1 px-3 py-2 rounded-lg text-[11.5px] leading-[1.6] whitespace-pre-line shadow-lg"
+      class="absolute z-50 left-0 top-full mt-1 px-3 py-2 rounded-lg text-caption leading-[1.6] whitespace-pre-line shadow-lg"
       :style="{
         background: isDark ? 'rgba(20,20,22,0.96)' : 'rgba(255,255,255,0.98)',
-        border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.08)',
-        color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.85)',
+        border: isDark ? '1px solid rgba(255,255,255,0.1)' : '1px solid rgba(0,0,0,0.1)',
+        color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)',
         maxWidth: '380px',
         minWidth: '260px',
         pointerEvents: 'none',

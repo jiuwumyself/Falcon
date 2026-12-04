@@ -27,11 +27,11 @@ watch(local, () => emit('update:detail', { ...local }), { deep: true })
 
 const inputStyle = (isDark: boolean) => ({
   background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
   color: isDark ? '#fff' : '#1a1a2e',
 })
 const labelColor = (isDark: boolean) => ({
-  color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)',
+  color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)',
 })
 </script>
 
@@ -44,21 +44,21 @@ const labelColor = (isDark: boolean) => ({
       { key: 'default', label: '默认值', placeholder: '' },
       { key: 'matchNumber', label: '匹配序号（-1=随机，0=全部，N=第N个）', placeholder: '1' },
     ]" :key="f.key" class="flex flex-col gap-1">
-      <label class="text-[11px]" :style="labelColor(isDark)">{{ f.label }}</label>
+      <label class="text-caption" :style="labelColor(isDark)">{{ f.label }}</label>
       <input
         v-model="(local as Record<string, string>)[f.key]"
         type="text"
         :placeholder="f.placeholder"
-        class="px-2.5 py-1.5 rounded-md text-[12px] font-mono outline-none"
+        class="px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
         :style="inputStyle(isDark)"
       />
     </div>
 
     <div class="flex flex-col gap-1">
-      <label class="text-[11px]" :style="labelColor(isDark)">提取范围</label>
+      <label class="text-caption" :style="labelColor(isDark)">提取范围</label>
       <select
         v-model="local.useHeaders"
-        class="px-2.5 py-1.5 rounded-md text-[12px] outline-none"
+        class="px-2.5 py-1.5 rounded-md text-body outline-none"
         :style="inputStyle(isDark)"
       >
         <option value="false">响应体</option>

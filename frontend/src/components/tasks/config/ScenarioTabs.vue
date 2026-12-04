@@ -25,17 +25,17 @@ const current = computed(() => scenarioById(props.modelValue))
         class="relative group"
       >
         <button
-          class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-[12px] transition-all cursor-pointer select-none"
+          class="relative flex items-center gap-1.5 px-3.5 py-2 rounded-full text-body transition-all cursor-pointer select-none"
           :style="{
             background: modelValue === s.id
               ? `linear-gradient(135deg, ${s.color}, ${s.color}cc)`
               : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)'),
             color: modelValue === s.id
               ? '#fff'
-              : (isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)'),
+              : (isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)'),
             border: modelValue === s.id
               ? `1px solid ${s.color}`
-              : `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+              : `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
             transform: modelValue === s.id ? 'scale(1.04)' : 'scale(1)',
             boxShadow: modelValue === s.id
               ? `0 4px 14px ${s.color}55, 0 0 0 4px ${s.color}22`
@@ -52,7 +52,7 @@ const current = computed(() => scenarioById(props.modelValue))
         </button>
         <!-- Hover tooltip with detailed scenario guidance -->
         <div
-          class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-2 z-50 w-[280px] p-3 rounded-lg text-[11.5px] leading-relaxed pointer-events-none"
+          class="invisible opacity-0 group-hover:visible group-hover:opacity-100 transition-opacity duration-150 absolute left-1/2 -translate-x-1/2 top-full mt-2 z-50 w-[280px] p-3 rounded-lg text-caption leading-relaxed pointer-events-none"
           :style="{
             background: isDark ? 'rgba(20,20,20,0.96)' : 'rgba(255,255,255,0.98)',
             border: `1px solid ${s.color}55`,
@@ -83,7 +83,7 @@ const current = computed(() => scenarioById(props.modelValue))
       :initial="{ opacity: 0, y: -4 }"
       :animate="{ opacity: 1, y: 0 }"
       :transition="{ duration: 0.2 }"
-      class="rounded-lg px-3 py-2 flex items-start gap-2 text-[12px] leading-relaxed"
+      class="rounded-lg px-3 py-2 flex items-start gap-2 text-body leading-relaxed"
       :style="{
         background: `${current.color}14`,
         border: `1px solid ${current.color}33`,

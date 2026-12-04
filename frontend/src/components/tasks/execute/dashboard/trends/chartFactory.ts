@@ -35,22 +35,22 @@ export interface SeriesSpec {
 export const CONNECT_GROUP = 'falcon-trends'
 
 export function axisColor(isDark: boolean): string {
-  return isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'
+  return isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.2)'
 }
 
 export function labelColor(isDark: boolean): string {
-  return isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'
+  return isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'
 }
 
 export function gridLineColor(isDark: boolean): string {
-  return isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  return isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
 }
 
 export function tooltipBg(isDark: boolean) {
   return {
     backgroundColor: isDark ? 'rgba(20,20,30,0.94)' : 'rgba(255,255,255,0.97)',
     borderColor: isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
-    textStyle: { color: isDark ? '#e4e4e7' : '#1a1a2e', fontSize: 11 },
+    textStyle: { color: isDark ? '#e4e4e7' : '#1a1a2e', fontSize: 12 },
   }
 }
 
@@ -85,7 +85,7 @@ export function buildSeriesOption(
           show: true,
           top: 0,
           left: 'center',
-          textStyle: { color: labelColor(isDark), fontSize: 11 },
+          textStyle: { color: labelColor(isDark), fontSize: 12 },
           icon: 'roundRect',
           itemWidth: 12,
           itemHeight: 4,
@@ -115,7 +115,7 @@ export function buildSeriesOption(
               : `${p.value[1].toFixed(2)} ${unit}`
             return `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:6px"></span>${p.seriesName}: <b>${v}</b>`
           })
-        return `<div style="font-size:10.5px;color:${labelColor(isDark)};margin-bottom:4px">${tsStr}</div>${lines.join('<br/>')}`
+        return `<div style="font-size:12px;color:${labelColor(isDark)};margin-bottom:4px">${tsStr}</div>${lines.join('<br/>')}`
       },
     },
     xAxis: {
@@ -125,14 +125,14 @@ export function buildSeriesOption(
         ? { show: false }
         // hideOverlap：刚开跑时间窗很短，echarts 默认会把 10:40:50 / :51 / :52 全标出来挤一块；
         // 开 hideOverlap 后会自动疏掉重叠的刻度文字。
-        : { color: labelColor(isDark), fontSize: 10, hideOverlap: true },
+        : { color: labelColor(isDark), fontSize: 11, hideOverlap: true },
       splitLine: { show: false },
       ...(xRange ? { min: xRange[0], max: xRange[1] } : {}),
     },
     yAxis: {
       type: 'value' as const,
       axisLine: { show: false },
-      axisLabel: { color: labelColor(isDark), fontSize: 10 },
+      axisLabel: { color: labelColor(isDark), fontSize: 11 },
       splitLine: { lineStyle: { color: gridLineColor(isDark) } },
     },
     series: series.map((s) => ({

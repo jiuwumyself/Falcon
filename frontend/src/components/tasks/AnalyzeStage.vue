@@ -454,8 +454,8 @@ function fmtDur(r: TaskRun) {
 function fmtTime(s: string) { return new Date(s).toLocaleString('zh-CN', { hour12: false }).slice(5) }
 
 const card = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.6)',
-  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
+  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
 }))
 </script>
 
@@ -466,12 +466,12 @@ const card = computed(() => ({
       <div class="flex items-center justify-between gap-2">
         <h2 class="text-[15px] font-semibold m-0" :style="{ color: d('#1a1a2e', '#fff') }">压测分析报告</h2>
         <div class="flex items-center gap-1">
-          <span class="text-[10px]" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">选择记录</span>
+          <span class="text-tiny" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">选择记录</span>
           <!-- 复用 Step 3 历史下拉（玻璃浮层 + 状态/时长/VU/成功率/场景/基准/keep/删除）；只传 keep 的 run -->
           <RunHistoryDropdown :runs="runs" :selected-run="selectedRun" :is-dark="isDark"
                               @select="selectedRunId = $event" @run-deleted="onRunDeleted" />
           <button v-if="selectedRunId" class="p-1 rounded-md" title="刷新"
-                  :style="{ color: d('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.5)') }"
+                  :style="{ color: d('rgba(0,0,0,0.66)', 'rgba(255,255,255,0.72)') }"
                   @click="loadRunData(selectedRunId)">
             <RefreshCw :size="13" :class="loadingData ? 'animate-spin' : ''" />
           </button>
@@ -479,11 +479,11 @@ const card = computed(() => ({
       </div>
 
       <!-- 空态 -->
-      <div v-if="loadingRuns" class="text-[12px] py-16 text-center" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">加载中…</div>
-      <div v-else-if="!allRuns.length" class="text-[12px] py-16 text-center" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+      <div v-if="loadingRuns" class="text-body py-16 text-center" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">加载中…</div>
+      <div v-else-if="!allRuns.length" class="text-body py-16 text-center" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
         <Gauge :size="22" class="inline-block mb-2" /><br>还没有压测记录，先去 <b>Step 3 执行任务</b> 跑一次。
       </div>
-      <div v-else-if="!runs.length" class="text-[12px] py-16 text-center" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+      <div v-else-if="!runs.length" class="text-body py-16 text-center" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
         <Gauge :size="22" class="inline-block mb-2" /><br>还没有「打勾保留」的记录。<br>去 <b>Step 3 执行任务</b> 的历史列表里勾选要分析的 run（只有打勾保留的记录才会出现在这里）。
       </div>
 
@@ -494,19 +494,19 @@ const card = computed(() => ({
             <component :is="verdictMeta.icon" :size="26" :color="verdictMeta.color" class="flex-shrink-0 mt-0.5" />
             <div class="min-w-0">
               <p class="text-[16px] font-semibold m-0" :style="{ color: verdictMeta.color }">{{ verdictMeta.label }}</p>
-              <p class="text-[12px] mt-0.5 m-0" :style="{ color: d('rgba(0,0,0,0.65)', 'rgba(255,255,255,0.7)') }">{{ verdictSummary }}</p>
+              <p class="text-body mt-0.5 m-0" :style="{ color: d('rgba(0,0,0,0.77)', 'rgba(255,255,255,0.86)') }">{{ verdictSummary }}</p>
             </div>
           </div>
-          <div class="px-4 py-3" :style="{ background: d('rgba(255,255,255,0.5)', 'rgba(255,255,255,0.015)') }">
+          <div class="px-4 py-3" :style="{ background: d('rgba(255,255,255,0.72)', 'rgba(255,255,255,0.015)') }">
             <div class="flex items-center justify-between gap-2 mb-1.5">
-              <span class="text-[10px] px-1.5 py-0.5 rounded inline-flex items-center gap-1"
-                    :style="{ background: d('rgba(0,0,0,0.05)', 'rgba(255,255,255,0.08)'), color: d('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.5)') }">
+              <span class="text-tiny px-1.5 py-0.5 rounded inline-flex items-center gap-1"
+                    :style="{ background: d('rgba(0,0,0,0.05)', 'rgba(255,255,255,0.1)'), color: d('rgba(0,0,0,0.66)', 'rgba(255,255,255,0.72)') }">
                 <Cpu :size="10" />算法结论
               </span>
-              <button class="text-[11px] px-2.5 py-1 rounded-md inline-flex items-center gap-1 font-medium"
+              <button class="text-caption px-2.5 py-1 rounded-md inline-flex items-center gap-1 font-medium"
                       :style="{
-                        background: aiLoading ? d('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.08)') : 'linear-gradient(90deg,#8b5cf6,#6366f1)',
-                        color: aiLoading ? d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') : '#fff',
+                        background: aiLoading ? d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)') : 'linear-gradient(90deg,#8b5cf6,#6366f1)',
+                        color: aiLoading ? d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') : '#fff',
                         cursor: aiLoading ? 'default' : 'pointer',
                       }"
                       :disabled="aiLoading" @click="genAi">
@@ -515,16 +515,16 @@ const card = computed(() => ({
               </button>
             </div>
             <ul v-if="narrative.length" class="space-y-1 m-0 pl-0 list-none">
-              <li v-for="(line, i) in narrative" :key="i" class="text-[12px] leading-relaxed flex gap-1.5"
-                  :style="{ color: d('rgba(0,0,0,0.72)', 'rgba(255,255,255,0.75)') }">
+              <li v-for="(line, i) in narrative" :key="i" class="text-body leading-relaxed flex gap-1.5"
+                  :style="{ color: d('rgba(0,0,0,0.81)', 'rgba(255,255,255,0.88)') }">
                 <span :style="{ color: verdictMeta.color }">·</span><span>{{ line }}</span>
               </li>
             </ul>
             <!-- AI 分析结果 -->
-            <div v-if="aiError" class="mt-2 text-[11px] px-2 py-1.5 rounded"
+            <div v-if="aiError" class="mt-2 text-caption px-2 py-1.5 rounded"
                  :style="{ background: 'rgba(239,68,68,0.1)', color: SEMANTIC.errors }">{{ aiError }}</div>
-            <div v-else-if="aiSummary" class="mt-2 pt-2" :style="{ borderTop: `1px solid ${d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.08)')}` }">
-              <span class="text-[10px] px-1.5 py-0.5 rounded inline-flex items-center gap-1"
+            <div v-else-if="aiSummary" class="mt-2 pt-2" :style="{ borderTop: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.1)')}` }">
+              <span class="text-tiny px-1.5 py-0.5 rounded inline-flex items-center gap-1"
                     :style="{ background: 'rgba(139,92,246,0.12)', color: '#8b5cf6' }">
                 <Sparkles :size="10" />AI 分析<template v-if="aiMeta.model"> · {{ aiMeta.model }}</template>
               </span>
@@ -536,7 +536,7 @@ const card = computed(() => ({
         <!-- 整体 KPI -->
         <div class="grid grid-cols-3 sm:grid-cols-6 gap-2">
           <div v-for="k in kpis" :key="k.label" class="p-2.5 rounded-xl" :style="card">
-            <div class="flex items-center gap-1 text-[10px] mb-1" :style="{ color: d('rgba(0,0,0,0.45)', 'rgba(255,255,255,0.45)') }">
+            <div class="flex items-center gap-1 text-tiny mb-1" :style="{ color: d('rgba(0,0,0,0.62)', 'rgba(255,255,255,0.68)') }">
               <component :is="k.icon" :size="11" />{{ k.label }}
             </div>
             <p class="text-[17px] font-semibold m-0 tabular-nums"
@@ -547,16 +547,16 @@ const card = computed(() => ({
         <!-- 版本对比 + 事件轴 -->
         <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
           <div class="p-3 rounded-xl" :style="card">
-            <p class="text-[12px] font-medium mb-1 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+            <p class="text-body font-medium mb-1 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
               <GitCompare :size="13" :color="SEMANTIC.traffic" />版本基准对比
             </p>
             <div style="height:200px">
               <BaselineVersionBar v-if="currentVer" :current="currentVer" :baseline="baselineVer" :self-is-baseline="selfIsBaseline" :is-dark="isDark" />
-              <p v-else class="text-[11px] py-10 text-center" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">无接口统计数据</p>
+              <p v-else class="text-caption py-10 text-center" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">无接口统计数据</p>
             </div>
           </div>
           <div class="p-3 rounded-xl" :style="card">
-            <p class="text-[12px] font-medium mb-3 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+            <p class="text-body font-medium mb-3 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
               <Flag :size="13" :color="SEMANTIC.latency" />关键事件时间轴
             </p>
             <div v-if="timeline.length">
@@ -568,13 +568,13 @@ const card = computed(() => ({
                 </div>
               </div>
               <div class="flex flex-wrap gap-x-3 gap-y-1 mt-1">
-                <span v-for="(ev, i) in timeline" :key="i" class="inline-flex items-center gap-1 text-[10px]"
-                      :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.55)') }">
-                  <span class="w-2 h-2 rounded-full" :style="{ background: ev.color }" />{{ ev.label }} <span :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">{{ ev.clock }}</span>
+                <span v-for="(ev, i) in timeline" :key="i" class="inline-flex items-center gap-1 text-tiny"
+                      :style="{ color: d('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.76)') }">
+                  <span class="w-2 h-2 rounded-full" :style="{ background: ev.color }" />{{ ev.label }} <span :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">{{ ev.clock }}</span>
                 </span>
               </div>
             </div>
-            <p v-else class="text-[11px] py-8 text-center" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">无关键事件记录</p>
+            <p v-else class="text-caption py-8 text-center" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">无关键事件记录</p>
           </div>
         </div>
 
@@ -582,8 +582,8 @@ const card = computed(() => ({
         <template v-if="multiTg">
           <div class="flex items-center gap-2 pt-1">
             <Layers :size="14" :color="SEMANTIC.saturation" />
-            <span class="text-[13px] font-semibold" :style="{ color: d('#1a1a2e', '#fff') }">按线程组分解</span>
-            <span class="text-[10px]" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+            <span class="text-body font-semibold" :style="{ color: d('#1a1a2e', '#fff') }">按线程组分解</span>
+            <span class="text-tiny" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
               {{ tgKeys.length }} 个 TG<template v-if="tgKeys.length > 1 && okTgCount">，{{ okTgCount }} 个正常已折叠</template>
             </span>
           </div>
@@ -600,9 +600,9 @@ const card = computed(() => ({
         <!-- 单线程 / 无 TG 切分 → 整体数据分析（容量图 + 红黑榜 + RT 图）-->
         <template v-else>
           <div class="p-3 rounded-xl" :style="card">
-            <p class="text-[12px] font-medium mb-1 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+            <p class="text-body font-medium mb-1 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
               <TrendingUp :size="13" :color="SEMANTIC.saturation" />{{ soloChartTitle }}
-              <span v-if="soloScenario" class="text-[10px] px-1.5 py-0.5 rounded font-normal" :style="{ background: soloScenario.color + '1f', color: soloScenario.color }">{{ soloScenario.label }}</span>
+              <span v-if="soloScenario" class="text-tiny px-1.5 py-0.5 rounded font-normal" :style="{ background: soloScenario.color + '1f', color: soloScenario.color }">{{ soloScenario.label }}</span>
             </p>
             <div style="height:220px">
               <ConcurrencyRpsChart v-if="soloUsesConcurrency" :rps="soloRps" :vu="soloVu" :is-dark="isDark" />
@@ -613,29 +613,29 @@ const card = computed(() => ({
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div class="p-3 rounded-xl" :style="card">
-              <p class="text-[12px] font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
-                <Timer :size="13" :color="SEMANTIC.latency" />最慢接口 <span class="text-[10px] font-normal" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">按 P99</span>
+              <p class="text-body font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+                <Timer :size="13" :color="SEMANTIC.latency" />最慢接口 <span class="text-tiny font-normal" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">按 P99</span>
               </p>
-              <p v-if="!slowest.length" class="text-[11px] py-3 text-center" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">无接口数据</p>
-              <div v-for="s in slowest" :key="s.label" class="flex items-center gap-2 py-1 text-[11px]">
-                <span class="flex-1 min-w-0 truncate" :style="{ color: d('rgba(0,0,0,0.75)', 'rgba(255,255,255,0.75)') }" :title="s.label">{{ s.label }}</span>
+              <p v-if="!slowest.length" class="text-caption py-3 text-center" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">无接口数据</p>
+              <div v-for="s in slowest" :key="s.label" class="flex items-center gap-2 py-1 text-caption">
+                <span class="flex-1 min-w-0 truncate" :style="{ color: d('rgba(0,0,0,0.83)', 'rgba(255,255,255,0.88)') }" :title="s.label">{{ s.label }}</span>
                 <span class="tabular-nums font-medium" :style="{ color: s.p99_ms >= 1000 ? SEMANTIC.errors : d('#1a1a2e', '#fff') }">{{ fmtMs(s.p99_ms) }}</span>
               </div>
             </div>
             <div class="p-3 rounded-xl" :style="card">
-              <p class="text-[12px] font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+              <p class="text-body font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
                 <AlertOctagon :size="13" :color="SEMANTIC.errors" />报错最多接口
               </p>
-              <p v-if="!mostErrors.length" class="text-[11px] py-3 text-center" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">无失败接口 🎉</p>
-              <div v-for="s in mostErrors" :key="s.label" class="flex items-center gap-2 py-1 text-[11px]">
-                <span class="flex-1 min-w-0 truncate" :style="{ color: d('rgba(0,0,0,0.75)', 'rgba(255,255,255,0.75)') }" :title="s.label">{{ s.label }}</span>
+              <p v-if="!mostErrors.length" class="text-caption py-3 text-center" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">无失败接口 🎉</p>
+              <div v-for="s in mostErrors" :key="s.label" class="flex items-center gap-2 py-1 text-caption">
+                <span class="flex-1 min-w-0 truncate" :style="{ color: d('rgba(0,0,0,0.83)', 'rgba(255,255,255,0.88)') }" :title="s.label">{{ s.label }}</span>
                 <span class="tabular-nums font-medium" :style="{ color: SEMANTIC.errors }">×{{ s.error }}</span>
               </div>
             </div>
           </div>
           <div v-if="rtStats.length" class="p-3 rounded-xl" :style="card">
-            <p class="text-[12px] font-medium mb-1 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
-              <Activity :size="13" :color="SEMANTIC.latency" />接口响应时间分布 <span class="text-[10px] font-normal" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">min / avg / p99</span>
+            <p class="text-body font-medium mb-1 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+              <Activity :size="13" :color="SEMANTIC.latency" />接口响应时间分布 <span class="text-tiny font-normal" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">min / avg / p99</span>
             </p>
             <div :style="{ height: `${Math.max(140, Math.min(rtStats.length, 12) * 26 + 40)}px` }">
               <SamplerRtRangeChart :stats="rtStats" :is-dark="isDark" />
@@ -645,62 +645,62 @@ const card = computed(() => ({
 
         <!-- ③ 全局尾：错误归因 / 服务瓶颈 / Arthas（不区分 TG）-->
         <div v-if="hasErrors" class="p-3 rounded-xl" :style="card">
-          <p class="text-[12px] font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+          <p class="text-body font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
             <AlertTriangle :size="13" :color="SEMANTIC.latency" />错误归因
-            <span class="text-[10px] font-normal" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">含全部 TG 合计</span>
+            <span class="text-tiny font-normal" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">含全部 TG 合计</span>
           </p>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
             <div v-if="Object.keys(errorBreakdown).length" style="height:180px">
               <ErrorDonutChart :breakdown="errorBreakdown" :is-dark="isDark" />
             </div>
             <div v-if="errorRows.length" class="space-y-1">
-              <p class="text-[10px] mb-1" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">代表错误</p>
-              <div v-for="(e, i) in errorRows.slice(0, 6)" :key="i" class="flex items-start gap-2 text-[11px] py-0.5">
-                <span class="px-1.5 rounded text-[10px] font-mono flex-shrink-0" :style="{ background: d('rgba(239,68,68,0.1)', 'rgba(239,68,68,0.18)'), color: SEMANTIC.errors }">{{ e.response_code || '—' }}</span>
-                <span class="flex-1 min-w-0 truncate" :style="{ color: d('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.7)') }" :title="e.sample_message || e.sample_failure_message">{{ e.sample_message || e.sample_failure_message || e.label }}</span>
-                <span class="tabular-nums flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">×{{ e.count }}</span>
+              <p class="text-tiny mb-1" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">代表错误</p>
+              <div v-for="(e, i) in errorRows.slice(0, 6)" :key="i" class="flex items-start gap-2 text-caption py-0.5">
+                <span class="px-1.5 rounded text-tiny font-mono flex-shrink-0" :style="{ background: d('rgba(239,68,68,0.1)', 'rgba(239,68,68,0.18)'), color: SEMANTIC.errors }">{{ e.response_code || '—' }}</span>
+                <span class="flex-1 min-w-0 truncate" :style="{ color: d('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.86)') }" :title="e.sample_message || e.sample_failure_message">{{ e.sample_message || e.sample_failure_message || e.label }}</span>
+                <span class="tabular-nums flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">×{{ e.count }}</span>
               </div>
             </div>
           </div>
         </div>
 
         <div class="p-3 rounded-xl" :style="card">
-          <p class="text-[12px] font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
-            <Stethoscope :size="13" :color="SEMANTIC.saturation" />瓶颈定位 <span class="text-[10px] font-normal" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">按服务诊断 · 不区分 TG</span>
+          <p class="text-body font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+            <Stethoscope :size="13" :color="SEMANTIC.saturation" />瓶颈定位 <span class="text-tiny font-normal" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">按服务诊断 · 不区分 TG</span>
           </p>
-          <p v-if="!services.length" class="text-[11px] py-3 text-center" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">Step 2 未选择被压测服务，无服务级诊断。</p>
+          <p v-if="!services.length" class="text-caption py-3 text-center" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">Step 2 未选择被压测服务，无服务级诊断。</p>
           <div v-for="c in conclusions" :key="c.service" class="py-1.5"
                :style="{ borderTop: `1px solid ${d('rgba(0,0,0,0.05)', 'rgba(255,255,255,0.05)')}` }">
             <div class="flex items-center gap-2 mb-1 flex-wrap">
-              <span class="text-[12px] font-medium" :style="{ color: d('#1a1a2e', '#fff') }">{{ c.service }}</span>
-              <span v-if="cpuPeaks[c.service] != null" class="text-[10px] px-1.5 rounded tabular-nums"
-                    :style="{ background: d('rgba(0,0,0,0.04)', 'rgba(255,255,255,0.06)'), color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.55)') }">CPU 峰值 {{ cpuPeaks[c.service]!.toFixed(0) }}%</span>
-              <span v-if="c.loading" class="text-[10px]" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">诊断中…</span>
-              <span v-else-if="!c.findings.length" class="text-[10px] px-1.5 rounded" :style="{ background: 'rgba(16,185,129,0.12)', color: SEMANTIC.success }">未发现明显异常</span>
+              <span class="text-body font-medium" :style="{ color: d('#1a1a2e', '#fff') }">{{ c.service }}</span>
+              <span v-if="cpuPeaks[c.service] != null" class="text-tiny px-1.5 rounded tabular-nums"
+                    :style="{ background: d('rgba(0,0,0,0.04)', 'rgba(255,255,255,0.08)'), color: d('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.76)') }">CPU 峰值 {{ cpuPeaks[c.service]!.toFixed(0) }}%</span>
+              <span v-if="c.loading" class="text-tiny" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">诊断中…</span>
+              <span v-else-if="!c.findings.length" class="text-tiny px-1.5 rounded" :style="{ background: 'rgba(16,185,129,0.12)', color: SEMANTIC.success }">未发现明显异常</span>
             </div>
             <div class="flex flex-wrap gap-1.5">
-              <span v-for="(f, i) in c.findings" :key="i" class="text-[11px] px-2 py-0.5 rounded"
+              <span v-for="(f, i) in c.findings" :key="i" class="text-caption px-2 py-0.5 rounded"
                     :style="{ background: f.sev === 'high' ? 'rgba(239,68,68,0.1)' : 'rgba(245,158,11,0.1)', color: f.sev === 'high' ? SEMANTIC.errors : SEMANTIC.latency }">{{ f.text }}</span>
             </div>
           </div>
         </div>
 
         <div v-if="captures.length" class="p-3 rounded-xl" :style="card">
-          <p class="text-[12px] font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
-            <Terminal :size="13" :color="SEMANTIC.success" />Arthas 实锤 <span class="text-[10px] font-normal" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">{{ captures.length }} 条</span>
+          <p class="text-body font-medium mb-2 flex items-center gap-1.5" :style="{ color: d('#1a1a2e', '#fff') }">
+            <Terminal :size="13" :color="SEMANTIC.success" />Arthas 实锤 <span class="text-tiny font-normal" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">{{ captures.length }} 条</span>
           </p>
           <div v-for="cap in captures" :key="cap.id"
                :style="{ borderTop: `1px solid ${d('rgba(0,0,0,0.05)', 'rgba(255,255,255,0.05)')}` }">
-            <button class="w-full flex items-center gap-2 py-1.5 text-left text-[11px]"
+            <button class="w-full flex items-center gap-2 py-1.5 text-left text-caption"
                     @click="expandedCap = expandedCap === cap.id ? null : cap.id">
-              <component :is="expandedCap === cap.id ? ChevronDown : ChevronRight" :size="12" :color="d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)')" />
-              <span class="font-mono px-1.5 rounded flex-shrink-0" :style="{ background: d('rgba(0,0,0,0.05)', 'rgba(255,255,255,0.06)'), color: d('#1a1a2e', '#fff') }">{{ cap.command }}</span>
-              <span v-if="cap.service" class="text-[10px] flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">{{ cap.service }}</span>
+              <component :is="expandedCap === cap.id ? ChevronDown : ChevronRight" :size="12" :color="d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)')" />
+              <span class="font-mono px-1.5 rounded flex-shrink-0" :style="{ background: d('rgba(0,0,0,0.05)', 'rgba(255,255,255,0.08)'), color: d('#1a1a2e', '#fff') }">{{ cap.command }}</span>
+              <span v-if="cap.service" class="text-tiny flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">{{ cap.service }}</span>
               <span v-if="cap.note" class="flex-1 min-w-0 truncate" :style="{ color: SEMANTIC.latency }">{{ cap.note }}</span>
-              <span class="ml-auto text-[10px] flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.3)', 'rgba(255,255,255,0.3)') }">{{ fmtTime(cap.created_at) }}</span>
+              <span class="ml-auto text-tiny flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.55)') }">{{ fmtTime(cap.created_at) }}</span>
             </button>
-            <pre v-if="expandedCap === cap.id" class="text-[10px] leading-relaxed p-2 rounded-md overflow-x-auto mb-1.5 whitespace-pre-wrap"
-                 :style="{ background: d('rgba(0,0,0,0.04)', 'rgba(0,0,0,0.3)'), color: d('rgba(0,0,0,0.75)', 'rgba(255,255,255,0.75)') }">{{ cap.output || '（无输出）' }}</pre>
+            <pre v-if="expandedCap === cap.id" class="text-tiny leading-relaxed p-2 rounded-md overflow-x-auto mb-1.5 whitespace-pre-wrap"
+                 :style="{ background: d('rgba(0,0,0,0.04)', 'rgba(0,0,0,0.5)'), color: d('rgba(0,0,0,0.83)', 'rgba(255,255,255,0.88)') }">{{ cap.output || '（无输出）' }}</pre>
           </div>
         </div>
       </template>

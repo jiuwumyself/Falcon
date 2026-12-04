@@ -53,7 +53,7 @@ onMounted(async () => {
 <template>
   <div class="h-full overflow-visible pt-14 px-4 pb-4">
     <div class="w-full h-full px-2">
-      <p v-if="loadError" class="text-[12px] text-red-500 px-3 py-2">{{ loadError }}</p>
+      <p v-if="loadError" class="text-body text-red-500 px-3 py-2">{{ loadError }}</p>
       <TaskCreateWizard
         :initial-task="initialTask"
         :initial-step="initialStep"

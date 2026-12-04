@@ -116,7 +116,7 @@ watch(
 
 const inputStyle = computed(() => ({
   background: props.isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
   color: props.isDark ? '#fff' : '#1a1a2e',
 }))
 
@@ -178,8 +178,8 @@ const fields = computed<Field[]>(() => {
 <template>
   <div class="flex flex-col gap-3">
     <p
-      class="text-[10px] uppercase tracking-[0.2em]"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+      class="text-tiny uppercase tracking-[0.2em]"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
     >参数</p>
 
     <!-- Ultimate ThreadGroup：多峰行编辑器 -->
@@ -188,8 +188,8 @@ const fields = computed<Field[]>(() => {
       <div class="grid gap-1 items-end" style="grid-template-columns: repeat(5, 1fr) 28px">
         <span
           v-for="col in ultimateColDefs" :key="col.key"
-          class="text-[9px] uppercase tracking-wider text-center truncate pb-0.5"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+          class="text-micro uppercase tracking-wider text-center truncate pb-0.5"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
         >{{ col.label }}</span>
         <span />
       </div>
@@ -206,7 +206,7 @@ const fields = computed<Field[]>(() => {
           type="number"
           min="0"
           :max="col.max"
-          class="w-full px-1.5 py-1.5 rounded-md text-[12px] font-mono outline-none text-center"
+          class="w-full px-1.5 py-1.5 rounded-md text-body font-mono outline-none text-center"
           :style="inputStyle"
           @input="updateRow(idx, col.key, ($event.target as HTMLInputElement).value)"
         />
@@ -223,7 +223,7 @@ const fields = computed<Field[]>(() => {
 
       <!-- 添加波峰按钮 -->
       <button
-        class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-[11px] cursor-pointer transition-opacity hover:opacity-80 self-start"
+        class="flex items-center gap-1.5 px-2.5 py-1.5 rounded-md text-caption cursor-pointer transition-opacity hover:opacity-80 self-start"
         :style="{
           background: isDark ? 'rgba(239,68,68,0.1)' : 'rgba(239,68,68,0.07)',
           color: '#ef4444',
@@ -241,8 +241,8 @@ const fields = computed<Field[]>(() => {
       <div class="grid grid-cols-2 gap-3">
         <div v-for="f in fields" :key="f.name">
           <label
-            class="block text-[10px] uppercase tracking-wider mb-1 truncate"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)' }"
+            class="block text-tiny uppercase tracking-wider mb-1 truncate"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)' }"
             :title="f.hint || ''"
           >{{ f.label }}</label>
           <input
@@ -250,7 +250,7 @@ const fields = computed<Field[]>(() => {
             type="number"
             :min="0"
             :max="f.max"
-            class="w-full px-2.5 py-1.5 rounded-md text-[13px] font-mono outline-none"
+            class="w-full px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
             :style="inputStyle"
             @input="setParam(f.name, Number(($event.target as HTMLInputElement).value))"
           />

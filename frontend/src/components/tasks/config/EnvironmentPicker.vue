@@ -55,17 +55,17 @@ function currentLabel(): string {
 <template>
   <div class="relative">
     <button
-      class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-[12px] cursor-pointer"
+      class="flex items-center gap-2 px-3 py-1.5 rounded-lg text-body cursor-pointer"
       :style="{
         background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
         color: isDark ? '#fff' : '#1a1a2e',
       }"
       @click="open = !open"
     >
-      <Globe :size="12" :color="isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'" />
+      <Globe :size="12" :color="isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)'" />
       环境：{{ currentLabel() }}
-      <ChevronDown :size="12" :color="isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.4)'" />
+      <ChevronDown :size="12" :color="isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.58)'" />
     </button>
 
     <!-- dropdown -->
@@ -74,21 +74,21 @@ function currentLabel(): string {
       class="absolute top-full left-0 mt-1 w-[260px] rounded-lg z-20 py-1"
       :style="{
         background: isDark ? '#111116' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
         boxShadow: '0 8px 30px rgba(0,0,0,0.15)',
       }"
     >
       <p
         v-if="error"
-        class="px-3 py-2 text-[11px] text-red-500"
+        class="px-3 py-2 text-caption text-red-500"
       >{{ error }}</p>
 
       <button
-        class="w-full flex items-center px-3 py-1.5 text-[12px] cursor-pointer hover:bg-black/5"
+        class="w-full flex items-center px-3 py-1.5 text-body cursor-pointer hover:bg-black/5"
         :style="{
           color: modelValue == null
             ? (isDark ? '#fff' : '#1a1a2e')
-            : (isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'),
+            : (isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'),
         }"
         @click="pick(null)"
       >(不指定环境)</button>
@@ -96,11 +96,11 @@ function currentLabel(): string {
       <button
         v-for="e in envs"
         :key="e.id"
-        class="w-full flex items-center gap-1 px-3 py-1.5 text-[12px] cursor-pointer hover:bg-black/5"
+        class="w-full flex items-center gap-1 px-3 py-1.5 text-body cursor-pointer hover:bg-black/5"
         :style="{
           color: e.id === modelValue
             ? (isDark ? '#fff' : '#1a1a2e')
-            : (isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)'),
+            : (isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)'),
           background: e.id === modelValue
             ? (isDark ? 'rgba(139,92,246,0.12)' : 'rgba(139,92,246,0.08)')
             : 'transparent',
@@ -110,23 +110,23 @@ function currentLabel(): string {
         <span class="flex-1 text-left truncate">{{ e.name }}</span>
         <span
           v-if="e.is_default"
-          class="text-[9px] px-1.5 py-0.5 rounded"
+          class="text-micro px-1.5 py-0.5 rounded"
           :style="{
             background: isDark ? 'rgba(16,185,129,0.12)' : 'rgba(16,185,129,0.1)',
             color: '#10b981',
           }"
         >默认</span>
         <span
-          class="text-[10px] ml-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+          class="text-tiny ml-1"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
         >{{ e.host_entries.length }} hosts</span>
       </button>
 
       <div
-        class="border-t mt-1 pt-1.5 px-3 py-1.5 text-[10px] flex items-center gap-1"
+        class="border-t mt-1 pt-1.5 px-3 py-1.5 text-tiny flex items-center gap-1"
         :style="{
-          borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)',
-          color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)',
+          borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
+          color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)',
         }"
       >
         <Settings2 :size="10" />

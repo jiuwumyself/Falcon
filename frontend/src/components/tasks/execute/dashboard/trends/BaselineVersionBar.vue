@@ -38,7 +38,7 @@ const soloNote = computed(() => {
   if (comparing.value) return null
   return props.selfIsBaseline
     ? { text: '本次为历史基准', color: '#f59e0b' }
-    : { text: '未设基准 · 星标后可对比', color: props.isDark ? 'rgba(255,255,255,0.42)' : 'rgba(0,0,0,0.42)' }
+    : { text: '未设基准 · 星标后可对比', color: props.isDark ? 'rgba(255,255,255,0.66)' : 'rgba(0,0,0,0.6)' }
 })
 
 const tip = computed(() =>
@@ -68,7 +68,7 @@ const option = computed(() => {
     legend: comparing.value
       ? {
           top: 0, right: 0, itemWidth: 10, itemHeight: 8, itemGap: 12,
-          textStyle: { color: labelColor(props.isDark), fontSize: 10 },
+          textStyle: { color: labelColor(props.isDark), fontSize: 11 },
           data: ['本次', '历史基线'],
         }
       : { show: false },
@@ -88,8 +88,8 @@ const option = computed(() => {
     yAxis: {
       type: 'value' as const,
       name: 'ms',
-      nameTextStyle: { color: labelColor(props.isDark), fontSize: 10 },
-      axisLabel: { color: labelColor(props.isDark), fontSize: 10 },
+      nameTextStyle: { color: labelColor(props.isDark), fontSize: 11 },
+      axisLabel: { color: labelColor(props.isDark), fontSize: 11 },
       axisLine: { show: false },
       splitLine: { lineStyle: { color: gridLineColor(props.isDark) } },
     },
@@ -102,12 +102,12 @@ const option = computed(() => {
   <div class="flex flex-col h-full">
     <div class="flex items-center justify-between gap-2 px-1 mb-1">
       <HoverTip :tip="tip" :is-dark="isDark">
-        <span class="text-[11.5px]" :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           {{ comparing ? '版本基准对比（当前 vs 历史）' : '本次延迟分布（均值/P90/P99）' }}
         </span>
       </HoverTip>
-      <span v-if="verdict" class="text-[10.5px] tabular-nums" :style="{ color: verdict.color }">{{ verdict.text }}</span>
-      <span v-else-if="soloNote" class="text-[10.5px]" :style="{ color: soloNote.color }">{{ soloNote.text }}</span>
+      <span v-if="verdict" class="text-tiny tabular-nums" :style="{ color: verdict.color }">{{ verdict.text }}</span>
+      <span v-else-if="soloNote" class="text-tiny" :style="{ color: soloNote.color }">{{ soloNote.text }}</span>
     </div>
     <div class="flex-1 min-h-0">
       <VChart :option="option" autoresize style="width: 100%; height: 100%" />

@@ -1,12 +1,22 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+/* 中文优先走系统 PingFang / 微软雅黑：Inter 没有 CJK 字形，回落链决定了中文清晰度 */
 @import "tailwindcss";
 
 @custom-variant dark (&:is(.dark *));
 
 :root {
   --font-size: 16px;
-  --background: #F5F5F7;
-  --foreground: #1a1a2e;
+  --background: #F4F5F8;
+  --foreground: #0F172A;
+  /* 文字四级层次：主文 / 次要 / 辅助 / 禁用。组件里优先用 text-fg-* 而不是手写 rgba */
+  --fg-1: #0F172A;
+  --fg-2: rgba(15, 23, 42, 0.78);
+  --fg-3: rgba(15, 23, 42, 0.6);
+  --fg-4: rgba(15, 23, 42, 0.42);
+  --line: rgba(15, 23, 42, 0.1);
+  --line-strong: rgba(15, 23, 42, 0.16);
+  --surface-1: rgba(255, 255, 255, 0.72);
+  --surface-2: #FFFFFF;
   --card: rgba(255, 255, 255, 0.6);
   --card-foreground: #1a1a2e;
   --popover: rgba(255, 255, 255, 0.8);
@@ -16,12 +26,12 @@
   --secondary: rgba(37, 99, 235, 0.08);
   --secondary-foreground: #2563eb;
   --muted: rgba(0, 0, 0, 0.04);
-  --muted-foreground: #6b7280;
+  --muted-foreground: #4B5563;
   --accent: rgba(37, 99, 235, 0.06);
   --accent-foreground: #1a1a2e;
   --destructive: #ef4444;
   --destructive-foreground: #ffffff;
-  --border: rgba(0, 0, 0, 0.08);
+  --border: rgba(15, 23, 42, 0.1);
   --input: transparent;
   --input-background: rgba(255, 255, 255, 0.7);
   --switch-background: #d1d5db;
@@ -37,10 +47,18 @@
 }
 
 .dark {
-  --background: #0A0A0A;
-  --foreground: #e8e8ed;
+  --background: #0D0F14;
+  --foreground: #F3F4F6;
+  --fg-1: #F3F4F6;
+  --fg-2: rgba(255, 255, 255, 0.8);
+  --fg-3: rgba(255, 255, 255, 0.62);
+  --fg-4: rgba(255, 255, 255, 0.42);
+  --line: rgba(255, 255, 255, 0.1);
+  --line-strong: rgba(255, 255, 255, 0.16);
+  --surface-1: rgba(255, 255, 255, 0.045);
+  --surface-2: rgba(255, 255, 255, 0.075);
   --card: rgba(255, 255, 255, 0.05);
-  --card-foreground: #e8e8ed;
+  --card-foreground: #F3F4F6;
   --popover: rgba(20, 20, 30, 0.9);
   --popover-foreground: #e8e8ed;
   --primary: #3b82f6;
@@ -48,18 +66,26 @@
   --secondary: rgba(59, 130, 246, 0.1);
   --secondary-foreground: #93c5fd;
   --muted: rgba(255, 255, 255, 0.06);
-  --muted-foreground: rgba(255, 255, 255, 0.5);
+  --muted-foreground: rgba(255, 255, 255, 0.66);
   --accent: rgba(59, 130, 246, 0.08);
   --accent-foreground: #e8e8ed;
   --destructive: #ef4444;
   --destructive-foreground: #fecaca;
-  --border: rgba(255, 255, 255, 0.08);
+  --border: rgba(255, 255, 255, 0.1);
   --input: rgba(255, 255, 255, 0.06);
   --ring: rgba(59, 130, 246, 0.4);
 }
 
 @theme inline {
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+  --color-fg-1: var(--fg-1);
+  --color-fg-2: var(--fg-2);
+  --color-fg-3: var(--fg-3);
+  --color-fg-4: var(--fg-4);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-surface-1: var(--surface-1);
+  --color-surface-2: var(--surface-2);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-card: var(--card);
@@ -87,6 +113,19 @@
   --radius-xl: calc(var(--radius) + 4px);
 }
 
+/* 字号四档（原先散落 9–11px 写死，长时间看压测大盘很吃力）。
+   最小档 11px 只给极少数徽标/坐标轴；正文类信息一律 ≥ 13px。 */
+@theme {
+  --text-micro: 11px;
+  --text-micro--line-height: 1.45;
+  --text-tiny: 12px;
+  --text-tiny--line-height: 1.5;
+  --text-caption: 13px;
+  --text-caption--line-height: 1.5;
+  --text-body: 14px;
+  --text-body--line-height: 1.55;
+}
+
 html {
   font-size: var(--font-size);
 }
@@ -96,8 +135,17 @@ body {
   min-height: 100vh;
   background: var(--background);
   color: var(--foreground);
-  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Microsoft YaHei', 'Segoe UI', Roboto, sans-serif;
+  font-feature-settings: 'tnum' 1, 'cv11' 1;   /* 等宽数字：指标跳动时不抖 */
 }
+
+::selection { background: rgba(59, 130, 246, 0.28); }
+
+/* 键盘可达性：Tab 聚焦时给清晰的焦点环，鼠标点击不出现 */
+:focus-visible { outline: 2px solid rgba(59, 130, 246, 0.7); outline-offset: 2px; border-radius: 6px; }
+
+/* 细滚动条：深色下默认滚动条是亮灰粗条，很扎眼 */
+* { scrollbar-width: thin; scrollbar-color: var(--line-strong) transparent; }
 
 #app {
   min-height: 100vh;

@@ -11,11 +11,14 @@ export interface ThemeCtx {
 const ThemeKey: InjectionKey<ThemeCtx> = Symbol('theme')
 
 export function provideTheme(): ThemeCtx {
-  const theme = ref<Theme>('dark')
+  // 记住用户选择：之前每次刷新都回到深色
+  const stored = typeof localStorage !== 'undefined' ? localStorage.getItem('falcon-theme') : null
+  const theme = ref<Theme>(stored === 'light' ? 'light' : 'dark')
   const ripple = ref({ x: 0, y: 0, active: false })
 
   watchEffect(() => {
     document.documentElement.classList.toggle('dark', theme.value === 'dark')
+    try { localStorage.setItem('falcon-theme', theme.value) } catch { /* 隐私模式 */ }
   })
 
   const toggleTheme = (e?: MouseEvent) => {

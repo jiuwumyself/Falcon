@@ -70,8 +70,8 @@ const verdict = computed(() => {
 const hasData = computed(() => props.lat.some(([, v]) => v > 0))
 
 const option = computed(() => {
-  const axisColor = props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'
-  const gridLine = props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  const axisColor = props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'
+  const gridLine = props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
   const series: any[] = [
     {
       name: 'p95 RT',
@@ -109,8 +109,8 @@ const option = computed(() => {
         return `${hh}:${mm}:${ss}<br/>p95 RT ${p.value[1].toFixed(0)} ms`
       },
       backgroundColor: props.isDark ? 'rgba(20,20,22,0.92)' : 'rgba(255,255,255,0.95)',
-      borderColor: props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 11 },
+      borderColor: props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 12 },
     },
     xAxis: {
       type: 'time' as const,
@@ -119,9 +119,9 @@ const option = computed(() => {
       nameGap: 24,
       min: props.xRange?.[0] ?? undefined,
       max: props.xRange?.[1] ?? undefined,
-      nameTextStyle: { color: axisColor, fontSize: 10 },
+      nameTextStyle: { color: axisColor, fontSize: 11 },
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { show: false },
     },
     yAxis: {
@@ -129,9 +129,9 @@ const option = computed(() => {
       name: 'p95 RT (ms)',
       nameLocation: 'middle' as const,
       nameGap: 38,
-      nameTextStyle: { color: axisColor, fontSize: 10 },
+      nameTextStyle: { color: axisColor, fontSize: 11 },
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { lineStyle: { color: gridLine } },
     },
     series,
@@ -143,7 +143,7 @@ const option = computed(() => {
   <div class="flex flex-col h-full">
     <div
       v-if="verdict"
-      class="text-[10.5px] px-2 py-0.5 mb-1 rounded inline-flex items-center gap-1 self-start"
+      class="text-tiny px-2 py-0.5 mb-1 rounded inline-flex items-center gap-1 self-start"
       :style="{ background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)', color: verdict.color }"
     >
       {{ verdict.text }}
@@ -152,8 +152,8 @@ const option = computed(() => {
       <VChart v-if="hasData" :option="option" autoresize />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
       >
         暂无延迟数据
       </div>

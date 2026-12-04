@@ -123,7 +123,7 @@ const option = computed(() => {
             (p: any) =>
               `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:6px"></span>${p.seriesName}: <b>${fmtBytesRate(p.value[1])}</b>`,
           )
-        return `<div style="font-size:10.5px;color:${props.isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'};margin-bottom:4px">${tsStr}</div>${lines.join('<br/>')}`
+        return `<div style="font-size:10.5px;color:${props.isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'};margin-bottom:4px">${tsStr}</div>${lines.join('<br/>')}`
       },
     },
   }
@@ -166,8 +166,8 @@ watch(chartRef, (v) => {
         :tip="'核心问题：是不是被网卡 / 带宽限住了？\n\n判读条件：\n· 大多数业务场景这张图跟 RPS 同形（信噪比低）\n· stress 场景下「系统挂前网卡被打满」才有诊断价值\n· 字节数远高于 RPS × 平均响应体大小 → 可能附件 / 大返回包\n· 接收高但 RPS 低 → 单请求返回包巨大，看接口设计'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)' }">
+        <span class="text-caption"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }">
           网络流量（接收） · KB/s{{ effectiveExcludeKo ? ' · 剔除失败' : '' }}
         </span>
       </HoverTip>
@@ -180,7 +180,7 @@ watch(chartRef, (v) => {
         autoresize
         style="width: 100%; height: 100%"
       />
-      <div class="overflow-y-auto no-scrollbar text-[11px] tabular-nums">
+      <div class="overflow-y-auto no-scrollbar text-caption tabular-nums">
         <table class="w-full">
           <thead>
             <tr :style="{ color: SEMANTIC.saturation }">
@@ -195,7 +195,7 @@ watch(chartRef, (v) => {
               :key="row.name"
               class="cursor-pointer transition-opacity"
               :style="{
-                color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.8)',
+                color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)',
                 opacity: row.visible ? 1 : 0.35,
               }"
               @click="emit('toggleSampler', row.name)"

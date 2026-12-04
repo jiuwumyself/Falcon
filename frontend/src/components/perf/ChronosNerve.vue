@@ -100,15 +100,15 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
         <component
           :is="b.icon"
           :size="14"
-          :color="activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.25)'"
+          :color="activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)'"
           class="relative z-10"
         />
         <span
-          class="text-[11px] relative z-10"
-          :style="{ color: activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+          class="text-caption relative z-10"
+          :style="{ color: activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
         >{{ b.label }}</span>
         <span
-          class="text-[10px] px-1.5 py-0.5 rounded-md relative z-10"
+          class="text-tiny px-1.5 py-0.5 rounded-md relative z-10"
           :style="{
             background: activeBiz === b.id ? `${b.color}15` : isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.03)',
             color: activeBiz === b.id ? b.color : isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)',
@@ -147,13 +147,13 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
           <Plus :size="20" color="#fff" />
           <div
             class="absolute top-[4px] left-[7px] w-[14px] h-[7px] rounded-full"
-            style="background: rgba(255,255,255,0.25); filter: blur(2px)"
+            style="background: rgba(255,255,255,0.5); filter: blur(2px)"
           />
         </Motion>
         <div class="pt-1.5 flex-1">
           <p
             class="text-[14px]"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.8)' }"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }"
           >创建</p>
           <AnimatePresence>
             <Motion
@@ -163,14 +163,14 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
               :initial="{ opacity: 0, y: -4 }"
               :animate="{ opacity: 1, y: 0 }"
               :exit="{ opacity: 0 }"
-              class="text-[10px]"
+              class="text-tiny"
               style="color: #fb7185;"
             >请先选择所属业务</Motion>
             <p
               v-else
               key="biz-sub"
-              class="text-[10px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)' }"
+              class="text-tiny"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
             >Genesis Anchor · 生产力起点</p>
           </AnimatePresence>
         </div>
@@ -180,11 +180,11 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
     <!-- Section label -->
     <div class="flex items-center justify-between px-2 mb-2 mt-2 flex-shrink-0">
       <p
-        class="text-[11px] uppercase tracking-[0.2em]"
+        class="text-caption uppercase tracking-[0.2em]"
         :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
       >Infinite Stream</p>
       <span
-        class="text-[10px]"
+        class="text-tiny"
         :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.2)' }"
       >{{ allSorted.length }} 项</span>
     </div>
@@ -262,7 +262,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
               :transition="{ type: 'spring', ...SPRING }"
               class="flex-1 rounded-xl p-3 min-w-0 relative overflow-hidden"
               :style="{
-                background: isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.6)',
+                background: isDark ? 'rgba(255,255,255,0.035)' : 'rgba(255,255,255,0.8)',
                 border: `1px solid ${isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.04)'}`,
               }"
             >
@@ -273,33 +273,33 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
 
               <div class="flex items-center justify-between mb-1.5">
                 <div class="flex items-center gap-2">
-                  <span class="text-[11px]" :style="{ color: stColor(t.status) }">{{ t.time }}</span>
+                  <span class="text-caption" :style="{ color: stColor(t.status) }">{{ t.time }}</span>
                   <span
-                    class="text-[10px]"
+                    class="text-tiny"
                     :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }"
                   >{{ t.id }}</span>
                 </div>
                 <span
-                  class="text-[10px] px-2 py-0.5 rounded-md"
+                  class="text-tiny px-2 py-0.5 rounded-md"
                   :style="{ background: `${stColor(t.status)}10`, color: stColor(t.status) }"
                 >{{ t.duration }}</span>
               </div>
               <p
-                class="text-[13px] truncate mb-2"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.8)' }"
+                class="text-body truncate mb-2"
+                :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.86)' }"
               >{{ t.title }}</p>
               <div class="flex items-center gap-2.5">
                 <div
                   v-if="personByName(t.owner)"
-                  class="w-5 h-5 rounded-md flex items-center justify-center text-[8px] text-white"
+                  class="w-5 h-5 rounded-md flex items-center justify-center text-micro text-white"
                   :style="{
                     background: personByName(t.owner)!.color,
                     boxShadow: 'inset 0 1px 0 rgba(255,255,255,0.15)',
                   }"
                 >{{ personByName(t.owner)!.avatar }}</div>
                 <span
-                  class="text-[11px]"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)' }"
+                  class="text-caption"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
                 >{{ t.owner }}</span>
                 <template v-if="bizById(t.biz)">
                   <div
@@ -310,7 +310,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
                     }"
                   >
                     <component :is="bizById(t.biz)!.icon" :size="10" :color="bizById(t.biz)!.color" />
-                    <span class="text-[9px]" :style="{ color: bizById(t.biz)!.color }">{{ bizById(t.biz)!.label }}</span>
+                    <span class="text-micro" :style="{ color: bizById(t.biz)!.color }">{{ bizById(t.biz)!.label }}</span>
                   </div>
                 </template>
               </div>
@@ -332,7 +332,7 @@ onBeforeUnmount(() => document.removeEventListener('contextmenu', onDocContextme
                 }"
               >
                 <AlertTriangle :size="10" color="#f97316" />
-                <span class="text-[10px]" style="color: #f97316">
+                <span class="text-tiny" style="color: #f97316">
                   P99: <Anim :value="t.p99" :decimals="1" suffix="ms" />
                 </span>
               </Motion>

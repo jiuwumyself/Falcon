@@ -20,34 +20,34 @@ defineEmits<{ (e: 'update:currentPath', path: string): void }>()
   >
     <Layers
       :size="13"
-      :color="isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'"
+      :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'"
       class="flex-shrink-0"
     />
     <span
-      class="text-[10px] uppercase tracking-[0.18em] mr-1 flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+      class="text-tiny uppercase tracking-[0.18em] mr-1 flex-shrink-0"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
     >编辑中</span>
     <button
       v-for="tg in threadGroups"
       :key="tg.path"
-      class="flex items-center gap-1.5 px-3 py-1 rounded-md text-[11.5px] flex-shrink-0 cursor-pointer"
+      class="flex items-center gap-1.5 px-3 py-1 rounded-md text-caption flex-shrink-0 cursor-pointer"
       :style="{
         background: currentPath === tg.path
           ? (isDark ? 'rgba(139,92,246,0.15)' : 'rgba(139,92,246,0.1)')
           : (isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)'),
         color: currentPath === tg.path
           ? '#8b5cf6'
-          : (isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)'),
+          : (isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.7)'),
         border: `1px solid ${currentPath === tg.path
           ? 'rgba(139,92,246,0.35)'
-          : (isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)')}`,
+          : (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)')}`,
       }"
       @click="$emit('update:currentPath', tg.path)"
     >
       <span>{{ tg.testname || `TG ${tg.path}` }}</span>
       <span
         v-if="scenarioByPath[tg.path]"
-        class="text-[9px] px-1 rounded"
+        class="text-micro px-1 rounded"
         :style="{
           background: scenarioById(scenarioByPath[tg.path]).color + '22',
           color: scenarioById(scenarioByPath[tg.path]).color,

@@ -146,27 +146,27 @@ const sparkPath = computed(() => {
 
 <template>
   <div class="rounded-xl overflow-hidden" :style="{
-    background: dd('rgba(255,255,255,0.5)', 'rgba(255,255,255,0.02)'),
-    border: `1px solid ${expanded ? dd('rgba(0,0,0,0.12)', 'rgba(255,255,255,0.12)') : dd('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.06)')}`,
+    background: dd('rgba(255,255,255,0.72)', 'rgba(255,255,255,0.02)'),
+    border: `1px solid ${expanded ? dd('rgba(0,0,0,0.12)', 'rgba(255,255,255,0.12)') : dd('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.08)')}`,
   }">
     <!-- 折叠汇总行 -->
     <div class="flex items-center gap-3 px-3.5 py-2.5 cursor-pointer select-none" @click="emit('toggle')">
       <ChevronRight :size="15" class="transition-transform flex-shrink-0"
-                    :style="{ transform: expanded ? 'rotate(90deg)' : 'none', color: dd('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.45)') }" />
+                    :style="{ transform: expanded ? 'rotate(90deg)' : 'none', color: dd('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.68)') }" />
       <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: dotColor }" />
-      <Server :size="14" :color="dd('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.5)')" class="flex-shrink-0" />
+      <Server :size="14" :color="dd('rgba(0,0,0,0.66)', 'rgba(255,255,255,0.72)')" class="flex-shrink-0" />
       <div class="min-w-0">
-        <p class="text-[13px] font-medium m-0 truncate" :style="{ color: dotColor === '#ef4444' ? '#ef4444' : dd('#1a1a2e', '#fff') }">{{ service }}</p>
-        <p class="text-[10px] m-0" :style="{ color: dd('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">{{ podCount || '—' }} PODS</p>
+        <p class="text-body font-medium m-0 truncate" :style="{ color: dotColor === '#ef4444' ? '#ef4444' : dd('#1a1a2e', '#fff') }">{{ service }}</p>
+        <p class="text-tiny m-0" :style="{ color: dd('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">{{ podCount || '—' }} PODS</p>
       </div>
       <span class="flex-1" />
       <!-- 指标列（固定宽，跨行对齐）-->
       <div class="hidden sm:flex items-start tabular-nums flex-shrink-0">
-        <div class="w-14 text-right"><p class="text-[9px] m-0" :style="{ color: dd('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">CPU</p><p class="text-[13px] font-medium m-0" :style="{ color: cpuColor }">{{ fmtPct(cpuAvg) }}</p></div>
-        <div class="w-14 text-right"><p class="text-[9px] m-0" :style="{ color: dd('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">MEM</p><p class="text-[13px] font-medium m-0" :style="{ color: memColor }">{{ fmtPct(memAvg) }}</p></div>
-        <div class="w-14 text-right"><p class="text-[9px] m-0" :style="{ color: dd('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">QPS</p><p class="text-[13px] font-medium m-0" :style="{ color: dd('#1a1a2e', '#fff') }">{{ fmtNum(qps) }}</p></div>
-        <div class="w-16 text-right"><p class="text-[9px] m-0" :style="{ color: dd('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">响应</p><p class="text-[13px] font-medium m-0" :style="{ color: dd('#1a1a2e', '#fff') }">{{ respMs == null ? '—' : respMs + 'ms' }}</p></div>
-        <div class="w-14 text-right"><p class="text-[9px] m-0" :style="{ color: dd('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">ERR%</p><p class="text-[13px] font-medium m-0" :style="{ color: (errRate ?? 0) > 0 ? '#ef4444' : '#10b981' }">{{ errRate == null ? '—' : errRate.toFixed(2) }}</p></div>
+        <div class="w-14 text-right"><p class="text-micro m-0" :style="{ color: dd('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">CPU</p><p class="text-body font-medium m-0" :style="{ color: cpuColor }">{{ fmtPct(cpuAvg) }}</p></div>
+        <div class="w-14 text-right"><p class="text-micro m-0" :style="{ color: dd('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">MEM</p><p class="text-body font-medium m-0" :style="{ color: memColor }">{{ fmtPct(memAvg) }}</p></div>
+        <div class="w-14 text-right"><p class="text-micro m-0" :style="{ color: dd('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">QPS</p><p class="text-body font-medium m-0" :style="{ color: dd('#1a1a2e', '#fff') }">{{ fmtNum(qps) }}</p></div>
+        <div class="w-16 text-right"><p class="text-micro m-0" :style="{ color: dd('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">响应</p><p class="text-body font-medium m-0" :style="{ color: dd('#1a1a2e', '#fff') }">{{ respMs == null ? '—' : respMs + 'ms' }}</p></div>
+        <div class="w-14 text-right"><p class="text-micro m-0" :style="{ color: dd('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">ERR%</p><p class="text-body font-medium m-0" :style="{ color: (errRate ?? 0) > 0 ? '#ef4444' : '#10b981' }">{{ errRate == null ? '—' : errRate.toFixed(2) }}</p></div>
       </div>
       <svg viewBox="0 0 120 28" class="w-[110px] h-[28px] flex-shrink-0 ml-3 hidden md:block">
         <path v-if="sparkPath" :d="sparkPath" fill="none" :stroke="dotColor" stroke-width="1.4" />
@@ -175,22 +175,22 @@ const sparkPath = computed(() => {
 
     <!-- 展开详情：自身内部滚动（数据下滑只在单个服务里，不整体下滑） -->
     <div v-if="expanded" class="px-3.5 pb-3.5 flex flex-col gap-3 border-t max-h-[64vh] overflow-y-auto"
-         :style="{ borderColor: dd('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.06)') }">
+         :style="{ borderColor: dd('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.08)') }">
       <!-- 拓扑 -->
       <div class="pt-3">
         <ServerMapPanel v-if="hasServerMap" :data="serverMap!" :focus-name="detail?.pinpoint_app || service" :is-dark="isDark" />
-        <p v-else-if="!mapLoading" class="text-[11px] py-3 text-center rounded-lg"
-           :style="{ color: dd('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.45)'), background: dd('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
+        <p v-else-if="!mapLoading" class="text-caption py-3 text-center rounded-lg"
+           :style="{ color: dd('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.68)'), background: dd('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
           该服务此时段无 Pinpoint 拓扑
         </p>
-        <p v-else class="text-[11px] py-3 text-center" :style="{ color: dd('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">加载拓扑…</p>
+        <p v-else class="text-caption py-3 text-center" :style="{ color: dd('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">加载拓扑…</p>
       </div>
       <!-- Pod 时序 -->
       <PodTimeseriesPanel :data="promData" :loading="promLoading" :is-dark="isDark" />
       <!-- Pinpoint -->
       <PinpointPanels v-if="detail?.available" :data="detail" :run-id="run?.run_id || null" :is-dark="isDark" />
-      <p v-else-if="!detailLoading && detailLoaded" class="text-[11px] py-3 text-center rounded-lg"
-         :style="{ color: dd('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.45)'), background: dd('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
+      <p v-else-if="!detailLoading && detailLoaded" class="text-caption py-3 text-center rounded-lg"
+         :style="{ color: dd('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.68)'), background: dd('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
         {{ detail?.reason || '该服务暂无 Pinpoint 数据' }}
       </p>
     </div>

@@ -54,7 +54,7 @@ const option = computed(() => ({
     formatter: (p: any) => `${p.name}<br/>${p.value.toLocaleString()}（${p.percent}%）`,
     ...tooltipBg(props.isDark),
     padding: 8,
-    textStyle: { fontSize: 11 },
+    textStyle: { fontSize: 12 },
   },
   series: [{
     type: 'pie' as const,
@@ -97,11 +97,11 @@ function onLeave() {
 <template>
   <div class="flex flex-col h-full min-h-0">
     <div
-      class="text-[12px] font-medium mb-2 flex-shrink-0 flex items-baseline gap-1.5"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.78)' }"
+      class="text-body font-medium mb-2 flex-shrink-0 flex items-baseline gap-1.5"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.85)' }"
     >
       错误构成
-      <span class="text-[11px] font-normal" :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <span class="text-caption font-normal" :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         · 失败原因分类
       </span>
     </div>
@@ -124,8 +124,8 @@ function onLeave() {
             }"
           >{{ centerCount }}</span>
           <span
-            class="text-[10px] mt-1 transition-colors duration-150"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+            class="text-tiny mt-1 transition-colors duration-150"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
           >{{ centerLabel }}</span>
         </div>
       </div>
@@ -135,10 +135,10 @@ function onLeave() {
         <div
           v-for="(s, i) in slices"
           :key="s.key"
-          class="flex items-center justify-between py-1.5 text-[12px] cursor-default transition-colors"
+          class="flex items-center justify-between py-1.5 text-body cursor-default transition-colors"
           :style="{
             borderBottom: i < slices.length - 1
-              ? `0.5px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)'}`
+              ? `0.5px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)'}`
               : 'none',
             background: hovered?.key === s.key
               ? (isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)')
@@ -150,7 +150,7 @@ function onLeave() {
         >
           <div class="flex items-center gap-2 min-w-0">
             <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: s.color }" />
-            <span class="truncate" :style="{ color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.7)' }">{{ s.label }}</span>
+            <span class="truncate" :style="{ color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)' }">{{ s.label }}</span>
           </div>
           <div class="flex items-center gap-3 flex-shrink-0">
             <span
@@ -159,9 +159,9 @@ function onLeave() {
               :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.82)' }"
             >{{ s.count.toLocaleString() }}</span>
             <span
-              class="tabular-nums text-[11px] text-right"
+              class="tabular-nums text-caption text-right"
               style="min-width: 40px"
-              :style="{ color: s.pct > 50 ? '#ef4444' : (isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)') }"
+              :style="{ color: s.pct > 50 ? '#ef4444' : (isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)') }"
             >{{ s.pct.toFixed(1) }}%</span>
           </div>
         </div>

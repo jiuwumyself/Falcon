@@ -38,10 +38,10 @@ const usesConcurrency = (id: string) => ['baseline', 'load', 'stress'].includes(
     >
       <span class="w-2 h-2 rounded-full flex-shrink-0" :style="{ background: spec.color }" />
       <span
-        class="text-[12px] font-medium"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.72)' }"
+        class="text-body font-medium"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.81)' }"
       >{{ spec.label }}</span>
-      <span class="text-[10px]" :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }">
+      <span class="text-tiny" :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }">
         · {{ spec.id }}
       </span>
     </div>
@@ -81,8 +81,8 @@ const usesConcurrency = (id: string) => ['baseline', 'load', 'stress'].includes(
           />
           <div
             v-else
-            class="h-full flex items-center justify-center text-center text-[11px] px-3"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }"
+            class="h-full flex items-center justify-center text-center text-caption px-3"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
           >本次运行尚无接口统计（终态后显示）</div>
         </template>
         <RtScatterChart

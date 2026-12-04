@@ -19,8 +19,8 @@ defineProps<{ isDark: boolean }>()
       </Motion>
       <Motion
         as="p"
-        class="text-[11px] tracking-[0.3em] uppercase mb-4"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.25)' }"
+        class="text-caption tracking-[0.3em] uppercase mb-4"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.45)' }"
         :initial="{ opacity: 0, y: 15 }"
         :animate="{ opacity: 1, y: 0 }"
         :transition="{ delay: 0.3 }"
@@ -48,7 +48,7 @@ defineProps<{ isDark: boolean }>()
       <Motion
         as="p"
         class="text-[14px] mt-5 max-w-[420px] mx-auto"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.35)' }"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
         :initial="{ opacity: 0 }"
         :animate="{ opacity: 1 }"
         :transition="{ delay: 0.7 }"
@@ -61,7 +61,7 @@ defineProps<{ isDark: boolean }>()
         :transition="{ duration: 2.5, repeat: Infinity }"
       >
         <span
-          class="text-[10px] tracking-[0.2em]"
+          class="text-tiny tracking-[0.2em]"
           :style="{ color: isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)' }"
         >SCROLL TO EXPLORE</span>
         <ArrowDown :size="14" :color="isDark ? 'rgba(255,255,255,0.15)' : 'rgba(0,0,0,0.15)'" />

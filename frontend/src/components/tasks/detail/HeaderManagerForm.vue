@@ -46,8 +46,8 @@ function removeHeader(i: number) {
 <template>
   <div class="flex flex-col gap-2">
     <label
-      class="text-[10px] uppercase tracking-wider mb-1"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+      class="text-tiny uppercase tracking-wider mb-1"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
     >Headers ({{ local.headers.length }})</label>
 
     <div
@@ -59,10 +59,10 @@ function removeHeader(i: number) {
         v-model="h.name"
         type="text"
         placeholder="Header-Name"
-        class="flex-1 px-2.5 py-1.5 rounded-md text-[12px] font-mono outline-none"
+        class="flex-1 px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
         :style="{
           background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
           color: isDark ? '#fff' : '#1a1a2e',
         }"
       />
@@ -70,10 +70,10 @@ function removeHeader(i: number) {
         v-model="h.value"
         type="text"
         placeholder="value"
-        class="flex-[2] px-2.5 py-1.5 rounded-md text-[12px] font-mono outline-none"
+        class="flex-[2] px-2.5 py-1.5 rounded-md text-body font-mono outline-none"
         :style="{
           background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
           color: isDark ? '#fff' : '#1a1a2e',
         }"
       />
@@ -91,7 +91,7 @@ function removeHeader(i: number) {
     </div>
 
     <button
-      class="px-3 py-2 rounded-md text-[12px] flex items-center justify-center gap-1.5 mt-1 cursor-pointer"
+      class="px-3 py-2 rounded-md text-body flex items-center justify-center gap-1.5 mt-1 cursor-pointer"
       :style="{
         background: isDark ? 'rgba(59,130,246,0.08)' : 'rgba(59,130,246,0.06)',
         color: '#3b82f6',

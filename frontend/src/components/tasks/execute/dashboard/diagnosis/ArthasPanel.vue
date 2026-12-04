@@ -164,46 +164,46 @@ onMounted(async () => { await loadClusters(); await restore() })
 </script>
 
 <template>
-  <div class="rounded-xl p-3" :style="{ background: d('rgba(255,255,255,0.6)', 'rgba(255,255,255,0.02)'), border: `1px solid ${d('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.06)')}` }">
+  <div class="rounded-xl p-3" :style="{ background: d('rgba(255,255,255,0.8)', 'rgba(255,255,255,0.02)'), border: `1px solid ${d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.08)')}` }">
     <div class="flex items-center gap-2 mb-2 flex-wrap">
       <span class="w-6 h-6 rounded-md flex items-center justify-center flex-shrink-0" style="background:#0f6e56"><Terminal :size="13" color="#fff" /></span>
-      <span class="text-[13px] font-medium" :style="{ color: d('rgba(0,0,0,0.75)', 'rgba(255,255,255,0.78)') }">Arthas 诊断</span>
+      <span class="text-body font-medium" :style="{ color: d('rgba(0,0,0,0.83)', 'rgba(255,255,255,0.9)') }">Arthas 诊断</span>
       <span class="flex-1" />
-      <span class="text-[10px]" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">需开 arthas_ws_proxy</span>
+      <span class="text-tiny" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">需开 arthas_ws_proxy</span>
     </div>
 
     <!-- 网页终端：级联选 集群→命名空间→pod（实时取自 zapp-server，免手填）-->
     <div v-if="!showTerm" class="flex items-end gap-1.5 flex-wrap mb-2 p-2 rounded-lg" :style="{ background: d('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.02)') }">
       <label class="flex flex-col gap-0.5">
-        <span class="text-[9px]" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">集群 {{ loadingC ? '…' : '' }}</span>
-        <select v-model="term.cluster" @change="onCluster" class="text-[11px] w-40 px-1.5 py-1 rounded outline-none cursor-pointer" :style="{ background: d('#fff', 'rgba(255,255,255,0.06)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.12)')}` }">
+        <span class="text-micro" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">集群 {{ loadingC ? '…' : '' }}</span>
+        <select v-model="term.cluster" @change="onCluster" class="text-caption w-40 px-1.5 py-1 rounded outline-none cursor-pointer" :style="{ background: d('#fff', 'rgba(255,255,255,0.08)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.12)')}` }">
           <option value="" :style="{ background: d('#fff', '#1a2330') }">选集群</option>
           <option v-for="c in clusters" :key="c.id" :value="c.id" :style="{ background: d('#fff', '#1a2330') }">{{ c.id }} · {{ c.name }}</option>
         </select>
       </label>
       <label class="flex flex-col gap-0.5">
-        <span class="text-[9px]" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">命名空间 {{ loadingN ? '…' : '' }}</span>
-        <select v-model="term.namespace" @change="onNamespace()" :disabled="!term.cluster" class="text-[11px] w-28 px-1.5 py-1 rounded outline-none cursor-pointer disabled:opacity-50" :style="{ background: d('#fff', 'rgba(255,255,255,0.06)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.12)')}` }">
+        <span class="text-micro" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">命名空间 {{ loadingN ? '…' : '' }}</span>
+        <select v-model="term.namespace" @change="onNamespace()" :disabled="!term.cluster" class="text-caption w-28 px-1.5 py-1 rounded outline-none cursor-pointer disabled:opacity-50" :style="{ background: d('#fff', 'rgba(255,255,255,0.08)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.12)')}` }">
           <option value="" :style="{ background: d('#fff', '#1a2330') }">选 ns</option>
           <option v-for="n in namespaces" :key="n" :value="n" :style="{ background: d('#fff', '#1a2330') }">{{ n }}</option>
         </select>
       </label>
       <label class="flex flex-col gap-0.5 min-w-0">
-        <span class="text-[9px]" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">pod {{ loadingP ? '…' : (podList.length ? '(' + podList.length + ')' : '') }}</span>
-        <select v-model="term.pod" @change="setPod(term.pod)" :disabled="!podList.length" class="text-[11px] w-56 px-1.5 py-1 rounded outline-none cursor-pointer disabled:opacity-50" style="font-family:monospace" :style="{ background: d('#fff', 'rgba(255,255,255,0.06)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.12)')}` }">
+        <span class="text-micro" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">pod {{ loadingP ? '…' : (podList.length ? '(' + podList.length + ')' : '') }}</span>
+        <select v-model="term.pod" @change="setPod(term.pod)" :disabled="!podList.length" class="text-caption w-56 px-1.5 py-1 rounded outline-none cursor-pointer disabled:opacity-50" style="font-family:monospace" :style="{ background: d('#fff', 'rgba(255,255,255,0.08)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.12)')}` }">
           <option value="" :style="{ background: d('#fff', '#1a2330') }">{{ term.namespace && !podList.length && !loadingP ? '该 ns 无 ' + service : '选 pod' }}</option>
           <option v-for="p in podList" :key="p.pod" :value="p.pod" :style="{ background: d('#fff', '#1a2330') }">{{ p.pod }}</option>
         </select>
       </label>
-      <span v-if="term.container" class="text-[10px] pb-1.5" :style="{ color: d('rgba(0,0,0,0.45)', 'rgba(255,255,255,0.45)') }">容器 {{ term.container }}</span>
+      <span v-if="term.container" class="text-tiny pb-1.5" :style="{ color: d('rgba(0,0,0,0.62)', 'rgba(255,255,255,0.68)') }">容器 {{ term.container }}</span>
       <button :disabled="!term.pod" @click="startTerm"
-              class="text-[11px] px-3 py-1.5 rounded-md inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed" style="color:#fff;background:#0f6e56">
+              class="text-caption px-3 py-1.5 rounded-md inline-flex items-center gap-1 disabled:opacity-40 disabled:cursor-not-allowed" style="color:#fff;background:#0f6e56">
         <Terminal :size="12" />连接终端
       </button>
-      <label class="flex items-center gap-1 text-[10.5px] cursor-pointer" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.55)') }">
+      <label class="flex items-center gap-1 text-tiny cursor-pointer" :style="{ color: d('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.76)') }">
         <input type="checkbox" v-model="autoArthas" />连上即进 Arthas
       </label>
-      <span v-if="loadErr" class="text-[10px] pb-1.5" style="color:#ef4444">{{ loadErr }}</span>
+      <span v-if="loadErr" class="text-tiny pb-1.5" style="color:#ef4444">{{ loadErr }}</span>
     </div>
     <PodTerminal v-else :cluster="term.cluster" :namespace="term.namespace" :pod="term.pod" :container="term.container"
                  :init-cmd="autoArthas ? ARTHAS_LAUNCH : ''" :is-dark="isDark"
@@ -214,10 +214,10 @@ onMounted(async () => { await loadClusters(); await restore() })
          :style="{ background: d('rgba(245,158,11,0.08)', 'rgba(245,158,11,0.1)'), border: `1px solid ${d('rgba(245,158,11,0.25)', 'rgba(245,158,11,0.25)')}` }">
       <div class="flex items-center gap-1.5 mb-1">
         <Zap :size="12" color="#f59e0b" />
-        <span class="text-[11px] font-medium" :style="{ color: d('#92590c', '#fbbf24') }">据诊断数据检测到：闪烁的命令是对症推荐</span>
+        <span class="text-caption font-medium" :style="{ color: d('#92590c', '#fbbf24') }">据诊断数据检测到：闪烁的命令是对症推荐</span>
       </div>
       <div class="flex flex-wrap gap-1.5">
-        <span v-for="(r, i) in recos" :key="i" class="text-[10.5px] px-1.5 py-0.5 rounded"
+        <span v-for="(r, i) in recos" :key="i" class="text-tiny px-1.5 py-0.5 rounded"
               :style="{ color: r.sev === 'high' ? '#ef4444' : '#b45309', background: d('rgba(0,0,0,0.03)', 'rgba(255,255,255,0.05)') }">{{ r.reason }}</span>
       </div>
     </div>
@@ -226,15 +226,15 @@ onMounted(async () => { await loadClusters(); await restore() })
     <div class="flex flex-col gap-1.5 mb-2">
       <template v-for="cat in CATS" :key="cat">
         <div v-if="CMDS.some((c) => c.cat === cat)" class="flex items-start gap-2">
-          <span class="text-[10px] w-14 flex-shrink-0 pt-1" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">{{ cat }}</span>
+          <span class="text-tiny w-14 flex-shrink-0 pt-1" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">{{ cat }}</span>
           <div class="flex flex-wrap gap-1 flex-1 min-w-0">
             <button v-for="c in CMDS.filter((x) => x.cat === cat)" :key="c.cmd" @click="onCmd(c)"
-                    class="text-[11px] px-2 py-1 rounded-md inline-flex items-center gap-1 transition-colors text-left"
+                    class="text-caption px-2 py-1 rounded-md inline-flex items-center gap-1 transition-colors text-left"
                     :class="{ 'arthas-flash': isReco(c) }"
                     :title="c.desc + '（点击复制命令）'"
                     :style="{
-                      background: isReco(c) ? d('rgba(245,158,11,0.14)', 'rgba(245,158,11,0.18)') : d('rgba(0,0,0,0.04)', 'rgba(255,255,255,0.06)'),
-                      color: isReco(c) ? d('#92590c', '#fbbf24') : d('rgba(0,0,0,0.72)', 'rgba(255,255,255,0.78)'),
+                      background: isReco(c) ? d('rgba(245,158,11,0.14)', 'rgba(245,158,11,0.18)') : d('rgba(0,0,0,0.04)', 'rgba(255,255,255,0.08)'),
+                      color: isReco(c) ? d('#92590c', '#fbbf24') : d('rgba(0,0,0,0.81)', 'rgba(255,255,255,0.9)'),
                       border: `1px solid ${isReco(c) ? 'rgba(245,158,11,0.4)' : 'transparent'}`,
                       fontFamily: 'monospace',
                     }">
@@ -248,26 +248,26 @@ onMounted(async () => { await loadClusters(); await restore() })
     </div>
 
     <!-- 记录输出（存库供 Step 4）-->
-    <div class="rounded-lg" :style="{ border: `1px solid ${d('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.08)')}` }">
-      <button class="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-[11.5px]" :style="{ color: d('rgba(0,0,0,0.65)', 'rgba(255,255,255,0.7)') }" @click="showSaver = !showSaver">
+    <div class="rounded-lg" :style="{ border: `1px solid ${d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)')}` }">
+      <button class="w-full flex items-center gap-1.5 px-2.5 py-1.5 text-caption" :style="{ color: d('rgba(0,0,0,0.77)', 'rgba(255,255,255,0.86)') }" @click="showSaver = !showSaver">
         <component :is="showSaver ? ChevronDown : ChevronRight" :size="13" />
         <Save :size="12" />记录诊断输出
-        <span v-if="captures.length" class="text-[10px] px-1.5 rounded-full" :style="{ background: d('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.1)'), color: d('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.5)') }">{{ captures.length }}</span>
+        <span v-if="captures.length" class="text-tiny px-1.5 rounded-full" :style="{ background: d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)'), color: d('rgba(0,0,0,0.66)', 'rgba(255,255,255,0.72)') }">{{ captures.length }}</span>
         <span class="flex-1" />
-        <span v-if="!runId" class="text-[10px]" :style="{ color: d('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">需选具体 run 才能存</span>
+        <span v-if="!runId" class="text-tiny" :style="{ color: d('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">需选具体 run 才能存</span>
       </button>
       <div v-if="showSaver" class="px-2.5 pb-2.5 flex flex-col gap-2">
         <!-- 录入表单 -->
         <div v-if="runId" class="flex flex-col gap-1.5">
-          <input v-model="draftCmd" placeholder="命令（点上面命令会自动带入）" class="text-[11px] px-2 py-1 rounded outline-none"
-                 style="font-family:monospace" :style="{ background: d('rgba(0,0,0,0.03)', 'rgba(255,255,255,0.05)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)')}` }" />
-          <textarea v-model="draftOut" rows="4" placeholder="把 arthas 的关键输出粘贴到这里（如 dashboard / jvm 截取）" class="text-[11px] px-2 py-1 rounded outline-none resize-y"
-                    style="font-family:monospace" :style="{ background: d('rgba(0,0,0,0.03)', 'rgba(255,255,255,0.05)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)')}` }" />
+          <input v-model="draftCmd" placeholder="命令（点上面命令会自动带入）" class="text-caption px-2 py-1 rounded outline-none"
+                 style="font-family:monospace" :style="{ background: d('rgba(0,0,0,0.03)', 'rgba(255,255,255,0.05)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.1)')}` }" />
+          <textarea v-model="draftOut" rows="4" placeholder="把 arthas 的关键输出粘贴到这里（如 dashboard / jvm 截取）" class="text-caption px-2 py-1 rounded outline-none resize-y"
+                    style="font-family:monospace" :style="{ background: d('rgba(0,0,0,0.03)', 'rgba(255,255,255,0.05)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.1)')}` }" />
           <div class="flex items-center gap-2">
-            <input v-model="draftNote" placeholder="备注/结论（如：Full GC 频繁，疑似内存泄漏）" class="flex-1 text-[11px] px-2 py-1 rounded outline-none"
-                   :style="{ background: d('rgba(0,0,0,0.03)', 'rgba(255,255,255,0.05)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)')}` }" />
+            <input v-model="draftNote" placeholder="备注/结论（如：Full GC 频繁，疑似内存泄漏）" class="flex-1 text-caption px-2 py-1 rounded outline-none"
+                   :style="{ background: d('rgba(0,0,0,0.03)', 'rgba(255,255,255,0.05)'), color: d('#1a1a2e', '#fff'), border: `1px solid ${d('rgba(0,0,0,0.1)', 'rgba(255,255,255,0.1)')}` }" />
             <button :disabled="!draftCmd.trim() || saving" @click="save"
-                    class="text-[11px] px-3 py-1 rounded-md inline-flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" style="color:#fff;background:#10b981">
+                    class="text-caption px-3 py-1 rounded-md inline-flex items-center gap-1 disabled:opacity-50 disabled:cursor-not-allowed" style="color:#fff;background:#10b981">
               <Loader2 v-if="saving" :size="12" class="animate-spin" /><Save v-else :size="12" />保存
             </button>
           </div>
@@ -275,13 +275,13 @@ onMounted(async () => { await loadClusters(); await restore() })
         <!-- 已存列表 -->
         <div v-for="cap in captures" :key="cap.id" class="rounded-md" :style="{ background: d('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.03)') }">
           <div class="flex items-center gap-2 px-2 py-1">
-            <code class="text-[11px] flex-shrink-0" :style="{ color: d('#2563eb', '#93c5fd') }">{{ cap.command }}</code>
-            <span class="text-[10.5px] truncate flex-1" :style="{ color: d('rgba(0,0,0,0.6)', 'rgba(255,255,255,0.6)') }">{{ cap.note }}</span>
-            <span class="text-[10px] flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.35)', 'rgba(255,255,255,0.35)') }">{{ fmtTime(cap.created_at) }}</span>
-            <button v-if="cap.output" @click="expandedCap = expandedCap === cap.id ? null : cap.id" class="text-[10px]" :style="{ color: d('rgba(0,0,0,0.45)', 'rgba(255,255,255,0.45)') }">{{ expandedCap === cap.id ? '收起' : '展开' }}</button>
+            <code class="text-caption flex-shrink-0" :style="{ color: d('#2563eb', '#93c5fd') }">{{ cap.command }}</code>
+            <span class="text-tiny truncate flex-1" :style="{ color: d('rgba(0,0,0,0.74)', 'rgba(255,255,255,0.8)') }">{{ cap.note }}</span>
+            <span class="text-tiny flex-shrink-0" :style="{ color: d('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }">{{ fmtTime(cap.created_at) }}</span>
+            <button v-if="cap.output" @click="expandedCap = expandedCap === cap.id ? null : cap.id" class="text-tiny" :style="{ color: d('rgba(0,0,0,0.62)', 'rgba(255,255,255,0.68)') }">{{ expandedCap === cap.id ? '收起' : '展开' }}</button>
             <button @click="removeCap(cap.id)" class="flex-shrink-0" :style="{ color: 'rgba(239,68,68,0.7)' }"><Trash2 :size="12" /></button>
           </div>
-          <pre v-if="expandedCap === cap.id" class="text-[10.5px] px-2 pb-2 overflow-x-auto whitespace-pre-wrap" :style="{ color: d('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.7)') }">{{ cap.output }}</pre>
+          <pre v-if="expandedCap === cap.id" class="text-tiny px-2 pb-2 overflow-x-auto whitespace-pre-wrap" :style="{ color: d('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.86)') }">{{ cap.output }}</pre>
         </div>
       </div>
     </div>

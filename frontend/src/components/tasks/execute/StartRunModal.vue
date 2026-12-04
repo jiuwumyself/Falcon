@@ -148,15 +148,15 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
   <div
     v-if="open"
     class="fixed inset-0 z-50 flex items-center justify-center"
-    :style="{ background: 'rgba(0,0,0,0.6)' }"
+    :style="{ background: 'rgba(0,0,0,0.74)' }"
     @click.self="emit('close')"
   >
     <div
       class="rounded-2xl p-4 w-[520px] max-w-[90vw] max-h-[85vh] flex flex-col"
       :style="{
         background: isDark ? '#0d0d12' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
-        boxShadow: '0 20px 60px rgba(0,0,0,0.4)',
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        boxShadow: '0 20px 60px rgba(0,0,0,0.58)',
       }"
     >
       <!-- 头部 -->
@@ -166,8 +166,8 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           选择压力源
         </span>
         <button
-          class="ml-auto flex items-center gap-1 text-[10px] cursor-pointer disabled:opacity-50"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+          class="ml-auto flex items-center gap-1 text-tiny cursor-pointer disabled:opacity-50"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
           :disabled="loading"
           title="刷新列表；含 SSH 机时会连机器自检 + 清残留 jmeter"
           @click="refresh(true)"
@@ -180,13 +180,13 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
           class="flex items-center justify-center w-6 h-6 rounded cursor-pointer hover:bg-black/10"
           @click="emit('close')"
         >
-          <X :size="14" :color="isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)'" />
+          <X :size="14" :color="isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)'" />
         </button>
       </div>
 
       <!-- 容量摘要 -->
-      <p class="text-[11px] mb-2"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+      <p class="text-caption mb-2"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
         并发 <span :style="{ color: isDark ? '#fff' : '#1a1a2e' }">{{ vusers }}</span>
         <template v-if="!localOnly">
           · 建议 ≥{{ recommended }} 台 · 已选容量
@@ -198,10 +198,10 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
         </template>
       </p>
 
-      <p v-if="error" class="text-[11px] text-red-500 flex items-center gap-1 mb-2">
+      <p v-if="error" class="text-caption text-red-500 flex items-center gap-1 mb-2">
         <AlertCircle :size="11" /> {{ error }}
       </p>
-      <p v-if="sshFails" class="text-[11px] flex items-start gap-1 mb-2"
+      <p v-if="sshFails" class="text-caption flex items-start gap-1 mb-2"
          :style="{ color: '#f59e0b' }">
         <AlertTriangle :size="11" class="mt-0.5 flex-shrink-0" />
         <span>SSH 机自检失败：{{ sshFails }}</span>
@@ -209,16 +209,16 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
 
       <!-- agent 列表（只显示 status=idle 且心跳新鲜的，过滤 lost / 死壳）-->
       <div class="flex-1 min-h-0 overflow-y-auto rounded-lg border"
-           :style="{ borderColor: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)' }">
+           :style="{ borderColor: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)' }">
         <p v-if="!visibleLgs.length && !loading"
-           class="text-[11px] py-4 text-center"
-           :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+           class="text-caption py-4 text-center"
+           :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
           暂无可用压力源。压力机为固定编制，请联系运维确认 agent pod 状态。
         </p>
         <button
           v-for="g in visibleLgs"
           :key="g.id"
-          class="w-full flex items-center gap-2 px-3 py-2 text-left text-[12px] cursor-pointer"
+          class="w-full flex items-center gap-2 px-3 py-2 text-left text-body cursor-pointer"
           :style="{
             background: selected.has(g.id)
               ? (isDark ? 'rgba(59,130,246,0.12)' : 'rgba(59,130,246,0.08)')
@@ -233,7 +233,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
               background: selected.has(g.id) ? '#3b82f6' : 'transparent',
               border: `1px solid ${selected.has(g.id)
                 ? '#3b82f6'
-                : (isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.25)')}`,
+                : (isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)')}`,
             }"
           >
             <CheckCircle2 v-if="selected.has(g.id)" :size="11" color="#fff" />
@@ -243,20 +243,20 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
             <span class="truncate font-mono">{{ g.pod_name }}</span>
             <span
               v-if="g.transport === 'ssh'"
-              class="text-[9px] px-1 py-px rounded font-medium flex-shrink-0"
+              class="text-micro px-1 py-px rounded font-medium flex-shrink-0"
               :style="{ background: 'rgba(168,85,247,0.16)', color: '#a855f7' }"
             >SSH</span>
-            <span class="text-[10px] flex-shrink-0"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }">
+            <span class="text-tiny flex-shrink-0"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }">
               {{ g.transport === 'ssh' ? `${g.ssh_user || 'root'}@${g.ip}` : `${g.ip}:${g.port}` }}
             </span>
           </span>
-          <span class="text-[10px]"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)' }">
+          <span class="text-tiny"
+                :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
             {{ g.cpu_cores }}C/{{ g.memory_gb }}G
           </span>
-          <span class="text-[10px]"
-                :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)' }">
+          <span class="text-tiny"
+                :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
             cap {{ g.max_vusers }}
           </span>
           <!-- 在线圆点（visibleLgs 全是 idle + 心跳新鲜，不需要 status 文本徽章）-->
@@ -269,7 +269,7 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
       <!-- 多 TG + 多压力源 警告：jmx 缩放每个 TG 各自 ceil 累加，总线程数会有 ±N 误差 -->
       <div
         v-if="tgCount > 1 && selected.size > 1"
-        class="flex items-start gap-2 mt-3 p-2 rounded text-[11.5px]"
+        class="flex items-start gap-2 mt-3 p-2 rounded text-caption"
         :style="{
           background: isDark ? 'rgba(245,158,11,0.08)' : 'rgba(245,158,11,0.1)',
           color: '#f59e0b',
@@ -287,15 +287,15 @@ onBeforeUnmount(() => document.removeEventListener('keydown', onKey))
       <!-- 底部按钮 -->
       <div class="flex items-center gap-2 mt-3 justify-end">
         <button
-          class="px-3 py-1.5 rounded-lg text-[12px] cursor-pointer"
+          class="px-3 py-1.5 rounded-lg text-body cursor-pointer"
           :style="{
-            background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)',
-            color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.7)',
+            background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
+            color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)',
           }"
           @click="emit('close')"
         >取消</button>
         <button
-          class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[12px] cursor-pointer disabled:opacity-40"
+          class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-body cursor-pointer disabled:opacity-40"
           :style="{ background: localOnly ? '#3b82f6' : '#10b981', color: '#fff' }"
           :disabled="!canConfirm"
           @click="confirm"

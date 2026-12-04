@@ -323,14 +323,14 @@ const eventMarkers = computed(() => {
     class="flex flex-col gap-2 px-3 py-2.5 rounded-xl"
     :style="{
       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-      border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
     }"
   >
   <!-- 第一行：状态徽章 + 进度条 + 时间 + 按钮 + 历史 -->
   <div class="flex items-center gap-3">
     <!-- 状态徽章：active 时 spinner，终态 / 空盘用静态圆点 -->
     <span
-      class="flex items-center gap-1.5 px-2 py-1 rounded text-[11px] flex-shrink-0 cursor-help whitespace-pre-line"
+      class="flex items-center gap-1.5 px-2 py-1 rounded text-caption flex-shrink-0 cursor-help whitespace-pre-line"
       :style="{
         background: `${statusInfo.color}1f`,
         color: statusInfo.color,
@@ -392,11 +392,11 @@ const eventMarkers = computed(() => {
 
     <!-- 时间：进度条右侧、按钮之前；空盘时显示 00:00 / 00:00 -->
     <span
-      class="text-[11px] tabular-nums flex-shrink-0"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)' }"
+      class="text-caption tabular-nums flex-shrink-0"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)' }"
     >
       {{ elapsedStr }}
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <span :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         / {{ totalStr }}
       </span>
     </span>
@@ -405,7 +405,7 @@ const eventMarkers = computed(() => {
     <div v-if="!hideControls" class="flex items-center gap-1.5 flex-shrink-0">
       <button
         v-if="!isActive"
-        class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[12px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-body cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         :style="{ background: '#10b981', color: '#fff' }"
         :disabled="busy || startDisabled"
         :title="startDisabled ? '线程组配置已过期，请回 Step 2 重新保存' : ''"
@@ -417,7 +417,7 @@ const eventMarkers = computed(() => {
       </button>
       <button
         v-else
-        class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-[12px] cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
+        class="flex items-center gap-1 px-3 py-1.5 rounded-lg text-body cursor-pointer disabled:opacity-50 disabled:cursor-not-allowed"
         :style="{ background: '#ef4444', color: '#fff' }"
         :disabled="busy || isCancelling"
         @click="emit('stop')"
@@ -438,19 +438,19 @@ const eventMarkers = computed(() => {
   <Teleport to="body">
     <div
       v-if="hoverInfo"
-      class="fixed pointer-events-none text-[10.5px] whitespace-nowrap px-2 py-0.5 rounded shadow-lg"
+      class="fixed pointer-events-none text-tiny whitespace-nowrap px-2 py-0.5 rounded shadow-lg"
       :style="{
         left: `${hoverInfo.clientX}px`,
         top: `${hoverInfo.topY - 28}px`,
         transform: hoverTransform,
         background: isDark ? 'rgba(20,20,24,0.96)' : 'rgba(255,255,255,0.96)',
-        color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.85)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}`,
+        color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.88)',
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
         zIndex: 1000,
       }"
     >
       <span class="font-medium">{{ hoverInfo.title }}</span>
-      <span :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)' }">
+      <span :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.66)' }">
         · {{ hoverInfo.desc }}
       </span>
     </div>

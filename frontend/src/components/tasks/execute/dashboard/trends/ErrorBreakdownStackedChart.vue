@@ -106,8 +106,8 @@ function toggleBucket(b: Bucket) {
 }
 
 const option = computed(() => {
-  const axisColor = props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'
-  const gridLine = props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  const axisColor = props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'
+  const gridLine = props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
   const xMin = props.xRange?.[0]
   const xMax = props.xRange?.[1]
   return {
@@ -115,14 +115,14 @@ const option = computed(() => {
     tooltip: {
       trigger: 'axis' as const,
       backgroundColor: props.isDark ? 'rgba(20,20,22,0.92)' : 'rgba(255,255,255,0.95)',
-      borderColor: props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 11 },
+      borderColor: props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 12 },
     },
     xAxis: {
       type: 'time' as const,
       ...(xMin && xMax ? { min: xMin, max: xMax } : {}),
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { show: false },
     },
     yAxis: {
@@ -130,9 +130,9 @@ const option = computed(() => {
       name: '错误数/s',
       nameLocation: 'middle' as const,
       nameGap: 38,
-      nameTextStyle: { color: axisColor, fontSize: 10 },
+      nameTextStyle: { color: axisColor, fontSize: 11 },
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { lineStyle: { color: gridLine } },
     },
     // 隐藏的桶传空数组：堆叠图直接收缩；保留 BUCKET 数量稳定（避免 echarts 重建图）
@@ -157,14 +157,14 @@ const option = computed(() => {
         :tip="'核心问题（压力）：找崩溃点 + 错误类型转移诊断（4xx → 5xx → connect refused 三段递进）\n\n判读条件：\n· 全段平稳 4xx → 业务参数错，跟压力无关，先修脚本\n· 4xx → 5xx 爆增 → 应用层挂了（OOM / panic / 死锁）\n· 5xx → connect_error 转移 → 实例已被 LB 摘掉，整片挂\n· 单 timeout 飙升 → 数据库 / 下游慢，没真正挂\n· assertion 高 → 业务结果不符（不是性能错，是结果错）'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           错误类型堆叠（按秒）
         </span>
       </HoverTip>
       <div
-        class="text-[10.5px] tabular-nums flex items-center gap-2 flex-nowrap justify-end overflow-x-auto no-scrollbar"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+        class="text-tiny tabular-nums flex items-center gap-2 flex-nowrap justify-end overflow-x-auto no-scrollbar"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
       >
         <span
           v-for="b in BUCKETS"
@@ -188,8 +188,8 @@ const option = computed(() => {
       />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >
         {{ runId ? '尚未出现错误样本' : '未启动 run' }}
       </div>

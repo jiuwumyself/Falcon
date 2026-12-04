@@ -114,24 +114,24 @@ function fmtDuration(ms: number): string {
       class="rounded-xl p-3"
       :style="{
         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
       }"
     >
       <div class="flex items-center gap-2 mb-2">
         <Activity :size="13" color="#10b981" />
-        <span class="text-[12px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">运行情况</span>
-        <span v-if="run" class="text-[10px] ml-auto"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)' }">
+        <span class="text-body" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">运行情况</span>
+        <span v-if="run" class="text-tiny ml-auto"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.62)' }">
           {{ run.status }} · run_id {{ run.run_id }}
         </span>
       </div>
 
-      <p v-if="timelineError" class="text-[11px] text-red-500 flex items-center gap-1 mb-2">
+      <p v-if="timelineError" class="text-caption text-red-500 flex items-center gap-1 mb-2">
         <AlertCircle :size="11" /> {{ timelineError }}
       </p>
 
-      <div v-if="!timeline || !timeline.phases.length" class="text-[11px] py-3 text-center"
-           :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <div v-if="!timeline || !timeline.phases.length" class="text-caption py-3 text-center"
+           :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         暂无运行数据。启动 run 后此处显示甘特时间轴。
       </div>
 
@@ -141,7 +141,7 @@ function fmtDuration(ms: number): string {
           <div
             v-for="p in timeline.phases"
             :key="p.name"
-            class="flex items-center justify-center text-[9px] text-white truncate px-1"
+            class="flex items-center justify-center text-micro text-white truncate px-1"
             :style="{
               width: pctWidth(p),
               background: PHASE_COLORS[p.name] || '#6b7280',
@@ -155,13 +155,13 @@ function fmtDuration(ms: number): string {
         <div class="grid grid-cols-4 gap-2 mt-2">
           <div v-for="p in timeline.phases" :key="`d-${p.name}`"
                class="flex flex-col">
-            <span class="text-[10px]"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)' }">
+            <span class="text-tiny"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
               <span class="inline-block w-2 h-2 rounded mr-1"
                     :style="{ background: PHASE_COLORS[p.name] || '#6b7280' }" />
               {{ p.label }}
             </span>
-            <span class="text-[12px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+            <span class="text-body" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
               {{ fmtDuration(p.end - p.start) }}
             </span>
           </div>
@@ -174,23 +174,23 @@ function fmtDuration(ms: number): string {
       class="rounded-xl p-3"
       :style="{
         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
       }"
     >
       <div class="flex items-center gap-2 mb-2">
         <Server :size="13" color="#3b82f6" />
-        <span class="text-[12px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">服务情况</span>
-        <span v-if="task.service_names?.length" class="text-[10px] ml-auto"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)' }">
+        <span class="text-body" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">服务情况</span>
+        <span v-if="task.service_names?.length" class="text-tiny ml-auto"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.62)' }">
           已绑定：{{ task.service_names.join(' · ') }}
         </span>
       </div>
-      <p v-if="!task.service_names?.length" class="text-[11px] py-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <p v-if="!task.service_names?.length" class="text-caption py-3 text-center"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         请在 Step 2 选择服务。
       </p>
-      <p v-else-if="!servicePanels.length" class="text-[11px] py-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <p v-else-if="!servicePanels.length" class="text-caption py-3 text-center"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         所选服务未配置「服务」类 Grafana 面板。
       </p>
       <GrafanaPanelViewer
@@ -207,19 +207,19 @@ function fmtDuration(ms: number): string {
       class="rounded-xl p-3"
       :style="{
         background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
       }"
     >
       <div class="flex items-center gap-2 mb-2">
         <GitBranch :size="13" color="#a78bfa" />
-        <span class="text-[12px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">链路情况</span>
+        <span class="text-body" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">链路情况</span>
       </div>
-      <p v-if="!task.service_names?.length" class="text-[11px] py-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <p v-if="!task.service_names?.length" class="text-caption py-3 text-center"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         请在 Step 2 选择服务。
       </p>
-      <p v-else-if="!tracePanels.length" class="text-[11px] py-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <p v-else-if="!tracePanels.length" class="text-caption py-3 text-center"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         所选服务未配置「链路」类 Grafana 面板。
       </p>
       <GrafanaPanelViewer

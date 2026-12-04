@@ -259,8 +259,8 @@ const stripeColor = computed(() =>
 
 const toolbarBtnStyle = computed(() => ({
   background: props.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.03)',
-  color: props.isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.65)',
-  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+  color: props.isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.77)',
+  border: `1px solid ${props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
 }))
 </script>
 
@@ -299,7 +299,7 @@ const toolbarBtnStyle = computed(() => ({
         >
           <ChevronRight
             :size="14"
-            :color="isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.4)'"
+            :color="isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.58)'"
           />
         </Motion>
       </button>
@@ -325,7 +325,7 @@ const toolbarBtnStyle = computed(() => ({
         v-if="isEditingName"
         ref="nameInput"
         v-model="editNameValue"
-        class="text-[13px] px-1 py-0 rounded-sm outline-none min-w-[120px]"
+        class="text-body px-1 py-0 rounded-sm outline-none min-w-[120px]"
         :style="{
           background: isDark ? 'rgba(59,130,246,0.1)' : 'rgba(59,130,246,0.08)',
           border: `1px solid ${isDark ? 'rgba(59,130,246,0.45)' : 'rgba(59,130,246,0.4)'}`,
@@ -338,12 +338,12 @@ const toolbarBtnStyle = computed(() => ({
       />
       <span
         v-else
-        class="text-[13px] truncate select-none"
+        class="text-body truncate select-none"
         :class="!isRootTestPlan && isEditable ? 'cursor-pointer hover:underline' : !isRootTestPlan ? 'cursor-text' : ''"
         :style="{
           color: isThreadGroup && node.enabled
-            ? (isDark ? '#ffffff' : '#0a0a0a')
-            : (isDark ? 'rgba(255,255,255,0.78)' : 'rgba(0,0,0,0.72)'),
+            ? (isDark ? '#ffffff' : '#0D0F14')
+            : (isDark ? 'rgba(255,255,255,0.9)' : 'rgba(0,0,0,0.81)'),
           fontWeight: isThreadGroup && node.enabled ? 600 : 400,
         }"
         :title="!isRootTestPlan ? (isEditable ? '点击编辑 / 双击改名' : '双击改名') : undefined"
@@ -355,8 +355,8 @@ const toolbarBtnStyle = computed(() => ({
 
       <!-- tag (muted mono) -->
       <span
-        class="text-[11px] font-mono truncate"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="text-caption font-mono truncate"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >
         {{ node.tag }}
       </span>
@@ -372,23 +372,23 @@ const toolbarBtnStyle = computed(() => ({
             <Search
               :size="12"
               class="absolute left-2 top-1/2 -translate-y-1/2 pointer-events-none"
-              :color="isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'"
+              :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'"
             />
             <input
               v-if="ctx"
               v-model="ctx.searchQuery.value"
               type="text"
               placeholder="搜索组件..."
-              class="w-[180px] pl-7 pr-2 py-1 rounded-md text-[12px] outline-none"
+              class="w-[180px] pl-7 pr-2 py-1 rounded-md text-body outline-none"
               :style="{
                 background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
-                border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+                border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                 color: isDark ? '#fff' : '#1a1a2e',
               }"
             />
           </div>
           <button
-            class="px-2 py-1 rounded-md text-[11px] flex items-center gap-1 cursor-pointer"
+            class="px-2 py-1 rounded-md text-caption flex items-center gap-1 cursor-pointer"
             :style="toolbarBtnStyle"
             @click="fireExpandAll"
           >
@@ -396,7 +396,7 @@ const toolbarBtnStyle = computed(() => ({
             全部展开
           </button>
           <button
-            class="px-2 py-1 rounded-md text-[11px] flex items-center gap-1 cursor-pointer"
+            class="px-2 py-1 rounded-md text-caption flex items-center gap-1 cursor-pointer"
             :style="toolbarBtnStyle"
             @click="fireCollapseAll"
           >
@@ -420,13 +420,13 @@ const toolbarBtnStyle = computed(() => ({
             class="w-7 h-5 rounded-md flex items-center justify-center flex-shrink-0 mr-1.5 transition-colors"
             :title="csvBinding ? `当前 CSV: ${csvBinding.filename}（点击替换）` : '上传 CSV 参数化文件'"
             :style="{
-              background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+              background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
               cursor: csvUploading ? 'wait' : 'pointer',
               opacity: csvUploading ? 0.6 : 1,
               color: csvBinding
                 ? '#10b981'
-                : isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
+                : isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)',
             }"
             :disabled="csvUploading"
             @click="csvInput?.click()"
@@ -448,11 +448,11 @@ const toolbarBtnStyle = computed(() => ({
             class="w-7 h-5 rounded-md flex items-center justify-center flex-shrink-0 mr-1.5 transition-colors"
             title="上传 JAR 到 JMeter lib/ext/"
             :style="{
-              background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)',
-              border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+              background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
+              border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
               cursor: jarUploading ? 'wait' : 'pointer',
               opacity: jarUploading ? 0.6 : 1,
-              color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)',
+              color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)',
             }"
             :disabled="jarUploading"
             @click.stop="jarInput?.click()"
@@ -485,7 +485,7 @@ const toolbarBtnStyle = computed(() => ({
             class="absolute top-[2px] w-4 h-4 rounded-full bg-white transition-all duration-200"
             :style="{
               left: node.enabled ? '18px' : '2px',
-              boxShadow: '0 1px 3px rgba(0,0,0,0.25)',
+              boxShadow: '0 1px 3px rgba(0,0,0,0.45)',
             }"
           />
         </button>

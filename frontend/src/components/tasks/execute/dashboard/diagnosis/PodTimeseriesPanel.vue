@@ -68,25 +68,25 @@ const fmt = (v: number) => (v >= 100 ? v.toFixed(0) : v.toFixed(1))
 
 <template>
   <div class="rounded-xl p-3" :style="{
-    background: dim2('rgba(255,255,255,0.6)', 'rgba(255,255,255,0.02)'),
-    border: `1px solid ${dim2('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.06)')}`,
+    background: dim2('rgba(255,255,255,0.8)', 'rgba(255,255,255,0.02)'),
+    border: `1px solid ${dim2('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.08)')}`,
   }">
     <div class="flex items-center gap-2 mb-2 flex-wrap">
-      <span class="text-[13px] font-medium" :style="{ color: dim2('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.75)') }">Pod 时序</span>
-      <span class="text-[10px] px-1.5 py-0.5 rounded-md" :style="{ color: '#0f6e56', background: dim2('#e1f5ee', 'rgba(16,185,129,0.12)') }">Prometheus</span>
+      <span class="text-body font-medium" :style="{ color: dim2('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.88)') }">Pod 时序</span>
+      <span class="text-tiny px-1.5 py-0.5 rounded-md" :style="{ color: '#0f6e56', background: dim2('#e1f5ee', 'rgba(16,185,129,0.12)') }">Prometheus</span>
       <Loader v-if="loading" :size="11" class="animate-spin opacity-60" />
       <span class="flex-1" />
       <button v-for="d in DIMS" :key="d.id"
-              class="inline-flex items-center gap-1 text-[12px] px-2.5 py-1 rounded-md transition"
+              class="inline-flex items-center gap-1 text-body px-2.5 py-1 rounded-md transition"
               :style="{
-                background: dim === d.id ? dim2('rgba(0,0,0,0.06)', 'rgba(255,255,255,0.1)') : 'transparent',
-                color: dim === d.id ? dim2('#1a1a2e', '#fff') : dim2('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.5)'),
+                background: dim === d.id ? dim2('rgba(0,0,0,0.08)', 'rgba(255,255,255,0.1)') : 'transparent',
+                color: dim === d.id ? dim2('#1a1a2e', '#fff') : dim2('rgba(0,0,0,0.66)', 'rgba(255,255,255,0.72)'),
               }"
               @click="dim = d.id">
         <component :is="d.icon" :size="13" />{{ d.label }}
       </button>
       <button class="inline-flex items-center justify-center w-7 h-7 rounded-md transition ml-1"
-              :style="{ color: dim2('rgba(0,0,0,0.5)', 'rgba(255,255,255,0.5)') }"
+              :style="{ color: dim2('rgba(0,0,0,0.66)', 'rgba(255,255,255,0.72)') }"
               title="展开：同时看 CPU/内存/网络/磁盘" @click="showAll = true">
         <Maximize2 :size="14" />
       </button>
@@ -95,16 +95,16 @@ const fmt = (v: number) => (v >= 100 ? v.toFixed(0) : v.toFixed(1))
     <div class="flex gap-3 items-stretch">
       <div class="flex-1 min-w-0">
         <VChart v-if="series.length" :option="option" autoresize style="width:100%;height:150px" />
-        <p v-else class="text-[11px] py-10 text-center" :style="{ color: dim2('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+        <p v-else class="text-caption py-10 text-center" :style="{ color: dim2('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
           无 {{ DIMS.find(d => d.id === dim)?.label }} 数据
         </p>
       </div>
-      <div class="w-[150px] flex-shrink-0 text-[11px] tabular-nums">
-        <div class="flex text-[10px] mb-1" :style="{ color: dim2('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">
+      <div class="w-[150px] flex-shrink-0 text-caption tabular-nums">
+        <div class="flex text-tiny mb-1" :style="{ color: dim2('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">
           <span class="flex-1" /><span class="w-10 text-right">Mean</span><span class="w-10 text-right">Max</span>
         </div>
         <div v-for="r in rows" :key="r.full" class="flex items-center mb-1" :title="r.full"
-             :style="{ color: dim2('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.85)') }">
+             :style="{ color: dim2('rgba(0,0,0,0.86)', 'rgba(255,255,255,0.92)') }">
           <span class="w-2 h-2 rounded-full mr-1.5 flex-shrink-0" :style="{ background: r.color }" />
           <span class="flex-1 truncate">{{ r.name }}</span>
           <span class="w-10 text-right">{{ fmt(r.mean) }}</span>
@@ -116,29 +116,29 @@ const fmt = (v: number) => (v >= 100 ? v.toFixed(0) : v.toFixed(1))
     <!-- 扩展弹窗：2×2 同时看四个维度 -->
     <Teleport to="body">
       <div v-if="showAll" class="fixed inset-0 z-[60] flex items-center justify-center p-4 sm:p-8"
-           style="background:rgba(0,0,0,0.55)" @click.self="showAll = false">
+           style="background:rgba(0,0,0,0.7)" @click.self="showAll = false">
         <div class="rounded-2xl w-full max-w-5xl max-h-[90vh] overflow-y-auto p-5"
-             :style="{ background: dim2('#ffffff', '#0f1622'), border: `1px solid ${dim2('rgba(0,0,0,0.08)','rgba(255,255,255,0.1)')}` }">
+             :style="{ background: dim2('#ffffff', '#0f1622'), border: `1px solid ${dim2('rgba(0,0,0,0.1)','rgba(255,255,255,0.1)')}` }">
           <div class="flex items-center gap-2 mb-3">
             <span class="text-[14px] font-medium" :style="{ color: dim2('#1a1a2e', '#fff') }">Pod 时序 · 全部维度</span>
-            <span class="text-[10px] px-1.5 py-0.5 rounded-md" :style="{ color: '#0f6e56', background: dim2('#e1f5ee', 'rgba(16,185,129,0.12)') }">Prometheus</span>
+            <span class="text-tiny px-1.5 py-0.5 rounded-md" :style="{ color: '#0f6e56', background: dim2('#e1f5ee', 'rgba(16,185,129,0.12)') }">Prometheus</span>
             <span class="flex-1" />
             <button class="w-7 h-7 rounded-md inline-flex items-center justify-center"
-                    :style="{ color: dim2('rgba(0,0,0,0.55)', 'rgba(255,255,255,0.6)') }" @click="showAll = false">
+                    :style="{ color: dim2('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.8)') }" @click="showAll = false">
               <X :size="18" />
             </button>
           </div>
           <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
             <div v-for="p in allPanels" :key="p.id" class="rounded-xl p-3"
-                 :style="{ background: dim2('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.03)'), border: `1px solid ${dim2('rgba(0,0,0,0.05)','rgba(255,255,255,0.06)')}` }">
-              <div class="flex items-center gap-1.5 mb-2" :style="{ color: dim2('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.78)') }">
-                <component :is="p.icon" :size="14" /><span class="text-[12px] font-medium">{{ p.label }}</span>
+                 :style="{ background: dim2('rgba(0,0,0,0.02)', 'rgba(255,255,255,0.03)'), border: `1px solid ${dim2('rgba(0,0,0,0.05)','rgba(255,255,255,0.08)')}` }">
+              <div class="flex items-center gap-1.5 mb-2" :style="{ color: dim2('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.9)') }">
+                <component :is="p.icon" :size="14" /><span class="text-body font-medium">{{ p.label }}</span>
               </div>
               <VChart v-if="p.series.length" :option="p.option" autoresize style="width:100%;height:230px" />
-              <p v-else class="text-[11px] py-12 text-center" :style="{ color: dim2('rgba(0,0,0,0.4)', 'rgba(255,255,255,0.4)') }">无 {{ p.label }} 数据</p>
-              <div v-if="p.rows.length" class="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-[10px] tabular-nums">
+              <p v-else class="text-caption py-12 text-center" :style="{ color: dim2('rgba(0,0,0,0.58)', 'rgba(255,255,255,0.64)') }">无 {{ p.label }} 数据</p>
+              <div v-if="p.rows.length" class="flex flex-wrap gap-x-3 gap-y-0.5 mt-1.5 text-tiny tabular-nums">
                 <span v-for="r in p.rows" :key="r.full" class="inline-flex items-center" :title="r.full"
-                      :style="{ color: dim2('rgba(0,0,0,0.7)', 'rgba(255,255,255,0.7)') }">
+                      :style="{ color: dim2('rgba(0,0,0,0.8)', 'rgba(255,255,255,0.86)') }">
                   <span class="w-2 h-2 rounded-full mr-1" :style="{ background: r.color }" />
                   {{ r.name }} · {{ fmt(r.mean) }}/{{ fmt(r.max) }}{{ p.unit.trim() || '' }}
                 </span>

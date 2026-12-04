@@ -93,14 +93,14 @@ watch(chartRef, (v) => {
         :tip="'核心问题：JMeter 实际打出的并发(实线)有没有跟上计划(虚线)？\n\n判读条件：\n· 实测(实线)来自 JTL 的 allThreads/grpThreads 每秒峰值——真实活跃线程数\n· 计划(虚线)按线程组配置算的目标曲线，全程当参照基准\n· 实测 < 计划 → 压力机线程起不来 / 系统拖慢到要堆线程(ArrivalsTG)\n· baseline/soak 应该是水平直线、load/stress 阶梯爬升、spike 单峰\n· 运行早期实测还在从 JTL 长出来，只见计划虚线属正常'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           并发数
         </span>
       </HoverTip>
       <div
-        class="text-[10.5px] tabular-nums"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+        class="text-tiny tabular-nums"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
       >
         {{ hasReal ? '实测' : '计划' }} 当前 {{ Math.round(current) }} · 峰值 {{ Math.round(peak) }}
       </div>

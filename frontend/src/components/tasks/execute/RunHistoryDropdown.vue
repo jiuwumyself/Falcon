@@ -89,7 +89,7 @@ function scenarioPillStyle(r: TaskRun): Record<string, string> {
   const c = scenarioColInfo(r).color
   return c
     ? { background: `${c}1f`, color: c }
-    : { color: props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }
+    : { color: props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }
 }
 function plannedVuOf(r: TaskRun): number {
   // snapshot 算 sum(per-TG planned)；snapshot 空（旧 run）退回 r.virtual_users。
@@ -154,10 +154,10 @@ async function onDeleteRun(r: TaskRun) {
 <template>
   <div v-if="runs.length" ref="btnRef" data-history-dropdown>
     <button
-      class="flex items-center gap-1.5 px-3 py-2 text-[12px] cursor-pointer flex-shrink-0 transition-colors"
+      class="flex items-center gap-1.5 px-3 py-2 text-body cursor-pointer flex-shrink-0 transition-colors"
       :style="{ color: historyOpen
         ? (isDark ? '#fff' : '#1a1a2e')
-        : (isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)') }"
+        : (isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)') }"
       :title="`历史 ${runs.length} 次运行`"
       @click.stop="toggleHistory"
     >
@@ -187,19 +187,19 @@ async function onDeleteRun(r: TaskRun) {
           class="sticky top-0 z-10"
           :style="{
             background: isDark ? 'rgba(20,20,26,0.96)' : 'rgba(255,255,255,0.98)',
-            borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.06)'}`,
+            borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.07)' : 'rgba(0,0,0,0.08)'}`,
           }"
         >
           <div
-            class="px-3 pt-2 pb-1 text-[11px] font-medium flex items-center gap-1.5"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.65)' }"
+            class="px-3 pt-2 pb-1 text-caption font-medium flex items-center gap-1.5"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.77)' }"
           >
             <History :size="12" /> 运行历史
             <span class="opacity-50">· {{ runs.length }} 次</span>
           </div>
           <div
-            class="grid items-center gap-2 px-3 pb-1.5 text-[9.5px] uppercase tracking-wider"
-            :style="{ gridTemplateColumns: HISTORY_GRID, color: isDark ? 'rgba(255,255,255,0.38)' : 'rgba(0,0,0,0.38)' }"
+            class="grid items-center gap-2 px-3 pb-1.5 text-micro uppercase tracking-wider"
+            :style="{ gridTemplateColumns: HISTORY_GRID, color: isDark ? 'rgba(255,255,255,0.62)' : 'rgba(0,0,0,0.57)' }"
           >
             <span>状态</span>
             <span>时间</span>
@@ -218,7 +218,7 @@ async function onDeleteRun(r: TaskRun) {
           <div
             v-for="r in runs"
             :key="r.run_id"
-            class="grid items-center gap-2 px-3 py-2 text-[11.5px] transition-colors hover:bg-black/[0.035] dark:hover:bg-white/[0.05]"
+            class="grid items-center gap-2 px-3 py-2 text-caption transition-colors hover:bg-black/[0.035] dark:hover:bg-white/[0.05]"
             :style="{
               gridTemplateColumns: HISTORY_GRID,
               background: r.run_id === selectedRun?.run_id
@@ -229,7 +229,7 @@ async function onDeleteRun(r: TaskRun) {
           >
             <!-- 状态 -->
             <span
-              class="px-1.5 py-0.5 rounded-full text-[10px] whitespace-nowrap truncate justify-self-start"
+              class="px-1.5 py-0.5 rounded-full text-tiny whitespace-nowrap truncate justify-self-start"
               :style="{
                 background: `${STATUS_META[r.status]?.color || '#6b7280'}1f`,
                 color: STATUS_META[r.status]?.color || '#6b7280',
@@ -243,23 +243,23 @@ async function onDeleteRun(r: TaskRun) {
               :style="{
                 color: r.run_id === selectedRun?.run_id
                   ? (isDark ? '#93c5fd' : '#2563eb')
-                  : (isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.8)'),
+                  : (isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.86)'),
               }"
               @click="selectRun(r.run_id)"
             >{{ fmtRunTitle(r) }}</span>
 
             <!-- 时长 -->
-            <span class="text-[10.5px] tabular-nums truncate"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+            <span class="text-tiny tabular-nums truncate"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
                   title="执行时长（结束 - 开始）">{{ durationLabel(r) }}</span>
 
             <!-- VU -->
-            <span class="text-[10.5px] tabular-nums"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+            <span class="text-tiny tabular-nums"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
                   title="启动时快照的总计划线程数（按各 TG 配置求和）">{{ plannedVuOf(r) }}</span>
 
             <!-- 成功率 -->
-            <span class="text-[10.5px] tabular-nums" :style="{ color: successColor(r) }"
+            <span class="text-tiny tabular-nums" :style="{ color: successColor(r) }"
                   title="成功率 = 100 - error_rate">{{ successRate(r).toFixed(0) }}%</span>
 
             <!-- 场景 pill（+ 多 TG hover 明细）-->
@@ -269,26 +269,26 @@ async function onDeleteRun(r: TaskRun) {
               @mouseleave="hoveredRunId = null"
             >
               <span
-                class="px-1.5 py-0.5 rounded-full text-[10px] whitespace-nowrap"
+                class="px-1.5 py-0.5 rounded-full text-tiny whitespace-nowrap"
                 :class="(r.thread_groups_config_snapshot?.length || 0) > 1 ? 'cursor-help' : 'cursor-default'"
                 :style="scenarioPillStyle(r)"
               >{{ scenarioColInfo(r).label }}</span>
               <div
                 v-if="hoveredRunId === r.run_id && (r.thread_groups_config_snapshot?.length || 0) > 1"
-                class="absolute left-0 top-full mt-1 px-2 py-1.5 rounded-lg shadow-lg z-30 min-w-[200px] text-[11px]"
+                class="absolute left-0 top-full mt-1 px-2 py-1.5 rounded-lg shadow-lg z-30 min-w-[200px] text-caption"
                 :style="{
                   background: isDark ? 'rgba(20,20,30,0.97)' : 'rgba(255,255,255,0.98)',
-                  border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+                  border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
                   backdropFilter: 'blur(20px)',
                 }"
               >
-                <div class="text-[10px] uppercase tracking-wider mb-1.5"
-                     :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">该 run 跑时 TG 快照</div>
+                <div class="text-tiny uppercase tracking-wider mb-1.5"
+                     :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">该 run 跑时 TG 快照</div>
                 <div v-for="(cfg, i) in r.thread_groups_config_snapshot" :key="i"
                      class="flex items-center gap-1.5 py-0.5">
                   <span class="w-1.5 h-1.5 rounded-full flex-shrink-0" :style="{ background: scenarioOf(cfg).color }" />
-                  <span :style="{ color: isDark ? 'rgba(255,255,255,0.85)' : 'rgba(0,0,0,0.75)' }">{{ scenarioOf(cfg).label }}</span>
-                  <span class="ml-auto font-mono text-[10px] opacity-50">{{ cfg.path }}</span>
+                  <span :style="{ color: isDark ? 'rgba(255,255,255,0.92)' : 'rgba(0,0,0,0.83)' }">{{ scenarioOf(cfg).label }}</span>
+                  <span class="ml-auto font-mono text-tiny opacity-50">{{ cfg.path }}</span>
                 </div>
               </div>
             </span>
@@ -304,7 +304,7 @@ async function onDeleteRun(r: TaskRun) {
               @click.stop="onToggleBaseline(r)"
             >
               <Star :size="13"
-                    :color="r.is_baseline ? '#f59e0b' : (isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.28)')"
+                    :color="r.is_baseline ? '#f59e0b' : (isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.28)')"
                     :fill="r.is_baseline ? '#f59e0b' : 'none'" />
             </button>
 
@@ -313,7 +313,7 @@ async function onDeleteRun(r: TaskRun) {
               class="w-3.5 h-3.5 rounded border flex items-center justify-center cursor-pointer mx-auto"
               :style="{
                 background: r.keep ? '#3b82f6' : 'transparent',
-                borderColor: r.keep ? '#3b82f6' : (isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.3)'),
+                borderColor: r.keep ? '#3b82f6' : (isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.5)'),
                 opacity: togglingRunId === r.run_id ? 0.5 : 1,
               }"
               :title="r.keep ? '已记录（不会被自动清理）' : '记录此 run 数据（否则约 30 天后自动清理目录）'"

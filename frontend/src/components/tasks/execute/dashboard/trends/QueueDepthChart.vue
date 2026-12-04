@@ -23,8 +23,8 @@ const peak = computed(() => props.depth.reduce((m, [, v]) => (v > m ? v : m), 0)
 const hasData = computed(() => props.depth.some(([, v]) => v > 0))
 
 const option = computed(() => {
-  const axisC = props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'
-  const gridLine = props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  const axisC = props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'
+  const gridLine = props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
   const xMin = props.xRange?.[0]
   const xMax = props.xRange?.[1]
   return {
@@ -32,15 +32,15 @@ const option = computed(() => {
     tooltip: {
       trigger: 'axis' as const,
       backgroundColor: props.isDark ? 'rgba(20,20,22,0.92)' : 'rgba(255,255,255,0.95)',
-      borderColor: props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 11 },
+      borderColor: props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 12 },
       valueFormatter: (v: any) => `${Math.round(v)} 待处理`,
     },
     xAxis: {
       type: 'time' as const,
       ...(xMin && xMax ? { min: xMin, max: xMax } : {}),
       axisLine: { lineStyle: { color: axisC } },
-      axisLabel: { color: axisC, fontSize: 10 },
+      axisLabel: { color: axisC, fontSize: 11 },
       splitLine: { show: false },
     },
     yAxis: {
@@ -49,9 +49,9 @@ const option = computed(() => {
       nameLocation: 'middle' as const,
       nameGap: 36,
       min: 0,
-      nameTextStyle: { color: axisC, fontSize: 10 },
+      nameTextStyle: { color: axisC, fontSize: 11 },
       axisLine: { show: false },
-      axisLabel: { color: axisC, fontSize: 10 },
+      axisLabel: { color: axisC, fontSize: 11 },
       splitLine: { lineStyle: { color: gridLine } },
     },
     series: [
@@ -74,11 +74,11 @@ const option = computed(() => {
         :tip="'核心问题（峰值）：突刺打进来，请求有没有在队列里堆积？多久排空？\n\n判读：\n· 几乎贴 0 → 处理能力扛得住突刺\n· 峰值飙高但峰后快速回 0 → 短暂排队，弹性 OK\n· 峰后迟迟不回落 → 系统没消化掉积压，可能雪崩\n\n（数据源：网关/服务端队列指标；当前 mock 占位）'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]" :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           请求队列积压深度
         </span>
       </HoverTip>
-      <span v-if="peak" class="text-[10.5px] tabular-nums" :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+      <span v-if="peak" class="text-tiny tabular-nums" :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
         峰值 {{ Math.round(peak) }}
       </span>
     </div>
@@ -86,8 +86,8 @@ const option = computed(() => {
       <VChart v-if="hasData" :option="option" autoresize style="width: 100%; height: 100%" />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >待接入服务端监控数据</div>
     </div>
   </div>

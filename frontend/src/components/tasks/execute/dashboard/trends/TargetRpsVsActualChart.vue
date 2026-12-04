@@ -44,8 +44,8 @@ const attainmentPct = computed(() => {
 const hasData = computed(() => props.rps.length > 0)
 
 const option = computed(() => {
-  const axisColor = props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'
-  const gridLine = props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  const axisColor = props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'
+  const gridLine = props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
   const xMin = props.xRange?.[0]
   const xMax = props.xRange?.[1]
   const series: any[] = [
@@ -71,7 +71,7 @@ const option = computed(() => {
         label: {
           formatter: `目标 ${props.targetRpsPerSec.toFixed(1)} RPS`,
           color: '#ef4444',
-          fontSize: 10,
+          fontSize: 11,
           position: 'insideEndTop',
         },
         data: [{ yAxis: props.targetRpsPerSec }],
@@ -83,19 +83,19 @@ const option = computed(() => {
     tooltip: {
       trigger: 'axis' as const,
       backgroundColor: props.isDark ? 'rgba(20,20,22,0.92)' : 'rgba(255,255,255,0.95)',
-      borderColor: props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 11 },
+      borderColor: props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 12 },
     },
     legend: {
       top: 0, right: 0, itemWidth: 10, itemHeight: 8, itemGap: 12,
-      textStyle: { color: axisColor, fontSize: 10 },
+      textStyle: { color: axisColor, fontSize: 11 },
       data: ['实际 RPS', '目标 RPS'],
     },
     xAxis: {
       type: 'time' as const,
       ...(xMin && xMax ? { min: xMin, max: xMax } : {}),
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { show: false },
     },
     yAxis: {
@@ -103,9 +103,9 @@ const option = computed(() => {
       name: 'RPS',
       nameLocation: 'middle' as const,
       nameGap: 38,
-      nameTextStyle: { color: axisColor, fontSize: 10 },
+      nameTextStyle: { color: axisColor, fontSize: 11 },
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { lineStyle: { color: gridLine } },
     },
     series,
@@ -113,7 +113,7 @@ const option = computed(() => {
 })
 
 function attainColor(pct: number | null): string {
-  if (pct === null) return props.isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'
+  if (pct === null) return props.isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'
   if (pct >= 95) return '#10b981'
   if (pct >= 80) return '#f59e0b'
   return '#ef4444'
@@ -127,14 +127,14 @@ function attainColor(pct: number | null): string {
         :tip="'核心问题（吞吐量）：要求 N RPS，系统给得动吗？延迟代价多少？\n\n判读条件：\n· 实际线锁在虚线上 → ✅ 目标达成，系统抵得住\n· 实际线一直低于虚线 → ❌ 系统是瓶颈，配合 LatencyChart 看 P99\n· ramp 期慢慢爬到目标 → 正常，检查 ramp_up 是否够长\n· 达成 ≥ 95%（绿）→ 健康；80-95%（黄）→ 紧张；< 80%（红）→ 不达标\n· 实际达成但 ConcurrencyChart 显示 JMeter 用超多 VU → 延迟代价高'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           目标 RPS vs 实际 RPS
         </span>
       </HoverTip>
       <div
-        class="text-[10.5px] tabular-nums"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+        class="text-tiny tabular-nums"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
       >
         <template v-if="targetRpsPerSec && targetRpsPerSec > 0">
           目标 {{ targetRpsPerSec.toFixed(1) }} · 实际均值 {{ actualMean.toFixed(1) }} ·
@@ -156,8 +156,8 @@ function attainColor(pct: number | null): string {
       />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >
         暂无数据
       </div>

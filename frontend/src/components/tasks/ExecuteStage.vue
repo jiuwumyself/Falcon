@@ -236,7 +236,7 @@ onUnmounted(stopPolling)
     <!-- 错误条 -->
     <div
       v-if="errorMessage"
-      class="rounded-lg px-3 py-2 text-[12.5px] flex-shrink-0"
+      class="rounded-lg px-3 py-2 text-body flex-shrink-0"
       :style="{
         background: 'rgba(239,68,68,0.1)',
         border: '1px solid rgba(239,68,68,0.25)',
@@ -250,7 +250,7 @@ onUnmounted(stopPolling)
          重新保存。banner 黄色（警告 ≠ 错误），点链接回 Step 2 -->
     <div
       v-if="task.config_stale"
-      class="rounded-lg px-3 py-2 text-[12.5px] flex-shrink-0 flex items-start gap-2"
+      class="rounded-lg px-3 py-2 text-body flex-shrink-0 flex items-start gap-2"
       :style="{
         background: 'rgba(245,158,11,0.1)',
         border: '1px solid rgba(245,158,11,0.28)',
@@ -260,7 +260,7 @@ onUnmounted(stopPolling)
       <AlertTriangle :size="14" class="mt-0.5 flex-shrink-0" />
       <div class="flex-1">
         <div class="font-medium mb-0.5">线程组配置已过期，无法开始</div>
-        <div class="text-[11.5px] opacity-90">
+        <div class="text-caption opacity-90">
           你在 Step 1 改过线程组的启用状态或类型，但 Step 2 保存的还是旧版本。
           <a
             class="underline cursor-pointer ml-1"
@@ -287,7 +287,7 @@ onUnmounted(stopPolling)
     <!-- 终态失败原因（run.error_message 在终态非空时显示，比 jmeter.log 更直白） -->
     <div
       v-if="selectedRun && (['failed','timeout','pre_check_failed'].includes(selectedRun.status)) && selectedRun.error_message"
-      class="rounded-lg px-3 py-2 text-[12px] flex-shrink-0"
+      class="rounded-lg px-3 py-2 text-body flex-shrink-0"
       :style="{
         background: 'rgba(239,68,68,0.08)',
         border: '1px solid rgba(239,68,68,0.22)',
@@ -325,12 +325,12 @@ onUnmounted(stopPolling)
     <Teleport to="body">
       <div
         v-if="showConfigToast"
-        class="fixed left-1/2 top-4 -translate-x-1/2 z-[1100] flex items-start gap-2 px-3.5 py-2.5 rounded-xl text-[12px] max-w-[540px] backdrop-blur-xl"
+        class="fixed left-1/2 top-4 -translate-x-1/2 z-[1100] flex items-start gap-2 px-3.5 py-2.5 rounded-xl text-body max-w-[540px] backdrop-blur-xl"
         :style="{
           background: isDark ? 'rgba(42,32,12,0.95)' : 'rgba(255,247,237,0.98)',
           border: '1px solid rgba(245,158,11,0.45)',
           color: isDark ? '#fcd34d' : '#92400e',
-          boxShadow: '0 12px 32px rgba(0,0,0,0.25)',
+          boxShadow: '0 12px 32px rgba(0,0,0,0.45)',
         }"
       >
         <AlertTriangle :size="15" color="#f59e0b" class="flex-shrink-0 mt-px" />

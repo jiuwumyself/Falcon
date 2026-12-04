@@ -72,8 +72,8 @@ const option = computed(() => {
   // 压力梯度模式：[VU, RPS, ts]；恒定并发模式：[ts, RPS, ts]
   const data = pts.map((p) => flat ? [p.ts, p.rps, p.ts] : [p.vu, p.rps, p.ts])
   const [tsMin, tsMax] = tsRange.value
-  const axisColor = props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'
-  const gridLine = props.isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'
+  const axisColor = props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'
+  const gridLine = props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
   return {
     grid: { left: 50, right: 18, top: 18, bottom: 38 },
     tooltip: {
@@ -92,8 +92,8 @@ const option = computed(() => {
         return `${hh}:${mm}:${ss}<br/>并发 ${vu} VU<br/>吞吐 ${rps.toFixed(1)} req/s`
       },
       backgroundColor: props.isDark ? 'rgba(20,20,22,0.92)' : 'rgba(255,255,255,0.95)',
-      borderColor: props.isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
-      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 11 },
+      borderColor: props.isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
+      textStyle: { color: props.isDark ? '#fff' : '#000', fontSize: 12 },
     },
     visualMap: {
       show: false,
@@ -112,9 +112,9 @@ const option = computed(() => {
           name: '时间',
           nameLocation: 'middle' as const,
           nameGap: 24,
-          nameTextStyle: { color: axisColor, fontSize: 10 },
+          nameTextStyle: { color: axisColor, fontSize: 11 },
           axisLine: { lineStyle: { color: axisColor } },
-          axisLabel: { color: axisColor, fontSize: 10 },
+          axisLabel: { color: axisColor, fontSize: 11 },
           splitLine: { show: false },
         }
       : {
@@ -122,9 +122,9 @@ const option = computed(() => {
           name: '并发 VU',
           nameLocation: 'middle' as const,
           nameGap: 24,
-          nameTextStyle: { color: axisColor, fontSize: 10 },
+          nameTextStyle: { color: axisColor, fontSize: 11 },
           axisLine: { lineStyle: { color: axisColor } },
-          axisLabel: { color: axisColor, fontSize: 10 },
+          axisLabel: { color: axisColor, fontSize: 11 },
           splitLine: { lineStyle: { color: gridLine } },
         },
     yAxis: {
@@ -132,9 +132,9 @@ const option = computed(() => {
       name: 'RPS',
       nameLocation: 'middle' as const,
       nameGap: 38,
-      nameTextStyle: { color: axisColor, fontSize: 10 },
+      nameTextStyle: { color: axisColor, fontSize: 11 },
       axisLine: { lineStyle: { color: axisColor } },
-      axisLabel: { color: axisColor, fontSize: 10 },
+      axisLabel: { color: axisColor, fontSize: 11 },
       splitLine: { lineStyle: { color: gridLine } },
     },
     series: (() => {
@@ -157,7 +157,7 @@ const option = computed(() => {
               label: {
                 formatter: `拐点 ≈ ${kneeVu} VU`,
                 color: '#ef4444',
-                fontSize: 10,
+                fontSize: 11,
                 position: 'insideEndTop' as const,
               },
               data: [{ xAxis: kneeVu }],
@@ -338,18 +338,18 @@ const titleTooltip = computed(() => {
   <div class="flex flex-col h-full">
     <div class="flex items-center justify-between px-1 mb-1">
       <HoverTip :tip="titleTooltip" :is-dark="isDark">
-        <span class="text-[11.5px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           {{ summary?.isFlatVu ? 'RPS 抖动（并发恒定）' : '并发-吞吐关系' }}
         </span>
       </HoverTip>
       <div
         v-if="summary"
-        class="text-[10.5px] tabular-nums"
+        class="text-tiny tabular-nums"
         :style="{
           color: summary.degraded
             ? '#ef4444'
-            : (isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'),
+            : (isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'),
         }"
       >
         <template v-if="summary.isFlatVu">
@@ -383,8 +383,8 @@ const titleTooltip = computed(() => {
       />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >
         暂无数据
       </div>

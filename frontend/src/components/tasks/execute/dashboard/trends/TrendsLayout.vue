@@ -376,16 +376,16 @@ function toggleSampler(name: string) {
 
 // 副区块（小图 / 错误表）：标准玻璃感
 const sectionStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.6)',
+  background: props.isDark ? 'rgba(255,255,255,0.02)' : 'rgba(255,255,255,0.8)',
   border: props.isDark
-    ? '1px solid rgba(255,255,255,0.06)'
-    : '1px solid rgba(0,0,0,0.06)',
+    ? '1px solid rgba(255,255,255,0.08)'
+    : '1px solid rgba(0,0,0,0.08)',
 }))
 
 // 主区块（RPS / RT / Net 三大曲线）：用更亮背景 + 更大内边距表达主次（不加边框/阴影）
 // Tufte 第一原则：用空间和字号表达主次，不用线条（避免 chartjunk）
 const heroStyle = computed(() => ({
-  background: props.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.78)',
+  background: props.isDark ? 'rgba(255,255,255,0.03)' : 'rgba(255,255,255,0.9)',
 }))
 </script>
 
@@ -414,10 +414,10 @@ const heroStyle = computed(() => ({
         <!-- 🎭 mock 预览开关（真实数据源接入前临时用，纯前端编造数据）-->
         <button
           type="button"
-          class="flex-shrink-0 self-center text-[10.5px] px-2 py-0.5 rounded-full cursor-pointer transition-colors"
+          class="flex-shrink-0 self-center text-tiny px-2 py-0.5 rounded-full cursor-pointer transition-colors"
           :style="{
             background: mockMode ? 'rgba(236,72,153,0.16)' : (isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.04)'),
-            color: mockMode ? '#ec4899' : (isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)'),
+            color: mockMode ? '#ec4899' : (isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)'),
             border: `1px solid ${mockMode ? 'rgba(236,72,153,0.4)' : 'transparent'}`,
           }"
           title="仅前端预览：用编造数据渲染 6 个场景的末位图（真实数据接入前临时用）"
@@ -464,15 +464,15 @@ const heroStyle = computed(() => ({
         <!-- 左侧：标题 + 紧跟「剔除失败样本」-->
         <div class="flex items-center gap-3">
           <div
-            class="text-[11.5px]"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+            class="text-caption"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
           >
             趋势曲线（hover 联动 · 共用时间轴）
           </div>
           <label
-            class="flex items-center gap-1 text-[11px] cursor-pointer"
+            class="flex items-center gap-1 text-caption cursor-pointer"
             :title="'剔除失败样本（success=false）后看真实业务表现。\n· 延迟：切到 P50/P95/P99 OK 系列\n· RPS：rps - error_count（每秒精确剔除）\n· 网络流量：切到 bytes_recv_ok/bytes_sent_ok（仅 OK 样本）'"
-            :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)' }"
+            :style="{ color: isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)' }"
           >
             <input type="checkbox" v-model="excludeKo" class="cursor-pointer" />
             剔除失败样本
@@ -481,16 +481,16 @@ const heroStyle = computed(() => ({
         <!-- 右侧：多 host 切线 toggle（v1.2 多机场景才显示）-->
         <div
           v-if="showSplitToggle"
-          class="flex text-[11px] rounded-md overflow-hidden"
-          :style="{ border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}` }"
+          class="flex text-caption rounded-md overflow-hidden"
+          :style="{ border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}` }"
         >
           <button
             class="px-2 py-0.5 cursor-pointer"
             :style="{
               background: splitMode === 'tg'
-                ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.06)')
+                ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)')
                 : 'transparent',
-              color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.7)',
+              color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)',
             }"
             @click="splitMode = 'tg'"
           >按接口</button>
@@ -498,9 +498,9 @@ const heroStyle = computed(() => ({
             class="px-2 py-0.5 cursor-pointer"
             :style="{
               background: splitMode === 'host'
-                ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.06)')
+                ? (isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)')
                 : 'transparent',
-              color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.7)',
+              color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.8)',
             }"
             @click="splitMode = 'host'"
           >按主机 ({{ hostKeys.length }})</button>
@@ -585,8 +585,8 @@ const heroStyle = computed(() => ({
          新任务（无 run）不显示，靠 0 值 KPI + 空网格表达，避免显得很空。 -->
     <div
       v-if="!hasAnyData && eRun"
-      class="text-center text-[12px] py-3"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }"
+      class="text-center text-body py-3"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
     >
       暂无指标数据（运行未开始 / 未接入 InfluxDB）
     </div>

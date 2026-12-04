@@ -22,7 +22,7 @@ const genError = ref('')
 const reportUrl = computed(() =>
   props.run?.run_id ? runsApi.reportUrl(props.run.run_id) : '',
 )
-const muted = computed(() => props.isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.55)')
+const muted = computed(() => props.isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.7)')
 
 const view = computed<View>(() => {
   if (!props.run?.run_id) return 'none'
@@ -66,8 +66,8 @@ watch(() => props.run?.run_id, fetchStatus, { immediate: true })
   <div class="h-full flex flex-col min-h-0">
     <!-- 头：状态 + 新窗口打开（仅 ready）-->
     <div
-      class="flex items-center justify-between gap-2 px-3 py-2 text-[11.5px] flex-shrink-0"
-      :style="{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}` }"
+      class="flex items-center justify-between gap-2 px-3 py-2 text-caption flex-shrink-0"
+      :style="{ borderBottom: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}` }"
     >
       <div class="flex items-center gap-1.5" :style="{ color: muted }">
         <FileText :size="12" />
@@ -104,15 +104,15 @@ watch(() => props.run?.run_id, fetchStatus, { immediate: true })
     <div v-else-if="view === 'can_generate'"
          class="flex-1 flex flex-col items-center justify-center gap-3 px-6 text-center">
       <FileBarChart :size="32" :style="{ color: muted }" />
-      <div class="text-[12.5px]" :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)' }">
+      <div class="text-body" :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)' }">
         点击生成 JMeter 原生 HTML 报告（含 Apdex / 各接口表 / 完整图表）
       </div>
-      <div class="text-[11px] max-w-[440px]" :style="{ color: muted }">
+      <div class="text-caption max-w-[440px]" :style="{ color: muted }">
         生成会从 results.jtl 跑一遍 jmeter -g（大文件需几秒~几分钟），<b>成功后会删除原始
         results.jtl 腾出磁盘</b>。报告即生成后的静态页面，趋势/接口统计/错误明细等不依赖它。
       </div>
       <button
-        class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-[12px] cursor-pointer disabled:opacity-60"
+        class="flex items-center gap-1.5 px-4 py-1.5 rounded-lg text-body cursor-pointer disabled:opacity-60"
         :style="{ color: '#fff', background: '#2563eb' }"
         :disabled="generating"
         @click="onGenerate"
@@ -121,7 +121,7 @@ watch(() => props.run?.run_id, fetchStatus, { immediate: true })
         <FileBarChart v-else :size="13" />
         {{ generating ? '生成中…' : '生成报告' }}
       </button>
-      <div v-if="genError" class="flex items-center gap-1 text-[11px]" style="color:#ef4444">
+      <div v-if="genError" class="flex items-center gap-1 text-caption" style="color:#ef4444">
         <AlertCircle :size="11" /> {{ genError }}
       </div>
     </div>
@@ -131,14 +131,14 @@ watch(() => props.run?.run_id, fetchStatus, { immediate: true })
          class="flex-1 flex flex-col items-center justify-center gap-2 px-6 text-center"
          :style="{ color: muted }">
       <AlertCircle :size="28" />
-      <div class="text-[12px]">原始 results.jtl 已清理，无法再生成原生报告</div>
-      <div class="text-[11px] max-w-[420px]">
+      <div class="text-body">原始 results.jtl 已清理，无法再生成原生报告</div>
+      <div class="text-caption max-w-[420px]">
         该 run 的接口统计 / 错误明细 / 并发 / 趋势等数据已入库，去对应 tab 查看即可。
       </div>
     </div>
 
     <!-- loading / none -->
-    <div v-else class="flex-1 flex items-center justify-center gap-2 text-[12px]"
+    <div v-else class="flex-1 flex items-center justify-center gap-2 text-body"
          :style="{ color: muted }">
       <Loader2 v-if="view === 'loading'" :size="14" class="animate-spin" />
       <span>{{ view === 'loading' ? '加载报告状态…' : '选中一个历史 run 后此处显示对应报告' }}</span>

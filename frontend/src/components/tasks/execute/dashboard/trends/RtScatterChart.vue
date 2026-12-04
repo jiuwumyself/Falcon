@@ -34,9 +34,9 @@ const option = computed(() => ({
     name: '并发 VU',
     nameLocation: 'middle' as const,
     nameGap: 22,
-    nameTextStyle: { color: labelColor(props.isDark), fontSize: 10 },
+    nameTextStyle: { color: labelColor(props.isDark), fontSize: 11 },
     axisLine: { lineStyle: { color: axisColor(props.isDark) } },
-    axisLabel: { color: labelColor(props.isDark), fontSize: 10 },
+    axisLabel: { color: labelColor(props.isDark), fontSize: 11 },
     splitLine: { show: false },
   },
   yAxis: {
@@ -45,9 +45,9 @@ const option = computed(() => ({
     nameLocation: 'middle' as const,
     nameGap: 36,
     min: 0,
-    nameTextStyle: { color: labelColor(props.isDark), fontSize: 10 },
+    nameTextStyle: { color: labelColor(props.isDark), fontSize: 11 },
     axisLine: { show: false },
-    axisLabel: { color: labelColor(props.isDark), fontSize: 10 },
+    axisLabel: { color: labelColor(props.isDark), fontSize: 11 },
     splitLine: { lineStyle: { color: gridLineColor(props.isDark) } },
   },
   series: [
@@ -68,7 +68,7 @@ const option = computed(() => ({
         :tip="'核心问题（负载）：并发上来后，单请求延迟分布怎么变？\n\n判读：\n· 主簇随 VU 缓慢上移 → 正常\n· 离群点（上方散点）随 VU 增多 → 长尾恶化，少量请求被拖慢\n· 主簇突然整体抬高 → 进入拐点后区'"
         :is-dark="isDark"
       >
-        <span class="text-[11.5px]" :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }">
+        <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }">
           请求响应时间散点（按并发）
         </span>
       </HoverTip>
@@ -77,8 +77,8 @@ const option = computed(() => ({
       <VChart v-if="hasData" :option="option" autoresize style="width: 100%; height: 100%" />
       <div
         v-else
-        class="h-full flex items-center justify-center text-[11px]"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.35)' }"
+        class="h-full flex items-center justify-center text-caption"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.55)' }"
       >暂无数据</div>
     </div>
   </div>

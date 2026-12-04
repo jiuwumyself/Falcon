@@ -269,13 +269,13 @@ async function doUpload() {
 }
 
 const panelGlass = computed(() => ({
-  background: isDark.value ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.5)',
+  background: isDark.value ? 'rgba(255,255,255,0.025)' : 'rgba(255,255,255,0.72)',
   backdropFilter: 'blur(40px)',
   border: `1px solid ${isDark.value ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)'}`,
   borderRadius: '20px',
   boxShadow: isDark.value
-    ? `0 8px 40px rgba(0,0,0,0.25), inset 0 1px 0 rgba(255,255,255,0.04)`
-    : `0 8px 40px rgba(0,0,0,0.06), inset 0 1px 0 rgba(255,255,255,0.6)`,
+    ? `0 8px 40px rgba(0,0,0,0.45), inset 0 1px 0 rgba(255,255,255,0.04)`
+    : `0 8px 40px rgba(0,0,0,0.08), inset 0 1px 0 rgba(255,255,255,0.8)`,
 }))
 </script>
 
@@ -292,7 +292,7 @@ const panelGlass = computed(() => ({
       <aside
         class="w-[104px] flex-shrink-0 flex flex-col items-stretch py-5 px-2"
         :style="{
-          borderRight: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.05)'}`,
+          borderRight: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.05)'}`,
         }"
       >
         <template v-for="(s, i) in STEPS" :key="s.id">
@@ -320,7 +320,7 @@ const panelGlass = computed(() => ({
                 border: `1.5px solid ${
                   currentStep === i || isDone(i)
                     ? s.color
-                    : isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'
+                    : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'
                 }`,
                 boxShadow: currentStep === i ? `0 0 0 4px ${s.color}1a` : 'none',
               }"
@@ -338,30 +338,30 @@ const panelGlass = computed(() => ({
                 v-else
                 :is="s.icon"
                 :size="14"
-                :color="(currentStep === i || isDone(i)) ? s.color : isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.45)'"
+                :color="(currentStep === i || isDone(i)) ? s.color : isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.62)'"
               />
             </div>
 
             <!-- Labels -->
             <p
-              class="text-[9px] tracking-[0.2em] mt-1.5"
+              class="text-micro tracking-[0.2em] mt-1.5"
               :style="{
-                color: currentStep === i ? `${s.color}cc` : isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.35)',
+                color: currentStep === i ? `${s.color}cc` : isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)',
               }"
             >{{ s.index }}</p>
             <p
-              class="text-[11.5px] leading-tight mt-0.5"
+              class="text-caption leading-tight mt-0.5"
               :style="{
                 color: currentStep === i
                   ? (isDark ? '#fff' : '#1a1a2e')
-                  : isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)',
+                  : isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)',
                 fontWeight: currentStep === i ? 500 : 400,
               }"
             >{{ s.title }}</p>
             <p
-              class="text-[8px] tracking-[0.1em] uppercase mt-0.5"
+              class="text-micro tracking-[0.1em] uppercase mt-0.5"
               :style="{
-                color: currentStep === i ? `${s.color}99` : isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.3)',
+                color: currentStep === i ? `${s.color}99` : isDark ? 'rgba(255,255,255,0.22)' : 'rgba(0,0,0,0.5)',
               }"
             >{{ s.subtitle }}</p>
           </button>
@@ -373,7 +373,7 @@ const panelGlass = computed(() => ({
             :style="{
               background: isDone(i)
                 ? s.color
-                : isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)',
+                : isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)',
               opacity: isDone(i) ? 1 : 0.55,
             }"
           />
@@ -393,7 +393,7 @@ const panelGlass = computed(() => ({
             :animate="{ opacity: 1, y: 0 }"
             :exit="{ opacity: 0, y: -8 }"
             :transition="{ duration: 0.2 }"
-            class="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1.5 rounded-lg text-[12px] flex items-center gap-1.5"
+            class="absolute top-3 left-1/2 -translate-x-1/2 z-30 px-3 py-1.5 rounded-lg text-body flex items-center gap-1.5"
             :style="{
               background: isDark ? 'rgba(34,197,94,0.15)' : 'rgba(34,197,94,0.1)',
               border: '1px solid rgba(34,197,94,0.3)',
@@ -480,15 +480,15 @@ const panelGlass = computed(() => ({
                         <template v-else>{{ file?.name ?? '拖入 JMeter 脚本开始' }}</template>
                       </p>
                       <p
-                        class="text-[11.5px] mt-1.5"
-                        :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }"
+                        class="text-caption mt-1.5"
+                        :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }"
                       >
                         仅支持 .jmx 文件
                       </p>
                     </div>
                   </div>
 
-                  <p v-if="uploadError" class="text-[12px] text-red-500 mt-3 text-center">{{ uploadError }}</p>
+                  <p v-if="uploadError" class="text-body text-red-500 mt-3 text-center">{{ uploadError }}</p>
                 </div>
               </div>
 
@@ -506,7 +506,7 @@ const panelGlass = computed(() => ({
                       class="text-[15px] tracking-tight w-full bg-transparent outline-none border-b focus:border-current"
                       :style="{
                         color: isDark ? '#fff' : '#1a1a2e',
-                        borderColor: isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.25)',
+                        borderColor: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)',
                       }"
                       :disabled="titleSaving"
                       @keydown.enter.prevent="commitEditTitle"
@@ -523,11 +523,11 @@ const panelGlass = computed(() => ({
                       {{ uploadedTask.title }}
                     </p>
                     <p
-                      class="text-[11px] mt-0.5 truncate"
+                      class="text-caption mt-0.5 truncate"
                       :style="{
                         color: titleError
                           ? '#ef4444'
-                          : (isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'),
+                          : (isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'),
                       }"
                     >
                       <template v-if="titleError">{{ titleError }}</template>
@@ -535,12 +535,12 @@ const panelGlass = computed(() => ({
                     </p>
                   </div>
                   <button
-                    class="px-3 py-1.5 rounded-lg text-[12px] flex items-center gap-1.5 flex-shrink-0 cursor-pointer disabled:opacity-50"
+                    class="px-3 py-1.5 rounded-lg text-body flex items-center gap-1.5 flex-shrink-0 cursor-pointer disabled:opacity-50"
                     :disabled="uploading"
                     :style="{
-                      background: isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.04)',
-                      color: isDark ? 'rgba(255,255,255,0.75)' : 'rgba(0,0,0,0.65)',
-                      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.06)'}`,
+                      background: isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.04)',
+                      color: isDark ? 'rgba(255,255,255,0.88)' : 'rgba(0,0,0,0.77)',
+                      border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}`,
                     }"
                     @click="triggerReupload"
                   >
@@ -560,7 +560,7 @@ const panelGlass = computed(() => ({
 
                 <p
                   v-if="uploadError"
-                  class="text-[12px] text-red-500 mb-2 flex-shrink-0"
+                  class="text-body text-red-500 mb-2 flex-shrink-0"
                 >{{ uploadError }}</p>
 
                 <div class="flex-1 min-h-0 overflow-y-auto">
@@ -609,11 +609,11 @@ const panelGlass = computed(() => ({
                 </div>
                 <p
                   class="text-[14px] mb-1"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.7)' : 'rgba(0,0,0,0.7)' }"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.86)' : 'rgba(0,0,0,0.8)' }"
                 >v1.2 即将推出</p>
                 <p
-                  class="text-[12px] text-center max-w-[360px]"
-                  :style="{ color: isDark ? 'rgba(255,255,255,0.3)' : 'rgba(0,0,0,0.4)' }"
+                  class="text-body text-center max-w-[360px]"
+                  :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.58)' }"
                 >AI 根据 run 自动生成分析文字、导出 Word 报告</p>
               </div>
             </template>

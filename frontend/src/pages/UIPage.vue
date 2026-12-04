@@ -17,8 +17,8 @@ const isDark = computed(() => theme.value === 'dark')
           :style="{ color: isDark ? '#fff' : '#1a1a2e' }"
         >UI 板块</h1>
         <p
-          class="text-[13px] mt-1"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }"
+          class="text-body mt-1"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
         >User Interface testing &amp; monitoring</p>
       </div>
       <GlassNav class="p-10 flex flex-col items-center justify-center min-h-[400px]">
@@ -30,8 +30,8 @@ const isDark = computed(() => theme.value === 'dark')
         </div>
         <p class="text-[15px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">UI Testing Suite</p>
         <p
-          class="text-[12px] mt-2 text-center max-w-[300px]"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }"
+          class="text-body mt-2 text-center max-w-[300px]"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }"
         >Build, run and monitor automated UI test scenarios.</p>
       </GlassNav>
     </div>

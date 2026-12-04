@@ -85,25 +85,25 @@ watch(() => props.lg?.id, (id) => {
 onMounted(() => { if (props.lg) startPoll() })
 onBeforeUnmount(stopPoll)
 
-const axisColor = computed(() => props.isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)')
+const axisColor = computed(() => props.isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)')
 const splitColor = computed(() => props.isDark ? 'rgba(255,255,255,0.05)' : 'rgba(0,0,0,0.05)')
 
 function makeOption(title: string, color: string, ...lines: { name: string; data: [number, number][] }[]) {
   return {
-    title: { text: title, left: 8, top: 4, textStyle: { fontSize: 11, color: axisColor.value } },
+    title: { text: title, left: 8, top: 4, textStyle: { fontSize: 12, color: axisColor.value } },
     grid: { top: 30, left: 36, right: 12, bottom: 22 },
     tooltip: { trigger: 'axis' },
     xAxis: {
       type: 'time',
       axisLine: { lineStyle: { color: axisColor.value } },
       splitLine: { show: false },
-      axisLabel: { fontSize: 9, color: axisColor.value },
+      axisLabel: { fontSize: 11, color: axisColor.value },
     },
     yAxis: {
       type: 'value',
       axisLine: { show: false },
       splitLine: { lineStyle: { color: splitColor.value } },
-      axisLabel: { fontSize: 9, color: axisColor.value },
+      axisLabel: { fontSize: 11, color: axisColor.value },
     },
     series: lines.map((l, i) => ({
       type: 'line', name: l.name, data: l.data, smooth: true, symbol: 'none',
@@ -129,15 +129,15 @@ const diskOpt = computed(() => makeOption('磁盘 IOPS', '#ec4899',
   <div
     v-if="lg"
     class="fixed inset-0 z-50 flex items-center justify-center"
-    :style="{ background: 'rgba(0,0,0,0.6)' }"
+    :style="{ background: 'rgba(0,0,0,0.74)' }"
     @click.self="emit('close')"
   >
     <div
       class="rounded-2xl p-4 w-[760px] max-w-[90vw] max-h-[85vh] overflow-y-auto"
       :style="{
         background: isDark ? '#0d0d12' : '#ffffff',
-        border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
-        boxShadow: '0 20px 60px rgba(0,0,0,0.4)',
+        border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
+        boxShadow: '0 20px 60px rgba(0,0,0,0.58)',
       }"
     >
       <div class="flex items-center gap-2 mb-3">
@@ -145,21 +145,21 @@ const diskOpt = computed(() => makeOption('磁盘 IOPS', '#ec4899',
         <span class="text-[14px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
           压力源系统指标
         </span>
-        <span class="text-[11px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.45)' }">
+        <span class="text-caption"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.62)' }">
           {{ lg.pod_name }} · {{ lg.cpu_cores }} 核 / {{ lg.memory_gb }} GB · {{ lg.ip }}:{{ lg.port }}
         </span>
         <Loader v-if="loading" :size="11" class="ml-1 animate-spin"
-                :color="isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)'" />
+                :color="isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)'" />
         <button
           class="ml-auto flex items-center justify-center w-6 h-6 rounded cursor-pointer hover:bg-black/10"
           @click="emit('close')"
         >
-          <X :size="14" :color="isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.6)'" />
+          <X :size="14" :color="isDark ? 'rgba(255,255,255,0.8)' : 'rgba(0,0,0,0.74)'" />
         </button>
       </div>
 
-      <p v-if="error" class="text-[11px] text-red-500 flex items-center gap-1 mb-2">
+      <p v-if="error" class="text-caption text-red-500 flex items-center gap-1 mb-2">
         <AlertCircle :size="11" /> {{ error }}
       </p>
 
@@ -182,8 +182,8 @@ const diskOpt = computed(() => makeOption('磁盘 IOPS', '#ec4899',
         </div>
       </div>
 
-      <p class="text-[10px] mt-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.35)' : 'rgba(0,0,0,0.4)' }">
+      <p class="text-tiny mt-3 text-center"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.6)' : 'rgba(0,0,0,0.58)' }">
         每 3s 主控代理拉取 agent psutil；保留最近 3 分钟数据
       </p>
     </div>

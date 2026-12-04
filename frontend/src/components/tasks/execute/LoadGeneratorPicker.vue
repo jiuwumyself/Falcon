@@ -133,16 +133,16 @@ onBeforeUnmount(() => {
     class="rounded-xl p-3"
     :style="{
       background: isDark ? 'rgba(255,255,255,0.03)' : 'rgba(0,0,0,0.02)',
-      border: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+      border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
     }"
   >
     <!-- 顶部容量摘要 -->
     <div class="flex items-center gap-3 mb-2.5">
-      <Server :size="14" :color="isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)'" />
-      <span class="text-[12px]" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
+      <Server :size="14" :color="isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'" />
+      <span class="text-body" :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
         压力源
       </span>
-      <span class="text-[11px]" :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)' }">
+      <span class="text-caption" :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
         并发 {{ vusers }} · 建议 ≥{{ recommended }} 台 · 已选容量
         <span :style="{ color: totalCapacity >= vusers ? '#10b981' : '#f59e0b' }">
           {{ totalCapacity }}
@@ -150,8 +150,8 @@ onBeforeUnmount(() => {
         / {{ vusers }}
       </span>
       <button
-        class="ml-auto flex items-center gap-1 text-[11px] cursor-pointer disabled:opacity-50"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+        class="ml-auto flex items-center gap-1 text-caption cursor-pointer disabled:opacity-50"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
         :disabled="loading"
         @click="refresh"
       >
@@ -161,20 +161,20 @@ onBeforeUnmount(() => {
       </button>
     </div>
 
-    <p v-if="error" class="text-[11px] text-red-500 flex items-center gap-1 mb-2">
+    <p v-if="error" class="text-caption text-red-500 flex items-center gap-1 mb-2">
       <AlertCircle :size="11" /> {{ error }}
     </p>
 
     <!-- 表格 / 空态 -->
-    <div v-if="!lgs.length" class="text-[11px] py-3 text-center"
-         :style="{ color: isDark ? 'rgba(255,255,255,0.4)' : 'rgba(0,0,0,0.4)' }">
+    <div v-if="!lgs.length" class="text-caption py-3 text-center"
+         :style="{ color: isDark ? 'rgba(255,255,255,0.64)' : 'rgba(0,0,0,0.58)' }">
       暂无压力源。点下方「+ 扩容」拉起 agent，或确认 docker-compose 已启 agent 服务。
     </div>
     <div v-else class="flex flex-col gap-1.5 max-h-[180px] overflow-y-auto pr-1">
       <button
         v-for="g in lgs"
         :key="g.id"
-        class="flex items-center gap-2 px-2 py-1.5 rounded text-[11px] cursor-pointer text-left"
+        class="flex items-center gap-2 px-2 py-1.5 rounded text-caption cursor-pointer text-left"
         :class="{ 'opacity-60 cursor-not-allowed': props.busy }"
         :style="{
           background: selected.has(g.id)
@@ -192,7 +192,7 @@ onBeforeUnmount(() => {
             background: selected.has(g.id) ? '#3b82f6' : 'transparent',
             border: `1px solid ${selected.has(g.id)
               ? '#3b82f6'
-              : (isDark ? 'rgba(255,255,255,0.25)' : 'rgba(0,0,0,0.25)')}`,
+              : (isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.45)')}`,
           }"
         >
           <CheckCircle2 v-if="selected.has(g.id)" :size="10" color="#fff" />
@@ -201,12 +201,12 @@ onBeforeUnmount(() => {
               :style="{ color: isDark ? '#fff' : '#1a1a2e' }">
           {{ g.pod_name }}
         </span>
-        <span class="text-[10px]"
-              :style="{ color: isDark ? 'rgba(255,255,255,0.45)' : 'rgba(0,0,0,0.5)' }">
+        <span class="text-tiny"
+              :style="{ color: isDark ? 'rgba(255,255,255,0.68)' : 'rgba(0,0,0,0.66)' }">
           {{ g.cpu_cores }}C/{{ g.memory_gb }}G · cap {{ g.max_vusers }}
         </span>
         <span
-          class="text-[10px] px-1.5 py-0.5 rounded"
+          class="text-tiny px-1.5 py-0.5 rounded"
           :style="{
             background: `${statusColor(g.status)}1f`,
             color: statusColor(g.status),
@@ -214,7 +214,7 @@ onBeforeUnmount(() => {
         >{{ g.status }}</span>
         <button
           class="flex items-center justify-center cursor-pointer"
-          :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+          :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
           title="查看系统指标"
           @click.stop="emit('view-metrics', g)"
         >
@@ -226,22 +226,22 @@ onBeforeUnmount(() => {
     <!-- 扩容 / 缩容控件 -->
     <div class="flex items-center gap-1.5 mt-2.5 pt-2.5"
          :style="{
-           borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.06)' : 'rgba(0,0,0,0.06)'}`,
+           borderTop: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
          }">
       <input
         v-model.number="scaleCount"
         type="number"
         min="1"
         max="20"
-        class="w-12 px-1.5 py-0.5 rounded text-[11px] text-center outline-none"
+        class="w-12 px-1.5 py-0.5 rounded text-caption text-center outline-none"
         :style="{
           background: isDark ? 'rgba(255,255,255,0.04)' : 'rgba(0,0,0,0.03)',
           color: isDark ? '#fff' : '#1a1a2e',
-          border: `1px solid ${isDark ? 'rgba(255,255,255,0.08)' : 'rgba(0,0,0,0.08)'}`,
+          border: `1px solid ${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.1)'}`,
         }"
       />
       <button
-        class="flex items-center gap-1 px-2 py-1 rounded text-[11px] cursor-pointer disabled:opacity-50"
+        class="flex items-center gap-1 px-2 py-1 rounded text-caption cursor-pointer disabled:opacity-50"
         :style="{
           background: isDark ? 'rgba(59,130,246,0.16)' : 'rgba(59,130,246,0.1)',
           color: '#3b82f6',
@@ -254,8 +254,8 @@ onBeforeUnmount(() => {
         扩容
       </button>
       <button
-        class="ml-auto flex items-center gap-1 px-2 py-1 rounded text-[11px] cursor-pointer disabled:opacity-50"
-        :style="{ color: isDark ? 'rgba(255,255,255,0.55)' : 'rgba(0,0,0,0.55)' }"
+        class="ml-auto flex items-center gap-1 px-2 py-1 rounded text-caption cursor-pointer disabled:opacity-50"
+        :style="{ color: isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)' }"
         :disabled="scaling || props.busy"
         @click="releaseIdle"
       >

@@ -175,15 +175,15 @@ const isEmpty = computed(() => !loading.value && tree.value.length === 0)
   <div>
     <p
       v-if="error"
-      class="text-[12px] text-red-500 mb-2 flex items-center gap-1"
+      class="text-body text-red-500 mb-2 flex items-center gap-1"
     >
       <AlertCircle :size="12" /> {{ error }}
     </p>
 
     <div
       v-if="loading"
-      class="flex items-center gap-2 text-[12px] py-3"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+      class="flex items-center gap-2 text-body py-3"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
     >
       <Motion
         as="div"
@@ -198,8 +198,8 @@ const isEmpty = computed(() => !loading.value && tree.value.length === 0)
 
     <p
       v-else-if="isEmpty"
-      class="text-[12px] py-6 text-center"
-      :style="{ color: isDark ? 'rgba(255,255,255,0.5)' : 'rgba(0,0,0,0.5)' }"
+      class="text-body py-6 text-center"
+      :style="{ color: isDark ? 'rgba(255,255,255,0.72)' : 'rgba(0,0,0,0.66)' }"
     >
       没有解析到任何组件
     </p>

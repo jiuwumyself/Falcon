@@ -49,7 +49,7 @@ const MODULES: ModuleDef[] = [
     data: API_DATA, desc: '最纯粹的测试底色', index: '03',
   },
 ]
-const DOT_COLORS = ['rgba(255,255,255,0.4)', '#3b82f6', '#8b5cf6', '#10b981']
+const DOT_COLORS = ['rgba(255,255,255,0.64)', '#3b82f6', '#8b5cf6', '#10b981']
 
 const { theme } = useTheme()
 const isDark = computed(() => theme.value === 'dark')
