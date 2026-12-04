@@ -54,6 +54,50 @@ export function tooltipBg(isDark: boolean) {
   }
 }
 
+const TOOLTIP_MAX_ROWS = 10
+const PINNED_SERIES = new Set(['all'])
+
+function escapeHtml(s: string): string {
+  return s.replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]!)
+}
+
+/**
+ * 多 series 轴向 tooltip：'all' 置顶，其余按值降序只列前 10，剩下的折叠成一行。
+ * 接口名（可能是带 query 的长 URL）单行省略，数值右对齐。
+ */
+export function axisTooltipHtml(
+  params: any,
+  isDark: boolean,
+  fmt: (seriesName: string, value: number) => string,
+): string {
+  const arr = (Array.isArray(params) ? params : [params]).filter(
+    (p: any) => p && p.value && p.value[1] != null,
+  )
+  if (!arr.length) return ''
+  const tsStr = new Date(arr[0].value[0]).toLocaleTimeString('zh-CN', { hour12: false })
+  const pinned = arr.filter((p: any) => PINNED_SERIES.has(p.seriesName))
+  const rest = arr
+    .filter((p: any) => !PINNED_SERIES.has(p.seriesName))
+    .sort((a: any, b: any) => b.value[1] - a.value[1])
+  const shown = rest.slice(0, TOOLTIP_MAX_ROWS)
+  const hidden = rest.length - shown.length
+  const muted = labelColor(isDark)
+  const row = (p: any, bold = false) =>
+    `<div style="display:flex;align-items:center;gap:8px;line-height:20px">`
+    + `<span style="flex:none;width:8px;height:8px;border-radius:50%;background:${p.color}"></span>`
+    + `<span style="flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;${bold ? 'font-weight:600' : ''}">${escapeHtml(String(p.seriesName))}</span>`
+    + `<b style="flex:none;font-variant-numeric:tabular-nums">${escapeHtml(fmt(p.seriesName, p.value[1]))}</b>`
+    + `</div>`
+  const sep = `<div style="height:1px;margin:4px 0;background:${isDark ? 'rgba(255,255,255,0.1)' : 'rgba(0,0,0,0.08)'}"></div>`
+  const head = `<div style="display:flex;justify-content:space-between;gap:12px;font-size:12px;color:${muted};margin-bottom:4px">`
+    + `<span>${tsStr}</span>${rest.length > TOOLTIP_MAX_ROWS ? `<span>共 ${rest.length} 个 · 按值降序前 ${TOOLTIP_MAX_ROWS}</span>` : ''}</div>`
+  return head
+    + pinned.map((p: any) => row(p, true)).join('')
+    + (pinned.length && shown.length ? sep : '')
+    + shown.map((p: any) => row(p)).join('')
+    + (hidden > 0 ? `<div style="margin-top:4px;font-size:12px;color:${muted}">其余 ${hidden} 个未显示（数值更低）· 右侧列表可单独勾选查看</div>` : '')
+}
+
 export function buildSeriesOption(
   series: SeriesSpec[],
   isDark: boolean,
@@ -96,27 +140,18 @@ export function buildSeriesOption(
     tooltip: {
       trigger: 'axis' as const,
       ...tooltipBg(isDark),
+      // 接口多时 tooltip 很长：限制在图表容器内 + 固定最大宽，不再盖满整屏
+      confine: true,
+      extraCssText: 'max-width:440px;',
       axisPointer: {
         type: 'line' as const,
         lineStyle: { color: isDark ? 'rgba(255,255,255,0.2)' : 'rgba(0,0,0,0.2)' },
       },
-      formatter: (params: any) => {
-        const arr = Array.isArray(params) ? params : [params]
-        if (!arr.length) return ''
-        const ts = new Date(arr[0].value[0])
-        const tsStr = ts.toLocaleTimeString('zh-CN', { hour12: false })
-        const lines = arr
-          .filter((p: any) => p.value && p.value[1] != null)
-          .sort((a: any, b: any) => b.value[1] - a.value[1])
-          .map((p: any) => {
-            const spec = series.find((s) => s.name === p.seriesName)
-            const v = spec?.formatter
-              ? spec.formatter(p.value[1])
-              : `${p.value[1].toFixed(2)} ${unit}`
-            return `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:6px"></span>${p.seriesName}: <b>${v}</b>`
-          })
-        return `<div style="font-size:12px;color:${labelColor(isDark)};margin-bottom:4px">${tsStr}</div>${lines.join('<br/>')}`
-      },
+      formatter: (params: any) =>
+        axisTooltipHtml(params, isDark, (name, v) => {
+          const spec = series.find((s) => s.name === name)
+          return spec?.formatter ? spec.formatter(v) : `${v.toFixed(2)} ${unit}`
+        }),
     },
     xAxis: {
       type: 'time' as const,

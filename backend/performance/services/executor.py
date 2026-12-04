@@ -1755,6 +1755,25 @@ class RunExecutor:
         except Exception as e:  # noqa: BLE001
             print(f'[executor] WARN: analysis persist failed: {e}', file=sys.stderr)
 
+        # 预热趋势指标缓存：大 run 现查 InfluxDB 要几十秒，后台算好落盘，
+        # 用户打开历史直接读文件。daemon 线程，不拖慢终态流程。
+        try:
+            import threading  # noqa: PLC0415
+            from . import influxdb as _influx  # noqa: PLC0415
+            from django.db import close_old_connections  # noqa: PLC0415
+
+            def _warm(r=run):
+                try:
+                    _influx.warm_run_metrics_cache(r)
+                except Exception as e:  # noqa: BLE001
+                    print(f'[executor] WARN: metrics cache warm failed: {e}', file=sys.stderr)
+                finally:
+                    close_old_connections()
+
+            threading.Thread(target=_warm, name=f'metrics-warm-{run.run_id}', daemon=True).start()
+        except Exception as e:  # noqa: BLE001
+            print(f'[executor] WARN: metrics cache warm spawn failed: {e}', file=sys.stderr)
+
         # 旧 run 淘汰(留最近 N 个,超出整删 + 清 InfluxDB;分析数据已入 DB,查历史走库)
         try:
             cleanup_old_runs(keep=_RUN_KEEP_COUNT)

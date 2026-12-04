@@ -9,7 +9,7 @@ import {
 import { CanvasRenderer } from 'echarts/renderers'
 import type { RunMetricsSeries, SeriesPoint } from '@/types/task'
 import {
-  buildSeriesOption, CONNECT_GROUP, fmtBytesRate, statsOf, type SeriesSpec,
+  axisTooltipHtml, buildSeriesOption, CONNECT_GROUP, fmtBytesRate, statsOf, type SeriesSpec,
 } from './chartFactory'
 import { colorFor, widthFor } from './chartColors'
 import { SEMANTIC } from './semanticColors'
@@ -111,20 +111,7 @@ const option = computed(() => {
     },
     tooltip: {
       ...base.tooltip,
-      formatter: (params: any) => {
-        const arr = Array.isArray(params) ? params : [params]
-        if (!arr.length) return ''
-        const ts = new Date(arr[0].value[0])
-        const tsStr = ts.toLocaleTimeString('zh-CN', { hour12: false })
-        const lines = arr
-          .filter((p: any) => p.value && p.value[1] != null)
-          .sort((a: any, b: any) => b.value[1] - a.value[1])
-          .map(
-            (p: any) =>
-              `<span style="display:inline-block;width:8px;height:8px;border-radius:50%;background:${p.color};margin-right:6px"></span>${p.seriesName}: <b>${fmtBytesRate(p.value[1])}</b>`,
-          )
-        return `<div style="font-size:10.5px;color:${props.isDark ? 'rgba(255,255,255,0.76)' : 'rgba(0,0,0,0.7)'};margin-bottom:4px">${tsStr}</div>${lines.join('<br/>')}`
-      },
+      formatter: (params: any) => axisTooltipHtml(params, props.isDark, (_n, v) => fmtBytesRate(v)),
     },
   }
 })

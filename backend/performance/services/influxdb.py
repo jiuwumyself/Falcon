@@ -1110,3 +1110,76 @@ def _ts_to_ms(iso_ts: str) -> int:
         return int(dt.timestamp() * 1000)
     except ValueError:
         return 0
+
+
+# ── 终态 run 的指标缓存 ─────────────────────────────────────────────────
+# query_run_realtime 对整个 run 跑 ~15 条 1s 粒度查询（按接口 / TG / host 切片），
+# 1000 VU × 10 台 × 14 分钟的 run 实测服务端 26s、响应 9MB。终态后数据不再变，
+# 算一次落 gzip 文件到 run 目录，看历史直接读文件。
+# 缓存与 run 目录同生命周期：cleanup_old_runs 淘汰 run 时目录 + InfluxDB 一起删，
+# 不会出现缓存比源数据活得久的情况。数据结构变了就把文件名版本号 +1 让旧缓存失效。
+_METRICS_CACHE_NAME = 'metrics_cache.v1.json.gz'
+
+
+def _metrics_cache_path(run_id: str):
+    from .jmeter import get_runs_dir  # noqa: PLC0415
+    if not run_id or '/' in run_id or '\\' in run_id or '..' in run_id:
+        return None
+    run_dir = get_runs_dir() / run_id
+    return run_dir / _METRICS_CACHE_NAME if run_dir.is_dir() else None
+
+
+def _has_points(data: dict) -> bool:
+    overall = data.get('overall') or {}
+    return any(overall.get(k) for k in ('rps', 'active_users', 'error_count'))
+
+
+def load_cached_run_metrics(run_id: str) -> dict | None:
+    import gzip, json  # noqa: E401, PLC0415
+    path = _metrics_cache_path(run_id)
+    if path is None or not path.exists():
+        return None
+    try:
+        with gzip.open(path, 'rt', encoding='utf-8') as f:
+            return json.load(f)
+    except (OSError, ValueError):
+        return None  # 损坏 → 当作没缓存，重算覆盖
+
+
+def save_run_metrics_cache(run_id: str, data: dict) -> bool:
+    """原子写（tmp + rename），并发读不会读到半个文件。无数据点不缓存
+    （InfluxDB 不可达 / 尚未写入时缓存空结果会把历史永久卡成空图）。"""
+    import gzip, json, os  # noqa: E401, PLC0415
+    path = _metrics_cache_path(run_id)
+    if path is None or not _has_points(data):
+        return False
+    tmp = path.with_suffix(f'.tmp{os.getpid()}')
+    try:
+        with gzip.open(tmp, 'wt', encoding='utf-8', compresslevel=6) as f:
+            json.dump(data, f, separators=(',', ':'))
+        os.replace(tmp, path)
+        return True
+    except OSError:
+        try:
+            tmp.unlink()
+        except OSError:
+            pass
+        return False
+
+
+def get_run_metrics(run, since: datetime | None = None) -> dict:
+    """metrics 端点入口：终态且非增量查询 → 走缓存（未命中则算完回填）。"""
+    if since is not None or not run.is_terminal:
+        return query_run_realtime(run.run_id, since=since)
+    cached = load_cached_run_metrics(run.run_id)
+    if cached is not None:
+        return cached
+    data = query_run_realtime(run.run_id)
+    save_run_metrics_cache(run.run_id, data)
+    return data
+
+
+def warm_run_metrics_cache(run) -> None:
+    """终态后预热（后台线程调用），让用户第一次打开历史也是秒开。"""
+    data = query_run_realtime(run.run_id)
+    save_run_metrics_cache(run.run_id, data)

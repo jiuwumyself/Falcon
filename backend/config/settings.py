@@ -57,6 +57,8 @@ INSTALLED_APPS = [
 ]
 
 MIDDLEWARE = [
+    # 压缩 API 响应：趋势指标 JSON 全是数字数组，9MB → ~1MB（之前生产无压缩）
+    'config.middleware.NonStreamingGZipMiddleware',
     'corsheaders.middleware.CorsMiddleware',
     'django.middleware.security.SecurityMiddleware',
     # WhiteNoise 托管 admin/DRF/jazzmin 静态（生产 waitress 单进程下无需 nginx 转 static）。

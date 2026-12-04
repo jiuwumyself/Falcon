@@ -1296,7 +1296,8 @@ class RunViewSet(viewsets.GenericViewSet):
                     {'since': ['ISO8601 格式']},
                     status=status.HTTP_400_BAD_REQUEST,
                 )
-        data = influxdb_svc.query_run_realtime(run.run_id, since=since)
+        # 终态走文件缓存（见 influxdb.get_run_metrics）；下面几项每次现算，不进缓存
+        data = influxdb_svc.get_run_metrics(run, since=since)
         # tg_planned_users: 按 testname 给前端 lookup per-TG 的"计划线程数"。
         # tg_planned_meta: 同步返 {testname: {kind, params}}，前端按曲线算 ramp-up 波动。
         # JMeter Backend Listener 没法拿 per-TG 实测并发（maxAT 是全局），前端 ConcurrencyChart
